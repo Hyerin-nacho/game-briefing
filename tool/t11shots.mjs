@@ -24,6 +24,7 @@ await page.evaluate(() => {
   const fs = {}; T.slice(0, 3).forEach((t, i) => fs[t] = {box: 2, due: i < 2 ? '2026-12-24' : '2026-12-19'}); localStorage.setItem('game-analysis-cards-v1', JSON.stringify(fs));
 });
 await page.goto(U, {waitUntil: 'networkidle'}); await page.waitForTimeout(700);
+try {
 const shot = async n => { await page.waitForTimeout(350); await page.screenshot({path: `out/t11-${n}.png`}); };
 appendFileSync('out/t11.txt', 'td=' + await page.evaluate(() => document.querySelectorAll('.td').length + ' hash=' + location.hash + ' home=' + (document.getElementById('v-home') || {}).hidden) + '\n'); await page.evaluate(() => window.scrollTo(0, 0)); await shot('1home');
 await page.evaluate(() => { const v = document.querySelector('a.vault'); if (v) { v.scrollIntoView({block: 'end'}); window.scrollBy(0, 40); } }); await shot('2home2');
@@ -32,6 +33,7 @@ await page.evaluate(() => { location.hash = '#saved'; }); await shot('4vault-art
 await page.locator('#vault [data-seg=job]').tap(); await shot('5vault-job');
 await page.locator('#vault [data-seg=card]').tap(); await shot('6vault-card');
 await page.evaluate(() => { location.hash = '#jobs'; }); await page.waitForTimeout(300); await page.evaluate(() => window.scrollTo(0, 0)); await shot('7jobs');
+} catch (e) { errs.push('STEP ' + e.message.split('\n')[0]); appendFileSync('out/t11.txt', 'dom=' + await page.evaluate(() => ['#vault', '#reader', '.td', 'a.vault', '#scrap'].map(q => q + ':' + document.querySelectorAll(q).length).join(',') + ' mode=' + document.documentElement.dataset.mode + ' hash=' + location.hash) + '\n'); }
 const sw = await page.evaluate(() => document.documentElement.scrollWidth);
 appendFileSync('out/t11.txt', 'errs=' + errs.join('|') + ' sw=' + sw + '\n');
 await browser.close();
