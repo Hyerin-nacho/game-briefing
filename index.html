@@ -929,6 +929,11 @@ a.hm-card:active,.hm-tile:active,.hm-rc:active{transform:scale(.97)}
   .stats b{font-size:24px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink);line-height:1.2}
   .stats span{font-size:14px;color:var(--muted)}
 }
+
+/* 앱 홈 순위 카드: 버튼 3개(구글플레이·앱스토어·PC방)는 제목 아래 줄로 */
+.hm-h.wrap{flex-wrap:wrap;row-gap:10px}
+.hm-h.wrap .hm-seg{width:100%;display:flex}
+.hm-h.wrap .hm-seg button{flex:1}
 </style>
 </head>
 <body>
@@ -5665,6 +5670,8 @@ function renderMobile(){
   more.textContent = mAll ? `상위 ${M_TOP}위만 보기` : `${M_TOP + 1}~${rows.length}위 더 보기`;
   more.setAttribute('aria-expanded', String(mAll));
 }
+window.gbSetIos = d => { D.ranks.ios = d; document.querySelectorAll('[data-mkt]').forEach(b => b.hidden = false); try { if (localStorage.getItem('gb-mkt') === 'ios') MKT = 'ios'; } catch(e) {} renderMobile(); };
+if (D.ranks.mobile && !/매주/.test(D.ranks.mobile.note || '')) D.ranks.mobile.note = (D.ranks.mobile.note ? D.ranks.mobile.note + ' · ' : '') + '매주 월요일 갱신';
 $('#mFil').addEventListener('click', e => { const b = e.target.closest('button[data-g]'); if (!b) return; mGen = b.dataset.g; renderMobile(); });
 document.querySelectorAll('[data-mkt]').forEach(b => b.addEventListener('click', () => { if (!D.ranks[b.dataset.mkt] || MKT === b.dataset.mkt) return; MKT = b.dataset.mkt; mGen = '전체'; mAll = false; try { localStorage.setItem('gb-mkt', MKT); } catch(e) {} renderMobile(); }));
 $('#mMore').addEventListener('click', () => { mAll = !mAll; renderMobile(); if (!mAll) $('#rank-mobile').scrollIntoView({block: 'nearest'}); });
@@ -6465,21 +6472,22 @@ function deadlines(){
 const dday = d => { const a = new Date(d + 'T00:00:00'), b = new Date(iso(new Date()) + 'T00:00:00'); const n = Math.round((a - b) / 864e5); return n === 0 ? 'D-day' : 'D-' + n; };
 const due = () => { const C = (window.gbCards && window.gbCards()) || {terms: [], fs: {}}, t = iso(new Date()); return (C.terms || []).filter(x => !C.fs[x] || (C.fs[x].due || '') <= t).length; };
 const known = () => { const C = (window.gbCards && window.gbCards()) || {terms: [], fs: {}}, t = iso(new Date()), T = C.terms || []; return [T.filter(x => C.fs[x] && (C.fs[x].due || '') > t).length, T.length]; };
-let rk = 'mobile', role = null;
+let rk = (() => { try { return localStorage.getItem('gb-mkt') === 'ios' ? 'ios' : 'mobile'; } catch (_) { return 'mobile'; } })(), role = null;
 function hello(){
   const d = new Date(), h = d.getHours(), dn = ['일', '월', '화', '수', '목', '금', '토'][d.getDay()];
   const g = h < 5 ? '새벽까지 수고 많으십니다' : h < 11 ? '좋은 아침입니다' : h < 18 ? '좋은 오후입니다' : '좋은 저녁입니다';
   return `<div class="hm-hi"><h2>${g}</h2><p>${d.getMonth() + 1}월 ${d.getDate()}일 ${dn}요일 · ${esc(W.label || '')} 브리핑</p></div>`;
 }
 function rankRows(n){
-  const r = (B.ranks || {})[rk] || {list: []};
-  return {rows: (r.list || []).slice(0, n), asof: r.asof || ''};
+  const r = (rk === 'ios' && window.gbIos) ? window.gbIos : ((B.ranks || {})[rk] || {list: []});
+  const src = rk === 'ios' ? '앱스토어 매출 · 매일 갱신' : rk === 'pc' ? 'PC방 점유율' : '모바일인덱스(구글플레이) · 매주 월요일';
+  return {rows: (r.list || []).slice(0, n), asof: (r.asof || '') + ' 기준 · ' + src};
 }
 function rankCard(){
   const {rows, asof} = rankRows(5);
-  return `<div class="hm-card"><div class="hm-h"><h3>최신 순위</h3><div class="hm-seg" role="group" aria-label="순위 종류"><button type="button" data-rk="mobile" aria-pressed="${rk === 'mobile'}">모바일 매출</button><button type="button" data-rk="pc" aria-pressed="${rk === 'pc'}">PC방</button></div></div>
+  return `<div class="hm-card"><div class="hm-h wrap"><h3>최신 순위</h3><div class="hm-seg" role="group" aria-label="순위 종류"><button type="button" data-rk="mobile" aria-pressed="${rk === 'mobile'}">구글플레이</button><button type="button" data-rk="ios" aria-pressed="${rk === 'ios'}">앱스토어</button><button type="button" data-rk="pc" aria-pressed="${rk === 'pc'}">PC방</button></div></div>
   <ol class="hm-rk">${rows.map(x => `<li><span class="n">${x[0]}</span><span class="t">${esc(x[1])}</span><span class="g">${esc(rk === 'pc' ? x[2] : x[2])}</span></li>`).join('')}</ol>
-  <p class="hm-asof">${esc(asof)} 기준 · <a href="#briefing" class="mo" style="color:inherit">순위 전체 보기</a></p></div>`;
+  <p class="hm-asof">${esc(asof)} · <a href="#briefing" class="mo" style="color:inherit">순위 전체 보기</a></p></div>`;
 }
 function artCard(cls){
   const a = todayArticle(); if (!a) return '';
@@ -6529,12 +6537,13 @@ function draw(){
                           : hello() + rankCard() + artCard() + roleCard() + tiles() + moodCard();
 }
 el.addEventListener('click', e => {
-  const s = e.target.closest('[data-rk]'); if (s) { rk = s.dataset.rk; draw(); return; }
+  const s = e.target.closest('[data-rk]'); if (s) { rk = s.dataset.rk; if (rk !== 'pc') { try { localStorage.setItem('gb-mkt', rk === 'ios' ? 'ios' : 'mobile'); } catch (_) {} } draw(); return; }
   const r = e.target.closest('[data-role]'); if (r) { role = r.dataset.role === '전체' ? null : r.dataset.role; draw(); }
 });
 draw(); el.classList.add('enter'); setTimeout(() => el.classList.remove('enter'), 900);
 window.addEventListener('gb-study-drawn', draw);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') draw(); });
+window.gbHomeDraw = draw;
 window.gbHome = v => { V = v; try { localStorage.setItem('gb-home', v); } catch (_) {} draw(); };
 })();
 </script>
@@ -6546,6 +6555,18 @@ const B = J('briefing-data'), R = J('reaction-data'), h = document.querySelector
 const W = (B.weeks || [])[0] || {items: []}, RW = (R.weeks || [])[0] || {games: []}, M = ((B.ranks || {}).mobile || {}).list || [];
 const s = [[(W.items || []).length + '건', '이번 주 기사'], [(RW.games || []).length + '개', '반응 본 게임'], [M.length + '위까지', '모바일 매출 순위'], [(B.weeks || []).length + '주', '쌓인 브리핑']];
 h.insertAdjacentHTML('afterend', `<ul class="stats" aria-label="이번 주 한눈에">${s.map(x => `<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join('')}</ul>`);
+})();
+</script>
+<script>
+/* 앱스토어 매출 순위(매일 7:30 갱신)를 불러와 순위 칸에 넣기. 모바일인덱스(구글플레이)는 매주 월요일 그대로 */
+(function(){
+const url = /\.github\.io$/.test(location.hostname) ? 'data/appstore.json' : 'https://hyerin-nacho.github.io/game-briefing/data/appstore.json';
+fetch(url + '?t=' + Date.now(), {cache: 'no-store'}).then(r => r.ok ? r.json() : null).then(d => {
+  if (!d || !Array.isArray(d.list) || d.list.length < 10) return;
+  window.gbIos = d;
+  if (window.gbSetIos) window.gbSetIos(d);
+  if (window.gbHomeDraw) window.gbHomeDraw();
+}).catch(() => {});
 })();
 </script>
 <script>
