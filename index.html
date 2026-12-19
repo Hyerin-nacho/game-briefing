@@ -558,6 +558,205 @@ ol.rl .bm:hover{text-decoration:underline}
 .appnote{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}
 .appnote b{color:var(--ink);font-weight:650}
 .appnote a{color:var(--accent)}
+
+/* ===== 휴대폰 화면 (560px 이하): 앱처럼 =====
+   참고: 안드로이드 Material 하단 탐색 바(3~5개 목적지), 네이버 뉴스 브리핑 카드, 토스 피드의 큰 글씨·넉넉한 여백 */
+:root{--muted:#62625c}
+.views .ico,.views .ls{display:none}
+.rolebar{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.rolebar::-webkit-scrollbar{display:none}
+.rolebar button{appearance:none;font:inherit;font-size:14px;font-weight:650;color:var(--sub);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;white-space:nowrap;flex:none}
+.rolebar button span{margin-left:5px;color:var(--muted);font-weight:600}
+.rolebar button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.rolebar button[aria-pressed="true"] span{color:inherit;opacity:.75}
+.rolewrap{display:flex;flex-direction:column;gap:8px}
+.rolewrap .rh{font-size:14px;font-weight:700;color:var(--sub)}
+.rolewrap .rn{font-size:14px;color:var(--muted);margin:0}
+.rtags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.rtags span{font-size:12.5px;font-weight:650;color:var(--sub);background:var(--soft);border-radius:6px;padding:1px 8px}
+.week[data-role] li[data-roles].off{display:none}
+.week[data-role] .cat.off{display:none}
+.mweek{display:none}
+@media (max-width:560px){
+  /* 작은 글씨 바닥값 */
+.kicker{font-size:14.5px}
+.srcs{font-size:14.5px}
+.sh .r{font-size:14.5px}
+.rcard h3 small{font-size:14px}
+.tg{font-size:14.5px}
+ol.rl .n{font-size:14.5px}
+ol.rl .k{font-size:13.5px}
+ol.rl .ch{font-size:13.5px}
+ol.rl .ch.nw{font-size:13px}
+.note{font-size:14px}
+/* weeks nav */
+.weeknav{font-size:14.5px}
+.point b{font-size:14.5px}
+.cat h3{font-size:14.5px}
+.meta{font-size:14px}
+.tag{font-size:13.5px}
+.ld{font-size:14px}
+.digest .dh{font-size:14.5px}
+.digest dt{font-size:14.5px}
+.gtabs button{font-size:15px}
+.gtabs button small{font-size:13.5px}
+.rx-wk{font-size:14.5px}
+.rx-wk select{font-size:14.5px}
+.rcd h3.sec{font-size:14.5px}
+.rx .mt{font-size:14.5px}
+.scalelab{font-size:13.5px}
+.issue .src,.rx .src{font-size:14px}
+.pt{font-size:13.5px}
+ol.tl .d{font-size:14.5px}
+ul.miss li{font-size:15px}
+ul.acc li{font-size:15px}
+.st{font-size:14px}
+.wpager button{font-size:15px}
+.wpos{font-size:14.5px}
+.lb{font-size:14px}
+.lens a.gl{font-size:14.5px}
+.found .lk a,.found .lk button{font-size:15px}
+dl.ins dt{font-size:14.5px}
+ol.mv .c{font-size:14px}
+ol.mv p{font-size:14.5px}
+ol.mv p a{font-size:14px}
+table.bm th{font-size:14px}
+table.bm a{font-size:14px}
+.cmp h4{font-size:14.5px}
+ol.cal .d{font-size:14.5px}
+details.past summary{font-size:14.5px}
+.annav a{font-size:14.5px}
+/* 지표 노트 */
+.terms-all{font-size:14.5px}
+.tnote h4{font-size:14.5px}
+.tnote dt small{font-size:14px}
+ol.lch .d{font-size:14.5px}
+ol.lch .meta{font-size:14.5px}
+ol.lch p{font-size:15px}
+ol.lch .src a{font-size:14px}
+.bd{font-size:13.5px}
+table.vst thead th small{font-size:14px}
+table.vst tbody th{font-size:14.5px}
+table.vst td a{font-size:14px}
+table.vst td a.gl{font-size:14.5px}
+.co .cnt{font-size:14.5px}
+.co h4{font-size:14.5px}
+.co li small{font-size:14.5px}
+.co .none{font-size:15px}
+.co .nt{font-size:15px}
+/* 이슈 용어 태그 */
+.ttags{font-size:14.5px}
+.ttags a{font-size:14.5px}
+ul.jnow .due{font-size:14.5px}
+ul.jnow small{font-size:14.5px}
+article.term h3 small{font-size:14.5px}
+article.term li .wh{font-size:14.5px}
+.lens details.more summary{font-size:14.5px}
+details.fold > summary span{font-size:14.5px}
+.fcnum span{font-size:14.5px}
+.fc .qn{font-size:14.5px}
+.fc .face .en{font-size:15px}
+.fc .face .hint{font-size:14px}
+.fc .back h3 small{font-size:14.5px}
+.fc .back dt{font-size:14px}
+.fc .back a{font-size:14.5px}
+.fc .rate small{font-size:13.5px}
+article.term .fx{font-size:15px}
+.tmode button{font-size:15px}
+.qzsc button{font-size:15px}
+.qz .qn{font-size:14.5px}
+.mc-legend button{font-size:14.5px}
+.mc-grid .wd{font-size:13.5px}
+.mc-cell .n{font-size:14.5px}
+.mc-cell .lbl{font-size:13.5px}
+.mc-cell .more{font-size:13px}
+.mc-day h3 small{font-size:14.5px}
+ul.mcl .kb{font-size:14px}
+ul.mcl .t small{font-size:14.5px}
+ul.mcl .x{font-size:14.5px}
+.mc-day .up{font-size:14.5px}
+.lens .ik{font-size:14.5px}
+footer{font-size:14.5px}
+.rfil button{font-size:14.5px}
+.rfil button span{font-size:13.5px}
+.rmore{font-size:14.5px}
+.etc .eh{font-size:14px}
+.etc summary::after{font-size:13.5px}
+.etc .em{font-size:14px}
+.etc .ti2{font-size:14.5px}
+.gleg{font-size:14px}
+.seg button{font-size:14.5px}
+.pubs{font-size:14px}
+ol.rl .bm{font-size:13.5px}
+.appnote{font-size:14.5px}
+  html{scroll-padding-top:72px}
+  html,body{overflow-x:clip}
+  body{font-size:16px;line-height:1.7;padding:0 16px calc(96px + env(safe-area-inset-bottom))}
+  .wrap{gap:24px}
+  header{position:sticky;top:0;z-index:20;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;margin:0 -16px;padding:12px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
+  header .kicker,header .lede,header .appnote{display:none}
+  header h1{font-size:21px;line-height:1.3}
+  .mweek{display:block;font-size:14px;font-weight:650;color:var(--sub);white-space:nowrap}
+  /* 아래 탭 바 */
+  .views{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0!important;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;flex-wrap:nowrap;overflow:visible;gap:0;background:var(--surface);border-top:1px solid var(--line);border-bottom:0;padding:6px 2px calc(8px + env(safe-area-inset-bottom))}
+  .views button{display:flex;flex-direction:column;align-items:center;gap:3px;margin:0;padding:4px 0;border:0;font-size:13px;font-weight:650;color:var(--muted);letter-spacing:-.02em}
+  .views button .lf{display:none}
+  .views .ls{display:block;line-height:1.3}
+  .views .ico{display:grid;place-items:center;width:56px;height:30px;border-radius:15px}
+  .views .ico svg{width:23px;height:23px}
+  .views button[aria-selected="true"]{color:var(--ink);border:0}
+  .views button[aria-selected="true"] .ico{background:var(--accent-soft);color:var(--accent)}
+  /* 브리핑: 이번 주 기사 먼저, 순위·바로가기는 아래로 */
+  #v-brief{display:flex;flex-direction:column;gap:28px}
+  #v-brief>*{order:1}
+  #v-brief>.ranks{order:3}
+  #v-brief>.links{order:4;display:flex;overflow-x:auto;scrollbar-width:none;gap:8px}
+  #v-brief>.links a{flex:none;min-width:150px}
+  .sh{padding-bottom:10px}
+  .sh h2{font-size:21px}
+  .digest{padding:4px 16px;border-radius:16px}
+  .digest .dh{font-size:15px;padding:14px 0 2px;color:var(--ink)}
+  .digest .row{grid-template-columns:minmax(0,1fr);gap:2px;padding:14px 0}
+  .digest dt{font-size:14px;height:auto}
+  .digest dd{font-size:16px;line-height:1.75}
+  .cat h3{font-size:15.5px;color:var(--ink);margin-bottom:2px}
+  ul.items li{grid-template-columns:minmax(0,1fr);gap:4px;padding:18px 0}
+  .meta{display:flex;gap:8px;font-size:14px}
+  .meta b{display:inline}
+  .ti{font-size:18px;line-height:1.45;font-weight:700}
+  .sum{font-size:16px;line-height:1.75;margin-top:6px}
+  .tag{font-size:13px}
+  .rtags span{font-size:13.5px}
+  ol.rl.cols,ol.rl.cols2{columns:1}
+  ol.rl li{grid-template-columns:30px 36px minmax(0,1fr) auto;font-size:16px;padding:10px 0}
+  ol.rl .n{font-size:15px}
+  ol.rl .k{font-size:13.5px}
+  ol.rl .ch,ol.rl .ch.nw{font-size:13px}
+  .rolebar button{font-size:15px;padding:8px 15px}
+  /* 나쵸 말풍선: 좁은 화면에선 나쵸를 위에 작게, 말풍선은 한 줄 가득 */
+  .kong-hi{flex-direction:column;align-items:flex-start;gap:6px}
+  .kong-hi .kong{width:88px;height:51px}
+  .bub{font-size:16px;line-height:1.75;padding:14px 16px}
+  .bub::before{display:none}
+  .say{flex-direction:column;gap:2px}
+  .say .kong{width:52px;height:30px;margin:0}
+  .say .bub{font-size:15.5px;padding:12px 14px}
+  .lens h3{font-size:18.5px}
+  .lens .sum{font-size:16px}
+  .lb{font-size:13.5px}
+  /* 옆으로 미는 칩 줄 (주차·게임·직무) */
+  .weeknav,.gtabs,.rolebar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px}
+  .weeknav::-webkit-scrollbar,.gtabs::-webkit-scrollbar{display:none}
+  .weeknav>*,.gtabs button{flex:none}
+  .rx-top>.gwrap{flex:1 1 100%;max-width:100%;min-width:0}
+  .view,.rx,.view>*{min-width:0;max-width:100%}
+  .weeknav a{font-size:15px;padding:6px 14px}
+  .gtabs button{font-size:15px;padding:8px 14px}
+  .wpager{font-size:14px}
+  .wpager button{font-size:14.5px;padding:8px 12px}
+  .etc summary{grid-template-columns:50px minmax(0,1fr) auto;font-size:15.5px;padding:12px 0}
+  .etc .em{font-size:14px;white-space:nowrap}
+}
 </style>
 </head>
 <body>
@@ -5930,6 +6129,64 @@ window.addEventListener('hashchange', fromHash);
 fromHash();
 })();
 
+</script>
+<script>
+/* ---------- 휴대폰 앱 화면 + 직무로 보기 ---------- */
+(function(){
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const D = (() => { try { return JSON.parse(document.getElementById('briefing-data').textContent); } catch (_) { return {weeks: []}; } })();
+const ICON = {"brief": "<path d=\"M5 4h11a2 2 0 0 1 2 2v13H7a2 2 0 0 1-2-2V4z\"/><path d=\"M18 9h1.5A1.5 1.5 0 0 1 21 10.5V18a2 2 0 0 1-2 2\"/><path d=\"M8.5 8h6M8.5 11.5h6M8.5 15h4\"/>", "react": "<path d=\"M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A2 2 0 0 1 4 14z\"/><path d=\"M8.5 9h7M8.5 12h4.5\"/>", "anal": "<path d=\"M4 20h16\"/><path d=\"M7 16v-4M12 16V7M17 16v-6\"/>", "jobs": "<rect x=\"3.5\" y=\"7\" width=\"17\" height=\"12\" rx=\"2\"/><path d=\"M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3.5 12.5h17\"/>", "terms": "<rect x=\"6.5\" y=\"4\" width=\"13\" height=\"16\" rx=\"2\"/><path d=\"M4.5 7v11a2 2 0 0 0 2 2\"/><path d=\"M10 9h6M10 12.5h4\"/>"}, SHORT = {"brief": "브리핑", "react": "반응", "anal": "분석", "jobs": "채용", "terms": "노트"};
+// 1) 아래 탭 바: 아이콘 + 짧은 이름 (넓은 화면에선 원래 이름)
+document.querySelectorAll('.views [role="tab"]').forEach(b => {
+  const k = b.id.replace('tab-', ''); if (!ICON[k] || b.querySelector('.ls')) return;
+  b.innerHTML = `<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg></span><span class="lf">${esc(b.textContent)}</span><span class="ls" aria-hidden="true">${SHORT[k]}</span>`;
+});
+const mob = matchMedia('(max-width:560px)');
+document.querySelector('.views').addEventListener('click', e => { if (mob.matches && e.target.closest('[role="tab"]')) window.scrollTo(0, 0); });
+// 2) 머리줄에 이번 주 표시, 앱 안내는 노트 탭 위로
+const h = $('header'); if (h && D.weeks[0] && !$('.mweek')) h.insertAdjacentHTML('beforeend', `<span class="mweek">${esc(D.weeks[0].label)}</span>`);
+const note = $('#appNote'), vt = $('#v-terms');
+if (note && vt && mob.matches && note.textContent.trim()) { const p = note.cloneNode(true); p.id = 'appNoteM'; p.classList.remove('me-only'); p.style.cssText = 'display:block;margin:0 0 4px'; vt.prepend(p); }
+// 3) 직무로 보기: 기사마다 마케팅·사업PM·운영 태그 (기사에 roles가 있으면 그대로, 없으면 낱말로 추정)
+const ROLE = {
+  '마케팅': ['마케팅', '광고', '프로모션', '사전예약', '쇼케이스', '콜라보', '협업', '인플루언서', '스트리머', '팝업', '오프라인', '행사', '시상', '수상', 'TGA', '지스타', '트레일러', '티저', '홍보', '브랜드', '캠페인', '굿즈', '쿠폰', '기념'],
+  '사업PM': ['매출', '순위', 'BM', '과금', '패키지', '상품', '결제', '투자', '인수', '합병', '대표', '실적', '영업이익', '퍼블리', '계약', '판호', '글로벌', '해외', '중국', '일본', '북미', '출시', '정식 서비스', '서비스 종료', '구독', '패스', '가격', '상장', '주가', 'IP', '유료'],
+  '운영': ['업데이트', '점검', '서버', '보상', '이벤트', '패치', '소통', '라이브', '개발자 노트', '간담회', '공지', '오류', '버그', '해킹', '작업장', '매크로', '제재', '운영', '시즌', '밸런스', '신규 클래스', '콘텐츠', '커뮤니티', '사과']
+};
+const NAMES = Object.keys(ROLE);
+const rolesOf = i => (Array.isArray(i.roles) && i.roles.length) ? i.roles.filter(r => ROLE[r]) : NAMES.filter(r => ROLE[r].some(k => `${i.title} ${i.sum} ${i.tag || ''}`.includes(k)));
+const CATS = ['mmo', 'gacha', 'mobile', 'pc', 'biz'];
+(D.weeks || []).forEach(w => {
+  const sec = document.getElementById(w.id); if (!sec || sec.querySelector('.rolebar')) return;
+  const cnt = {}; let all = 0;
+  CATS.forEach(k => {
+    const cat = document.getElementById(`${w.id}-${k}`); if (!cat) return;
+    const its = w.items.filter(i => i.cat === k), lis = cat.querySelectorAll('ul.items > li, .etc li');
+    lis.forEach((li, n) => {
+      const it = its[n]; if (!it) return; all++;
+      const rs = rolesOf(it); li.dataset.roles = rs.join(' ');
+      rs.forEach(r => cnt[r] = (cnt[r] || 0) + 1);
+      if (rs.length) { const t = `<div class="rtags">${rs.map(r => `<span>${esc(r)}</span>`).join('')}</div>`; const tgt = li.querySelector('details > p.sum') || li.querySelector(':scope > div:last-child'); if (tgt) tgt.insertAdjacentHTML('beforeend', t); }
+    });
+  });
+  const bar = `<div class="rolewrap"><b class="rh">직무로 보기</b><div class="rolebar" role="group" aria-label="직무로 거르기">` +
+    [['', '전체', all]].concat(NAMES.map(r => [r, r, cnt[r] || 0])).map(([v, l, n]) => `<button type="button" data-role="${esc(v)}" aria-pressed="${v === ''}">${esc(l)}<span>${n}</span></button>`).join('') +
+    `</div><p class="rn" hidden></p></div>`;
+  const anchor = document.getElementById(`${w.id}-sum`) || sec.querySelector('.sh');
+  anchor.insertAdjacentHTML('afterend', bar);
+  sec.querySelector('.rolebar').addEventListener('click', e => {
+    const b = e.target.closest('button[data-role]'); if (!b) return;
+    const r = b.dataset.role;
+    sec.querySelectorAll('.rolebar button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    if (r) sec.dataset.role = r; else delete sec.dataset.role;
+    sec.querySelectorAll('li[data-roles]').forEach(li => li.classList.toggle('off', !!r && !li.dataset.roles.split(' ').includes(r)));
+    sec.querySelectorAll('.cat').forEach(c => c.classList.toggle('off', !!r && !c.querySelector('li[data-roles]:not(.off)')));
+    sec.querySelectorAll('.etc details').forEach(d => { if (r) d.open = true; });
+    const rn = sec.querySelector('.rn'); rn.hidden = !r; rn.textContent = r ? `${r} 쪽에서 볼 소식 ${cnt[r] || 0}건입니다. 기사 제목과 요약의 낱말로 고른 것이라 빠진 기사가 있을 수 있습니다.` : '';
+  });
+});
+})();
 </script>
 <script>
 /* ---------- 안드로이드 앱: 폰 안에서 예약하는 알림 ----------
