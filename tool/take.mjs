@@ -2,7 +2,7 @@
 import {chromium} from 'playwright';
 import {readFileSync, mkdirSync} from 'node:fs';
 const W = +(process.env.W || 375), H = 812;
-const files = (process.env.FILES || 'before,after').split(',');
+const files = (process.env.FILES || 'after').split(',');
 const views = [['brief', ''], ['react', '#reaction'], ['anal', '#analysis'], ['jobs', '#jobs'], ['terms', '#terms'], ['cards', '#cards']];
 const browser = await chromium.launch();
 mkdirSync('out', {recursive: true});
@@ -22,6 +22,8 @@ for (const f of files) {
       const url = `https://hyerin-nacho.github.io/game-briefing/${mode === 'me' ? '?me=1' : '?me=0'}${hash}`;
       await page.goto(url, {waitUntil: 'networkidle'}).catch(() => {});
       await page.waitForTimeout(800);
+      const wide = await page.evaluate(() => { const W = innerWidth, out = []; document.querySelectorAll('body *').forEach(e => { const r = e.getBoundingClientRect(); if (r.width > 0 && r.right > W + 1 && out.length < 12) out.push(`${e.tagName.toLowerCase()}#${e.id}.${String(e.className).slice(0,40)} w=${Math.round(r.width)} r=${Math.round(r.right)}`); }); return out; });
+      if (wide.length) (await import('node:fs')).appendFileSync('out/wide.txt', `${f} ${mode} ${name}\n  ` + wide.join('\n  ') + '\n');
       await page.screenshot({path: `out/${f}-${W}-${mode}-${name}.png`, fullPage: true});
       await ctx.close();
     }
