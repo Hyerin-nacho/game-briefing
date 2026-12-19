@@ -5879,10 +5879,11 @@ function renderVs(list, games, bm){
       if (lab === '과금 포인트') return `<tr><th>${lab}</th>${gs.map(g => { const b = (bm || []).filter(x => x[0] === g.name).slice(0, 2); return `<td data-g="${esc(g.name)}">${b.length ? b.map(x => `${esc(x[2])}: ${esc(x[3])} (${esc(x[1])})${x[4] ? link(x[4], '출처') : ''}`).join('<br>') : '<span class="none">이번 주 자료 없음</span>'}</td>`; }).join('')}</tr>`;
       return `<tr><th>${lab}</th>${gs.map(g => cell(null, g)).join('')}</tr>`;
     };
+    const framed = FRAME.map(([l, re]) => rowOf(l, re)).join('');
     const rest = (v.rows || []).filter((_, n) => !used.has(n));
     return `<article class="rcd"><p class="mt">${esc(v.title)}</p><h3 class="sec">${esc(v.lead)}</h3>
     <div class="vs"><table class="vst"><thead><tr><th></th>${gs.map(g => `<th>${esc(g.name)}<small>${esc(g.rank || '')}</small></th>`).join('')}</tr></thead><tbody>
-    ${FRAME.map(([l, re]) => rowOf(l, re)).join('')}
+    ${framed}
     ${rest.map(([lab, cells]) => `<tr><th>${esc(lab)}</th>${cells.map((c, n) => cell(c, gs[n] || {name: ''})).join('')}</tr>`).join('')}
     <tr><th>이용자 반응</th>${gs.map(g => `<td data-g="${esc(g.name)}">${g.moodText ? `<b>${esc(g.moodText)}</b> · ` : ''}${esc(g.verdict || '')}<br><a class="gl" href="#reaction-${esc(g.id)}">반응 보기 →</a></td>`).join('')}</tr>
     </tbody></table></div>
