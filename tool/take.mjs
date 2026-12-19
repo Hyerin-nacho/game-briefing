@@ -1,17 +1,18 @@
 // 휴대폰 폭 화면 캡처: before.html / after.html 를 GitHub 사이트 주소로 띄워 탭마다 찍습니다.
 import {chromium} from 'playwright';
 import {readFileSync, mkdirSync} from 'node:fs';
-const W = +(process.env.W || 375), H = 812;
+const WS = (process.env.W || '360').split(',').map(Number);
 const files = (process.env.FILES || 'after').split(',');
 const views = [['brief', ''], ['react', '#reaction'], ['anal', '#analysis'], ['jobs', '#jobs'], ['terms', '#terms'], ['cards', '#cards']];
 const browser = await chromium.launch();
 mkdirSync('out', {recursive: true});
+for (const W of WS) { const H = W > 800 ? 900 : 812;
 for (const f of files) {
   const html = readFileSync(`${f}.html`, 'utf8');
   for (const [name, hash] of views) {
     for (const mode of ['me', 'public']) {
       if (mode === 'public' && !['brief', 'anal'].includes(name)) continue;
-      const ctx = await browser.newContext({viewport: {width: W, height: H}, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul', userAgent: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36'});
+      const ctx = await browser.newContext({viewport: {width: W, height: H}, deviceScaleFactor: W > 800 ? 1 : 2, isMobile: W <= 800, hasTouch: W <= 800, locale: 'ko-KR', timezoneId: 'Asia/Seoul', userAgent: W > 800 ? undefined : 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36'});
       const page = await ctx.newPage();
       await page.route('https://hyerin-nacho.github.io/game-briefing/**', r => {
         const u = new URL(r.request().url());
@@ -28,5 +29,6 @@ for (const f of files) {
       await ctx.close();
     }
   }
+}
 }
 await browser.close();
