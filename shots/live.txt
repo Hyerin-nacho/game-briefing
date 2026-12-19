@@ -1,0 +1,396 @@
+== W=320 zoom=1 fixDeployed=true
+sw=320 iw=320 mode=app hash=#reaction
+  visible views=v-react
+  chips=9
+  chip 0 도깨비의세계 모바일 1위 , 분위기  :: sw=320 iw=320 mode=app hash=#reaction-dokkaebi
+  chip 1 리니지M 모바일 3위 · 12월 1주 :: sw=320 iw=320 mode=app hash=#reaction-lineagem
+  chip 2 리그 오브 레전드 PC방 1위 , 분 :: sw=320 iw=320 mode=app hash=#reaction-lol
+  chip 3 제우스: 오만의 신 모바일 2위 ,  :: sw=320 iw=320 mode=app hash=#reaction-zeus
+  chip 4 템빨: 오버기어드 모바일 4위 · 1 :: sw=320 iw=320 mode=app hash=#reaction-tembbal
+  chip 5 리니지 클래식 PC방 9위 , 분위기 :: sw=320 iw=320 mode=app hash=#reaction-lclassic
+  chip 6 승리의 여신: 니케 모바일 13위 , :: sw=320 iw=320 mode=app hash=#reaction-nikke
+  chip 7 에픽세븐 모바일 38위 , 분위기 조 :: sw=320 iw=320 mode=app hash=#reaction-epic7
+  chip 8 패스 오브 엑자일 2 신작 · 12. :: sw=320 iw=320 mode=app hash=#reaction-poe2
+  after search :: sw=320 iw=320 mode=app hash=#reaction-poe2
+== W=320 zoom=1.3 fixDeployed=true
+sw=320 iw=320 mode=app hash=#reaction
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  chips=9
+  chip 0 도깨비의세계 모바일 1위 , 분위기  :: sw=320 iw=320 mode=app hash=#reaction-dokkaebi
+sw=320 iw=320 mode=app hash=#reaction-dokkaebi
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  chip 1 리니지M 모바일 3위 · 12월 1주 :: sw=320 iw=320 mode=app hash=#reaction-lineagem
+sw=320 iw=320 mode=app hash=#reaction-lineagem
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  chip 2 리그 오브 레전드 PC방 1위 , 분 :: sw=320 iw=320 mode=app hash=#reaction-lol
+sw=320 iw=320 mode=app hash=#reaction-lol
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  chip 3 제우스: 오만의 신 모바일 2위 ,  :: sw=320 iw=320 mode=app hash=#reaction-zeus
+sw=320 iw=320 mode=app hash=#reaction-zeus
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  chip 4 템빨: 오버기어드 모바일 4위 · 1 :: sw=320 iw=320 mode=app hash=#reaction-tembbal
+sw=320 iw=320 mode=app hash=#reaction-tembbal
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  chip 5 리니지 클래식 PC방 9위 , 분위기 :: sw=320 iw=320 mode=app hash=#reaction-lclassic
+sw=320 iw=320 mode=app hash=#reaction-lclassic
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  chip 6 승리의 여신: 니케 모바일 13위 , :: sw=320 iw=320 mode=app hash=#reaction-nikke
+sw=320 iw=320 mode=app hash=#reaction-nikke
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  chip 7 에픽세븐 모바일 38위 , 분위기 조 :: sw=320 iw=320 mode=app hash=#reaction-epic7
+sw=320 iw=320 mode=app hash=#reaction-epic7
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  chip 8 패스 오브 엑자일 2 신작 · 12. :: sw=320 iw=320 mode=app hash=#reaction-poe2
+sw=320 iw=320 mode=app hash=#reaction-poe2
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  after search :: sw=320 iw=320 mode=app hash=#reaction-poe2
+== W=360 zoom=1 fixDeployed=true
+sw=360 iw=360 mode=app hash=#reaction
+  visible views=v-react
+  chips=9
+  chip 0 도깨비의세계 모바일 1위 , 분위기  :: sw=360 iw=360 mode=app hash=#reaction-dokkaebi
+  chip 1 리니지M 모바일 3위 · 12월 1주 :: sw=360 iw=360 mode=app hash=#reaction-lineagem
+  chip 2 리그 오브 레전드 PC방 1위 , 분 :: sw=360 iw=360 mode=app hash=#reaction-lol
+  chip 3 제우스: 오만의 신 모바일 2위 ,  :: sw=360 iw=360 mode=app hash=#reaction-zeus
+  chip 4 템빨: 오버기어드 모바일 4위 · 1 :: sw=360 iw=360 mode=app hash=#reaction-tembbal
+  chip 5 리니지 클래식 PC방 9위 , 분위기 :: sw=360 iw=360 mode=app hash=#reaction-lclassic
+  chip 6 승리의 여신: 니케 모바일 13위 , :: sw=360 iw=360 mode=app hash=#reaction-nikke
+  chip 7 에픽세븐 모바일 38위 , 분위기 조 :: sw=360 iw=360 mode=app hash=#reaction-epic7
+  chip 8 패스 오브 엑자일 2 신작 · 12. :: sw=360 iw=360 mode=app hash=#reaction-poe2
+  after search :: sw=360 iw=360 mode=app hash=#reaction-poe2
+== W=360 zoom=1.3 fixDeployed=true
+sw=360 iw=360 mode=app hash=#reaction
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  chips=9
+  chip 0 도깨비의세계 모바일 1위 , 분위기  :: sw=360 iw=360 mode=app hash=#reaction-dokkaebi
+sw=360 iw=360 mode=app hash=#reaction-dokkaebi
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  chip 1 리니지M 모바일 3위 · 12월 1주 :: sw=360 iw=360 mode=app hash=#reaction-lineagem
+sw=360 iw=360 mode=app hash=#reaction-lineagem
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  chip 2 리그 오브 레전드 PC방 1위 , 분 :: sw=360 iw=360 mode=app hash=#reaction-lol
+sw=360 iw=360 mode=app hash=#reaction-lol
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  chip 3 제우스: 오만의 신 모바일 2위 ,  :: sw=360 iw=360 mode=app hash=#reaction-zeus
+sw=360 iw=360 mode=app hash=#reaction-zeus
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  chip 4 템빨: 오버기어드 모바일 4위 · 1 :: sw=360 iw=360 mode=app hash=#reaction-tembbal
+sw=360 iw=360 mode=app hash=#reaction-tembbal
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  chip 5 리니지 클래식 PC방 9위 , 분위기 :: sw=360 iw=360 mode=app hash=#reaction-lclassic
+sw=360 iw=360 mode=app hash=#reaction-lclassic
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  chip 6 승리의 여신: 니케 모바일 13위 , :: sw=360 iw=360 mode=app hash=#reaction-nikke
+sw=360 iw=360 mode=app hash=#reaction-nikke
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  chip 7 에픽세븐 모바일 38위 , 분위기 조 :: sw=360 iw=360 mode=app hash=#reaction-epic7
+sw=360 iw=360 mode=app hash=#reaction-epic7
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  chip 8 패스 오브 엑자일 2 신작 · 12. :: sw=360 iw=360 mode=app hash=#reaction-poe2
+sw=360 iw=360 mode=app hash=#reaction-poe2
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  after search :: sw=360 iw=360 mode=app hash=#reaction-poe2
+== W=375 zoom=1 fixDeployed=true
+sw=375 iw=375 mode=app hash=#reaction
+  visible views=v-react
+  chips=9
+  chip 0 도깨비의세계 모바일 1위 , 분위기  :: sw=375 iw=375 mode=app hash=#reaction-dokkaebi
+  chip 1 리니지M 모바일 3위 · 12월 1주 :: sw=375 iw=375 mode=app hash=#reaction-lineagem
+  chip 2 리그 오브 레전드 PC방 1위 , 분 :: sw=375 iw=375 mode=app hash=#reaction-lol
+  chip 3 제우스: 오만의 신 모바일 2위 ,  :: sw=375 iw=375 mode=app hash=#reaction-zeus
+  chip 4 템빨: 오버기어드 모바일 4위 · 1 :: sw=375 iw=375 mode=app hash=#reaction-tembbal
+  chip 5 리니지 클래식 PC방 9위 , 분위기 :: sw=375 iw=375 mode=app hash=#reaction-lclassic
+  chip 6 승리의 여신: 니케 모바일 13위 , :: sw=375 iw=375 mode=app hash=#reaction-nikke
+  chip 7 에픽세븐 모바일 38위 , 분위기 조 :: sw=375 iw=375 mode=app hash=#reaction-epic7
+  chip 8 패스 오브 엑자일 2 신작 · 12. :: sw=375 iw=375 mode=app hash=#reaction-poe2
+  after search :: sw=375 iw=375 mode=app hash=#reaction-poe2
+== W=375 zoom=1.3 fixDeployed=true
+sw=375 iw=375 mode=app hash=#reaction
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  chips=9
+  chip 0 도깨비의세계 모바일 1위 , 분위기  :: sw=375 iw=375 mode=app hash=#reaction-dokkaebi
+sw=375 iw=375 mode=app hash=#reaction-dokkaebi
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  chip 1 리니지M 모바일 3위 · 12월 1주 :: sw=375 iw=375 mode=app hash=#reaction-lineagem
+sw=375 iw=375 mode=app hash=#reaction-lineagem
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  chip 2 리그 오브 레전드 PC방 1위 , 분 :: sw=375 iw=375 mode=app hash=#reaction-lol
+sw=375 iw=375 mode=app hash=#reaction-lol
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  chip 3 제우스: 오만의 신 모바일 2위 ,  :: sw=375 iw=375 mode=app hash=#reaction-zeus
+sw=375 iw=375 mode=app hash=#reaction-zeus
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  chip 4 템빨: 오버기어드 모바일 4위 · 1 :: sw=375 iw=375 mode=app hash=#reaction-tembbal
+sw=375 iw=375 mode=app hash=#reaction-tembbal
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  chip 5 리니지 클래식 PC방 9위 , 분위기 :: sw=375 iw=375 mode=app hash=#reaction-lclassic
+sw=375 iw=375 mode=app hash=#reaction-lclassic
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  chip 6 승리의 여신: 니케 모바일 13위 , :: sw=375 iw=375 mode=app hash=#reaction-nikke
+sw=375 iw=375 mode=app hash=#reaction-nikke
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  chip 7 에픽세븐 모바일 38위 , 분위기 조 :: sw=375 iw=375 mode=app hash=#reaction-epic7
+sw=375 iw=375 mode=app hash=#reaction-epic7
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  chip 8 패스 오브 엑자일 2 신작 · 12. :: sw=375 iw=375 mode=app hash=#reaction-poe2
+sw=375 iw=375 mode=app hash=#reaction-poe2
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  after search :: sw=375 iw=375 mode=app hash=#reaction-poe2
+== W=390 zoom=1 fixDeployed=true
+sw=390 iw=390 mode=app hash=#reaction
+  visible views=v-react
+  chips=9
+  chip 0 도깨비의세계 모바일 1위 , 분위기  :: sw=390 iw=390 mode=app hash=#reaction-dokkaebi
+  chip 1 리니지M 모바일 3위 · 12월 1주 :: sw=390 iw=390 mode=app hash=#reaction-lineagem
+  chip 2 리그 오브 레전드 PC방 1위 , 분 :: sw=390 iw=390 mode=app hash=#reaction-lol
+  chip 3 제우스: 오만의 신 모바일 2위 ,  :: sw=390 iw=390 mode=app hash=#reaction-zeus
+  chip 4 템빨: 오버기어드 모바일 4위 · 1 :: sw=390 iw=390 mode=app hash=#reaction-tembbal
+  chip 5 리니지 클래식 PC방 9위 , 분위기 :: sw=390 iw=390 mode=app hash=#reaction-lclassic
+  chip 6 승리의 여신: 니케 모바일 13위 , :: sw=390 iw=390 mode=app hash=#reaction-nikke
+  chip 7 에픽세븐 모바일 38위 , 분위기 조 :: sw=390 iw=390 mode=app hash=#reaction-epic7
+  chip 8 패스 오브 엑자일 2 신작 · 12. :: sw=390 iw=390 mode=app hash=#reaction-poe2
+  after search :: sw=390 iw=390 mode=app hash=#reaction-poe2
+== W=390 zoom=1.3 fixDeployed=true
+sw=390 iw=390 mode=app hash=#reaction
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  chips=9
+  chip 0 도깨비의세계 모바일 1위 , 분위기  :: sw=390 iw=390 mode=app hash=#reaction-dokkaebi
+sw=390 iw=390 mode=app hash=#reaction-dokkaebi
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  chip 1 리니지M 모바일 3위 · 12월 1주 :: sw=390 iw=390 mode=app hash=#reaction-lineagem
+sw=390 iw=390 mode=app hash=#reaction-lineagem
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  chip 2 리그 오브 레전드 PC방 1위 , 분 :: sw=390 iw=390 mode=app hash=#reaction-lol
+sw=390 iw=390 mode=app hash=#reaction-lol
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  chip 3 제우스: 오만의 신 모바일 2위 ,  :: sw=390 iw=390 mode=app hash=#reaction-zeus
+sw=390 iw=390 mode=app hash=#reaction-zeus
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  chip 4 템빨: 오버기어드 모바일 4위 · 1 :: sw=390 iw=390 mode=app hash=#reaction-tembbal
+sw=390 iw=390 mode=app hash=#reaction-tembbal
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  chip 5 리니지 클래식 PC방 9위 , 분위기 :: sw=390 iw=390 mode=app hash=#reaction-lclassic
+sw=390 iw=390 mode=app hash=#reaction-lclassic
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  chip 6 승리의 여신: 니케 모바일 13위 , :: sw=390 iw=390 mode=app hash=#reaction-nikke
+sw=390 iw=390 mode=app hash=#reaction-nikke
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  chip 7 에픽세븐 모바일 38위 , 분위기 조 :: sw=390 iw=390 mode=app hash=#reaction-epic7
+sw=390 iw=390 mode=app hash=#reaction-epic7
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  chip 8 패스 오브 엑자일 2 신작 · 12. :: sw=390 iw=390 mode=app hash=#reaction-poe2
+sw=390 iw=390 mode=app hash=#reaction-poe2
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  after search :: sw=390 iw=390 mode=app hash=#reaction-poe2
+== W=412 zoom=1 fixDeployed=true
+sw=412 iw=412 mode=app hash=#reaction
+  visible views=v-react
+  chips=9
+  chip 0 도깨비의세계 모바일 1위 , 분위기  :: sw=412 iw=412 mode=app hash=#reaction-dokkaebi
+  chip 1 리니지M 모바일 3위 · 12월 1주 :: sw=412 iw=412 mode=app hash=#reaction-lineagem
+  chip 2 리그 오브 레전드 PC방 1위 , 분 :: sw=412 iw=412 mode=app hash=#reaction-lol
+  chip 3 제우스: 오만의 신 모바일 2위 ,  :: sw=412 iw=412 mode=app hash=#reaction-zeus
+  chip 4 템빨: 오버기어드 모바일 4위 · 1 :: sw=412 iw=412 mode=app hash=#reaction-tembbal
+  chip 5 리니지 클래식 PC방 9위 , 분위기 :: sw=412 iw=412 mode=app hash=#reaction-lclassic
+  chip 6 승리의 여신: 니케 모바일 13위 , :: sw=412 iw=412 mode=app hash=#reaction-nikke
+  chip 7 에픽세븐 모바일 38위 , 분위기 조 :: sw=412 iw=412 mode=app hash=#reaction-epic7
+  chip 8 패스 오브 엑자일 2 신작 · 12. :: sw=412 iw=412 mode=app hash=#reaction-poe2
+  after search :: sw=412 iw=412 mode=app hash=#reaction-poe2
+== W=412 zoom=1.3 fixDeployed=true
+sw=412 iw=412 mode=app hash=#reaction
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  chips=9
+  chip 0 도깨비의세계 모바일 1위 , 분위기  :: sw=412 iw=412 mode=app hash=#reaction-dokkaebi
+sw=412 iw=412 mode=app hash=#reaction-dokkaebi
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  chip 1 리니지M 모바일 3위 · 12월 1주 :: sw=412 iw=412 mode=app hash=#reaction-lineagem
+sw=412 iw=412 mode=app hash=#reaction-lineagem
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  chip 2 리그 오브 레전드 PC방 1위 , 분 :: sw=412 iw=412 mode=app hash=#reaction-lol
+sw=412 iw=412 mode=app hash=#reaction-lol
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  chip 3 제우스: 오만의 신 모바일 2위 ,  :: sw=412 iw=412 mode=app hash=#reaction-zeus
+sw=412 iw=412 mode=app hash=#reaction-zeus
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  chip 4 템빨: 오버기어드 모바일 4위 · 1 :: sw=412 iw=412 mode=app hash=#reaction-tembbal
+sw=412 iw=412 mode=app hash=#reaction-tembbal
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  chip 5 리니지 클래식 PC방 9위 , 분위기 :: sw=412 iw=412 mode=app hash=#reaction-lclassic
+sw=412 iw=412 mode=app hash=#reaction-lclassic
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  chip 6 승리의 여신: 니케 모바일 13위 , :: sw=412 iw=412 mode=app hash=#reaction-nikke
+sw=412 iw=412 mode=app hash=#reaction-nikke
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  chip 7 에픽세븐 모바일 38위 , 분위기 조 :: sw=412 iw=412 mode=app hash=#reaction-epic7
+sw=412 iw=412 mode=app hash=#reaction-epic7
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  chip 8 패스 오브 엑자일 2 신작 · 12. :: sw=412 iw=412 mode=app hash=#reaction-poe2
+sw=412 iw=412 mode=app hash=#reaction-poe2
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  after search :: sw=412 iw=412 mode=app hash=#reaction-poe2
+== W=430 zoom=1 fixDeployed=true
+sw=430 iw=430 mode=app hash=#reaction
+  visible views=v-react
+  chips=9
+  chip 0 도깨비의세계 모바일 1위 , 분위기  :: sw=430 iw=430 mode=app hash=#reaction-dokkaebi
+  chip 1 리니지M 모바일 3위 · 12월 1주 :: sw=430 iw=430 mode=app hash=#reaction-lineagem
+  chip 2 리그 오브 레전드 PC방 1위 , 분 :: sw=430 iw=430 mode=app hash=#reaction-lol
+  chip 3 제우스: 오만의 신 모바일 2위 ,  :: sw=430 iw=430 mode=app hash=#reaction-zeus
+  chip 4 템빨: 오버기어드 모바일 4위 · 1 :: sw=430 iw=430 mode=app hash=#reaction-tembbal
+  chip 5 리니지 클래식 PC방 9위 , 분위기 :: sw=430 iw=430 mode=app hash=#reaction-lclassic
+  chip 6 승리의 여신: 니케 모바일 13위 , :: sw=430 iw=430 mode=app hash=#reaction-nikke
+  chip 7 에픽세븐 모바일 38위 , 분위기 조 :: sw=430 iw=430 mode=app hash=#reaction-epic7
+  chip 8 패스 오브 엑자일 2 신작 · 12. :: sw=430 iw=430 mode=app hash=#reaction-poe2
+  after search :: sw=430 iw=430 mode=app hash=#reaction-poe2
+== W=430 zoom=1.3 fixDeployed=true
+sw=430 iw=430 mode=app hash=#reaction
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  chips=9
+  chip 0 도깨비의세계 모바일 1위 , 분위기  :: sw=430 iw=430 mode=app hash=#reaction-dokkaebi
+sw=430 iw=430 mode=app hash=#reaction-dokkaebi
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  chip 1 리니지M 모바일 3위 · 12월 1주 :: sw=430 iw=430 mode=app hash=#reaction-lineagem
+sw=430 iw=430 mode=app hash=#reaction-lineagem
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  chip 2 리그 오브 레전드 PC방 1위 , 분 :: sw=430 iw=430 mode=app hash=#reaction-lol
+sw=430 iw=430 mode=app hash=#reaction-lol
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  chip 3 제우스: 오만의 신 모바일 2위 ,  :: sw=430 iw=430 mode=app hash=#reaction-zeus
+sw=430 iw=430 mode=app hash=#reaction-zeus
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  chip 4 템빨: 오버기어드 모바일 4위 · 1 :: sw=430 iw=430 mode=app hash=#reaction-tembbal
+sw=430 iw=430 mode=app hash=#reaction-tembbal
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  chip 5 리니지 클래식 PC방 9위 , 분위기 :: sw=430 iw=430 mode=app hash=#reaction-lclassic
+sw=430 iw=430 mode=app hash=#reaction-lclassic
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  chip 6 승리의 여신: 니케 모바일 13위 , :: sw=430 iw=430 mode=app hash=#reaction-nikke
+sw=430 iw=430 mode=app hash=#reaction-nikke
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  chip 7 에픽세븐 모바일 38위 , 분위기 조 :: sw=430 iw=430 mode=app hash=#reaction-epic7
+sw=430 iw=430 mode=app hash=#reaction-epic7
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  chip 8 패스 오브 엑자일 2 신작 · 12. :: sw=430 iw=430 mode=app hash=#reaction-poe2
+sw=430 iw=430 mode=app hash=#reaction-poe2
+  OUT label#.rx-wk l=24 r=463
+  OUT select#rxWk. l=88 r=463
+  visible views=v-react
+  after search :: sw=430 iw=430 mode=app hash=#reaction-poe2
