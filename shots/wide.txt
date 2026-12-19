@@ -1,127 +1,13 @@
-after me brief
-  a#. w=150 r=490
-  span#.ln w=122 r=476
-  svg#.[object SVGAnimatedString] w=12 r=476
-  path#.[object SVGAnimatedString] w=7 r=474
-  span#.ld w=122 r=476
-  a#. w=150 r=648
-  span#.ln w=122 r=634
-  svg#.[object SVGAnimatedString] w=12 r=634
-  path#.[object SVGAnimatedString] w=7 r=632
-  span#.ld w=122 r=634
-  a#. w=150 r=806
-  span#.ln w=122 r=792
-after public brief
-  a#. w=150 r=490
-  span#.ln w=122 r=476
-  svg#.[object SVGAnimatedString] w=12 r=476
-  path#.[object SVGAnimatedString] w=7 r=474
-  span#.ld w=122 r=476
-  a#. w=150 r=648
-  span#.ln w=122 r=634
-  svg#.[object SVGAnimatedString] w=12 r=634
-  path#.[object SVGAnimatedString] w=7 r=632
-  span#.ld w=122 r=634
-  a#. w=150 r=806
-  span#.ln w=122 r=792
 after me react
-  button#g-nikke. w=220 r=1657
-  i#.md calm w=8 r=1460
-  small#. w=65 r=1642
-  span#.sr w=1 r=1453
-  button#g-epic7. w=172 r=1837
-  i#.md calm w=8 r=1688
-  small#. w=68 r=1822
-  span#.sr w=1 r=1681
-  button#g-poe2. w=283 r=2128
-  i#.md mix w=8 r=1868
-  small#. w=119 r=2113
-  span#.sr w=1 r=1861
-after me anal
-  table#.bm w=560 r=624
-  thead#. w=560 r=624
-  tr#. w=560 r=624
-  th#. w=73 r=379
-  th#. w=245 r=624
-  tbody#anBm. w=560 r=624
-  tr#. w=560 r=624
-  td#. w=73 r=379
-  td#. w=245 r=624
-  a#. w=24 r=442
-  tr#. w=560 r=624
-  td#. w=73 r=379
-after public anal
-  table#.bm w=560 r=624
-  thead#. w=560 r=624
-  tr#. w=560 r=624
-  th#. w=73 r=379
-  th#. w=245 r=624
-  tbody#anBm. w=560 r=624
-  tr#. w=560 r=624
-  td#. w=73 r=379
-  td#. w=245 r=624
-  a#. w=24 r=442
-  tr#. w=560 r=624
-  td#. w=73 r=379
-after me brief
-  a#. w=150 r=490
-  span#.ln w=122 r=476
-  svg#.[object SVGAnimatedString] w=12 r=476
-  path#.[object SVGAnimatedString] w=7 r=474
-  span#.ld w=122 r=476
-  a#. w=150 r=648
-  span#.ln w=122 r=634
-  svg#.[object SVGAnimatedString] w=12 r=634
-  path#.[object SVGAnimatedString] w=7 r=632
-  span#.ld w=122 r=634
-  a#. w=150 r=806
-  span#.ln w=122 r=792
-after public brief
-  a#. w=150 r=490
-  span#.ln w=122 r=476
-  svg#.[object SVGAnimatedString] w=12 r=476
-  path#.[object SVGAnimatedString] w=7 r=474
-  span#.ld w=122 r=476
-  a#. w=150 r=648
-  span#.ln w=122 r=634
-  svg#.[object SVGAnimatedString] w=12 r=634
-  path#.[object SVGAnimatedString] w=7 r=632
-  span#.ld w=122 r=634
-  a#. w=150 r=806
-  span#.ln w=122 r=792
-after me react
-  button#g-nikke. w=220 r=1657
-  button#g-epic7. w=172 r=1837
-  i#.md calm w=8 r=1688
-  small#. w=68 r=1822
-  span#.sr w=1 r=1681
-  button#g-poe2. w=283 r=2128
-  i#.md mix w=8 r=1868
-  small#. w=119 r=2113
-  span#.sr w=1 r=1861
-after me anal
-  table#.bm w=560 r=624
-  thead#. w=560 r=624
-  tr#. w=560 r=624
-  th#. w=245 r=624
-  tbody#anBm. w=560 r=624
-  tr#. w=560 r=624
-  td#. w=245 r=624
-  a#. w=24 r=442
-  tr#. w=560 r=624
-  td#. w=245 r=624
-  a#. w=24 r=528
-  tr#. w=560 r=624
-after public anal
-  table#.bm w=560 r=624
-  thead#. w=560 r=624
-  tr#. w=560 r=624
-  th#. w=245 r=624
-  tbody#anBm. w=560 r=624
-  tr#. w=560 r=624
-  td#. w=245 r=624
-  a#. w=24 r=442
-  tr#. w=560 r=624
-  td#. w=245 r=624
-  a#. w=24 r=528
-  tr#. w=560 r=624
+  button#g-lineagem. w=295 r=514
+  small#. w=191 r=499
+  button#g-lol. w=202 r=724
+  i#.md calm w=8 r=545
+  small#. w=51 r=709
+  span#.sr w=1 r=538
+  button#g-zeus. w=214 r=946
+  i#.md bad w=8 r=755
+  small#. w=59 r=931
+  span#.sr w=1 r=748
+  button#g-tembbal. w=279 r=1233
+  i#.md bad w=8 r=977
