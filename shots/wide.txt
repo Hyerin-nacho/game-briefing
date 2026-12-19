@@ -38,28 +38,28 @@ after me react
   small#. w=119 r=2113
   span#.sr w=1 r=1861
 after me anal
-  table#.vst w=560 r=624
-  tbody#. w=560 r=624
+  table#.bm w=560 r=624
+  thead#. w=560 r=624
   tr#. w=560 r=624
-  th#. w=560 r=624
-  td#. w=560 r=624
-  td#. w=560 r=624
-  td#. w=560 r=624
+  th#. w=73 r=379
+  th#. w=245 r=624
+  tbody#anBm. w=560 r=624
   tr#. w=560 r=624
-  th#. w=560 r=624
-  td#. w=560 r=624
-  td#. w=560 r=624
-  a#. w=24 r=579
+  td#. w=73 r=379
+  td#. w=245 r=624
+  a#. w=24 r=442
+  tr#. w=560 r=624
+  td#. w=73 r=379
 after public anal
-  table#.vst w=560 r=624
-  tbody#. w=560 r=624
+  table#.bm w=560 r=624
+  thead#. w=560 r=624
   tr#. w=560 r=624
-  th#. w=560 r=624
-  td#. w=560 r=624
-  td#. w=560 r=624
-  td#. w=560 r=624
+  th#. w=73 r=379
+  th#. w=245 r=624
+  tbody#anBm. w=560 r=624
   tr#. w=560 r=624
-  th#. w=560 r=624
-  td#. w=560 r=624
-  td#. w=560 r=624
-  a#. w=24 r=579
+  td#. w=73 r=379
+  td#. w=245 r=624
+  a#. w=24 r=442
+  tr#. w=560 r=624
+  td#. w=73 r=379
