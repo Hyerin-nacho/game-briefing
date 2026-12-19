@@ -929,6 +929,39 @@ a.hm-card:active,.hm-tile:active,.hm-rc:active{transform:scale(.97)}
   .stats b{font-size:24px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink);line-height:1.2}
   .stats span{font-size:14px;color:var(--muted)}
 }
+
+/* ---------- 브리핑 읽기 쉽게 v8 ---------- */
+.key3{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px;display:flex;flex-direction:column;gap:10px}
+.key3 h3{margin:0;font-size:16px;font-weight:750;letter-spacing:-.02em;color:var(--ink)}
+.key3 ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;counter-reset:k}
+.key3 li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;font-size:16px;line-height:1.6;color:var(--ink);counter-increment:k}
+.key3 li::before{content:counter(k);font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+.key3 li strong{font-weight:700;background:linear-gradient(transparent 62%,var(--accent-soft) 62%)}
+.key3 li small{display:block;font-size:14px;color:var(--muted);font-weight:600}
+details.dfold{background:var(--surface);border:1px solid var(--line);border-radius:14px}
+details.dfold>summary{list-style:none;cursor:pointer;padding:14px 20px;font-size:15px;font-weight:650;color:var(--sub);display:flex;justify-content:space-between;gap:10px}
+details.dfold>summary::-webkit-details-marker{display:none}
+details.dfold>summary::after{content:"펼치기";font-size:14px;font-weight:600;color:var(--accent)}
+details.dfold[open]>summary::after{content:"접기"}
+details.dfold>.digest{border:0;border-top:1px solid var(--soft);border-radius:0 0 14px 14px}
+details.dfold>.digest .dh{display:none}
+.catbar{display:flex;gap:8px;flex-wrap:wrap}
+.catbar button{appearance:none;font:inherit;font-size:15px;font-weight:650;color:var(--sub);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;min-height:40px;display:inline-flex;align-items:center;gap:6px;position:relative}
+.catbar button i{width:8px;height:8px;border-radius:2px;background:var(--cc,var(--muted))}
+.catbar button span{font-weight:500;color:var(--muted)}
+.catbar button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.catbar button[aria-pressed="true"] span{color:inherit;opacity:.75}
+section.week .cat[hidden]{display:none!important}
+.cat h3{font-size:16px;color:var(--ink);margin-bottom:2px}
+ul.items .sum.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sumx{appearance:none;background:none;border:0;padding:4px 0 0;font:inherit;font-size:14px;font-weight:650;color:var(--accent);cursor:pointer;position:relative}
+@media (max-width:560px){
+  .catbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px}
+  .catbar::-webkit-scrollbar{display:none}
+  .catbar button{flex:none}
+  .key3{padding:16px;border-radius:16px}
+  details.dfold{border-radius:16px}
+}
 </style>
 </head>
 <body>
@@ -6546,6 +6579,46 @@ const B = J('briefing-data'), R = J('reaction-data'), h = document.querySelector
 const W = (B.weeks || [])[0] || {items: []}, RW = (R.weeks || [])[0] || {games: []}, M = ((B.ranks || {}).mobile || {}).list || [];
 const s = [[(W.items || []).length + '건', '이번 주 기사'], [(RW.games || []).length + '개', '반응 본 게임'], [M.length + '위까지', '모바일 매출 순위'], [(B.weeks || []).length + '주', '쌓인 브리핑']];
 h.insertAdjacentHTML('afterend', `<ul class="stats" aria-label="이번 주 한눈에">${s.map(x => `<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join('')}</ul>`);
+})();
+</script>
+<script>
+/* 브리핑 읽기 쉽게: 주차마다 핵심 3줄, 분류 칩, 기사 요약 2줄 */
+(function(){
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const firstSent = html => { const t = document.createElement('div'); t.innerHTML = html; const txt = t.innerHTML; const m = txt.match(/^[\s\S]*?(니다|했다|됐다|이다)[.!?](?=\s|$)/); return m ? m[0] : txt; };
+document.querySelectorAll('section.week').forEach(sec => {
+  if (sec.dataset.v8) return; sec.dataset.v8 = '1';
+  const sh = sec.querySelector('.sh'), dg = sec.querySelector('.digest');
+  // 1) 핵심 3줄 + 분류별 요약은 접기
+  if (dg) {
+    const rows = [...dg.querySelectorAll('.row')].slice(0, 3);
+    const box = document.createElement('div'); box.className = 'key3';
+    box.innerHTML = `<h3>이번 주 핵심 3줄</h3><ol>${rows.map(r => `<li><span><small>${esc((r.querySelector('dt') || {}).textContent || '')}</small>${firstSent((r.querySelector('dd') || {}).innerHTML || '')}</span></li>`).join('')}</ol>`;
+    const n = dg.querySelectorAll('.row').length;
+    const d = document.createElement('details'); d.className = 'dfold';
+    d.innerHTML = `<summary>분류별 요약 ${n}개 모두 보기</summary>`;
+    dg.replaceWith(d); d.appendChild(dg);
+    (sh || sec.firstChild).after(box); box.after(d);
+  }
+  // 2) 분류 칩으로 골라 보기
+  const cats = [...sec.querySelectorAll('.cat')];
+  if (cats.length > 1) {
+    const bar = document.createElement('div'); bar.className = 'catbar'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', '분류 골라 보기');
+    const total = cats.reduce((a, c) => a + c.querySelectorAll('ul.items>li, .etc li').length, 0);
+    bar.innerHTML = `<button type="button" data-c="" aria-pressed="true">전체 <span>${total}</span></button>` + cats.map(c => { const h = c.querySelector('h3'), k = (c.className.match(/c-(\w+)/) || [])[1] || ''; const name = h ? h.childNodes[0].textContent.trim() : k; const cnt = h && h.querySelector('span') ? h.querySelector('span').textContent : ''; return `<button type="button" class="c-${k}" data-c="${k}" aria-pressed="false"><i aria-hidden="true"></i>${esc(name)} <span>${esc(cnt)}</span></button>`; }).join('');
+    cats[0].before(bar);
+    bar.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; bar.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); cats.forEach(c => c.hidden = !!b.dataset.c && !c.classList.contains('c-' + b.dataset.c)); });
+  }
+  // 3) 기사 요약은 2줄, 넘치면 '요약 더 보기'
+  sec.querySelectorAll('ul.items .sum').forEach(p => {
+    p.classList.add('clamp');
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'sumx'; b.textContent = '요약 더 보기'; b.hidden = true;
+    p.after(b);
+    b.addEventListener('click', () => { const open = p.classList.toggle('clamp'); b.textContent = open ? '요약 더 보기' : '요약 접기'; });
+  });
+});
+function fit(){ document.querySelectorAll('ul.items .sum').forEach(p => { const b = p.nextElementSibling; if (!b || !b.classList.contains('sumx') || !p.classList.contains('clamp')) return; b.hidden = p.scrollHeight <= p.clientHeight + 2; }); }
+requestAnimationFrame(fit); window.addEventListener('resize', fit); document.addEventListener('click', e => { if (e.target.closest('.views [role="tab"], .wpager, .weeknav')) setTimeout(fit, 50); });
 })();
 </script>
 <script>

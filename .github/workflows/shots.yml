@@ -2,7 +2,7 @@ name: 휴대폰 화면 캡처 (작업용)
 on:
   push:
     branches: [shots]
-    paths: ['tool/**', '.github/workflows/shots.yml']
+    paths: ['before.html', 'after.html', 'tool/**', '.github/workflows/shots.yml']
 permissions:
   contents: write
 jobs:
@@ -11,8 +11,11 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - run: bash tool/feedtest.sh > feed.txt 2>&1; cat feed.txt
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
+      - run: node tool/cmp2.mjs
       - run: |
-          mkdir -p shots && mv feed.txt shots/feed.txt
+          rm -rf shots && mv out shots
           git config user.name Hyerin-nacho && git config user.email Hyerin-nacho@users.noreply.github.com
-          git add shots/feed.txt && git commit -qm "피드 시험 결과 [skip ci]" && git push
+          git add shots && git commit -qm "캡처 결과 [skip ci]" && git push
