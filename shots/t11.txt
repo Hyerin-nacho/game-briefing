@@ -1,5 +1,4 @@
 start
-dbg=undefined,undefined,undefined,0,425726 errs=
-td=0 hash= home=false
-dom=#vault:0,#reader:0,.td:0,a.vault:0,#scrap:0 mode=app hash=#saved
-errs=STEP locator.tap: Timeout 30000ms exceeded. sw=360
+dbg=function,function,function,1,475957 errs=C:Service Worker registration blocked by Playwright|C:Failed to load resource: the server responded with a status of 404 ()|C:Service Worker registration blocked by Playwright
+td=1 hash= home=false
+errs=C:Service Worker registration blocked by Playwright|C:Failed to load resource: the server responded with a status of 404 ()|C:Service Worker registration blocked by Playwright sw=360
