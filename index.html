@@ -561,7 +561,27 @@ ol.rl .bm:hover{text-decoration:underline}
 
 /* ===== 휴대폰 화면 (560px 이하): 앱처럼 =====
    참고: 안드로이드 Material 하단 탐색 바(3~5개 목적지), 네이버 뉴스 브리핑 카드, 토스 피드의 큰 글씨·넉넉한 여백 */
-:root{--muted:#62625c}
+:root{--bg:#efeee9;--surface:#fafaf7;--soft:#e7e6e0;--line:#dad9d2;--muted:#5d5d57;--c-pc:#4f6d8a;--ease-out:cubic-bezier(.23,1,.32,1)}
+/* 디자인 스킬 반영: 흰 바탕 대신 따뜻한 회색, 보라 없음(PC 분류는 청회색), 위 꼬리표(eyebrow) 없음, 옆 넘침 막기, 포커스 링, 누를 때 살짝 작아짐 */
+html,body{overflow-x:clip}
+body{font-size:16px}
+ol.rl li.hl{background:none;padding-left:0;padding-right:0}
+header .kicker{display:none}
+:where(a,button,select,input,summary):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+:where(button,.links a,.weeknav a){transition:transform 160ms var(--ease-out),background-color 160ms ease,border-color 160ms ease,color 160ms ease}
+:where(button,.links a,.weeknav a):active{transform:scale(.97)}
+@media (hover:none){.links a:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:0ms!important;animation:none!important}}
+/* 넓은 화면(웹): 본문 + 오른쪽 순위 칸, 위 탭 그대로 */
+@media (min-width:1100px){
+  .wrap{max-width:1160px}
+  #v-brief{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:auto auto auto 1fr auto auto;column-gap:40px;row-gap:28px;align-items:start}
+  #v-brief>*{grid-column:1}
+  #v-brief>.ranks{grid-column:2;grid-row:1 / 5}
+  .ranks .rgrid{grid-template-columns:minmax(0,1fr)}
+  .ranks ol.rl.cols,.ranks ol.rl.cols2{columns:1}
+  .view:not(#v-brief){max-width:820px}
+}
 .views .ico,.views .ls{display:none}
 .rolebar{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
 .rolebar::-webkit-scrollbar{display:none}
@@ -577,6 +597,24 @@ ol.rl .bm:hover{text-decoration:underline}
 .week[data-role] li[data-roles].off{display:none}
 .week[data-role] .cat.off{display:none}
 .mweek{display:none}
+.rrank .rcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rcol{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.rcol .rt{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+.rcol ol{list-style:none;margin:0;padding:0}
+.rcol li{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:8px;align-items:start;padding:8px 0;border-top:1px solid var(--soft)}
+.rcol li:first-child{border-top:0}
+.rcol li.none{display:block;color:var(--muted);font-size:14px}
+.rcol .rk{font-weight:750;color:var(--accent);font-variant-numeric:tabular-nums}
+.rcol a{font-size:14.5px;font-weight:650;line-height:1.45;color:var(--ink);text-decoration:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rcol a:hover{text-decoration:underline}
+.rcol small{display:block;font-size:12.5px;color:var(--muted)}
+.rdots{display:inline-flex;gap:3px;padding-top:6px}
+.rdots i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.rdots i.on{background:var(--accent)}
+.rdots i.half{background:linear-gradient(90deg,var(--accent) 50%,var(--line) 50%)}
+.rrule{margin:0;font-size:13px;color:var(--muted);line-height:1.55}
+.vsframe{margin:0 0 4px}
+table.vst td .none,.vst .none{color:var(--muted)}
 @media (max-width:560px){
   /* 작은 글씨 바닥값 */
 .kicker{font-size:14.5px}
@@ -756,6 +794,19 @@ ol.rl .bm{font-size:13.5px}
   .wpager button{font-size:14.5px;padding:8px 12px}
   .etc summary{grid-template-columns:50px minmax(0,1fr) auto;font-size:15.5px;padding:12px 0}
   .etc .em{font-size:14px;white-space:nowrap}
+  /* 직무별 순위: 한 줄에 하나씩 */
+  .rrank .rcols{grid-template-columns:minmax(0,1fr)}
+  .rcol a{font-size:16px}
+  .rcol small{font-size:13.5px}
+  .rrule{font-size:14px}
+  /* 비교 표: 좁은 화면에선 항목마다 카드로 */
+  .vs table.vst,.vs table.vst tbody,.vs table.vst tr,.vs table.vst th,.vs table.vst td{display:block;width:auto}
+  .vs table.vst{min-width:0;table-layout:auto}
+  .vs table.vst thead{display:none}
+  .vs table.vst tr{padding:12px 0;border-top:1px solid var(--line)}
+  .vs table.vst tbody th{font-size:15px;color:var(--ink);padding:0 0 6px;border:0}
+  .vs table.vst td{padding:6px 0 6px 12px;border:0;border-left:3px solid var(--soft);margin:4px 0;font-size:15.5px;line-height:1.65}
+  .vs table.vst td::before{content:attr(data-g);display:block;font-size:14px;font-weight:700;color:var(--sub)}
 }
 </style>
 </head>
@@ -5664,7 +5715,7 @@ function renderAnal(){
   $('#anBmN').textContent = `${(A.bm || []).length}건`;
   $('#anCmpN').textContent = (A.compare || []).map(c => c.game).join(', ');
   renderLaunch(A.launches);
-  renderVs(A.versus, w.games);
+  renderVs(A.versus, w.games, A.bm);
   const rk = D.ranks || {}, N = A.rankNotes || {};
   $('#anRankAsof').textContent = rk.mobile ? `모바일 ${rk.mobile.prevAsof || ''} → ${rk.mobile.asof} · PC방 ${(rk.pc || {}).prevAsof || ''} → ${(rk.pc || {}).asof || ''}` : '';
   $('#anMob').innerHTML = moves(rk.mobile, {asof: N.mobileAsof, map: N.mobile || {}}, 20, true);
@@ -5814,17 +5865,29 @@ function renderLaunch(list){
 }
 
 /* ---------- 비슷한 게임 비교 ---------- */
-function renderVs(list, games){
+function renderVs(list, games, bm){
+  // 경쟁작 분석 틀: 포지셔닝 → 매출 계기 → 업데이트·이벤트 주기 → 과금 포인트 → 이용자 반응 → 사업PM 시사점
   const G = id => games.find(g => g.id === id) || {name: id};
-  $('#anVs').innerHTML = (list || []).map(v => {
-    const gs = v.ids.map(G);
-    const cell = c => `<td>${esc(c[0])}${c[1] ? link(c[1], '출처') : ''}</td>`;
+  const FRAME = [['포지셔닝', null], ['매출 계기', /매출/], ['업데이트·이벤트 주기', /업데이트|주기|이벤트/], ['과금 포인트', /과금|BM|상품|패키지/]];
+  $('#anVs').innerHTML = `<p class="mt vsframe">비교 틀: ${FRAME.map(f => f[0]).join(' → ')} → 이용자 반응 → 사업PM 시사점</p>` + (list || []).map(v => {
+    const gs = v.ids.map(G), used = new Set();
+    const cell = (c, g) => `<td data-g="${esc(g.name)}">${c ? esc(c[0]) + (c[1] ? link(c[1], '출처') : '') : '<span class="none">이번 주 자료 없음</span>'}</td>`;
+    const rowOf = (lab, re) => {
+      if (!re) return `<tr><th>${lab}</th>${gs.map(g => `<td data-g="${esc(g.name)}">${esc(g.genre || '')}${g.rank ? `<br><b>${esc(g.rank)}</b>` : ''}</td>`).join('')}</tr>`;
+      const hit = (v.rows || []).find(([l], n) => !used.has(n) && re.test(l) && used.add(n));
+      if (hit) return `<tr><th>${lab}</th>${hit[1].map((c, n) => cell(c, gs[n] || {name: ''})).join('')}</tr>`;
+      if (lab === '과금 포인트') return `<tr><th>${lab}</th>${gs.map(g => { const b = (bm || []).filter(x => x[0] === g.name).slice(0, 2); return `<td data-g="${esc(g.name)}">${b.length ? b.map(x => `${esc(x[2])}: ${esc(x[3])} (${esc(x[1])})${x[4] ? link(x[4], '출처') : ''}`).join('<br>') : '<span class="none">이번 주 자료 없음</span>'}</td>`; }).join('')}</tr>`;
+      return `<tr><th>${lab}</th>${gs.map(g => cell(null, g)).join('')}</tr>`;
+    };
+    const framed = FRAME.map(([l, re]) => rowOf(l, re)).join('');
+    const rest = (v.rows || []).filter((_, n) => !used.has(n));
     return `<article class="rcd"><p class="mt">${esc(v.title)}</p><h3 class="sec">${esc(v.lead)}</h3>
     <div class="vs"><table class="vst"><thead><tr><th></th>${gs.map(g => `<th>${esc(g.name)}<small>${esc(g.rank || '')}</small></th>`).join('')}</tr></thead><tbody>
-    ${v.rows.map(([lab, cells]) => `<tr><th>${esc(lab)}</th>${cells.map(cell).join('')}</tr>`).join('')}
-    <tr><th>이번 주 유저 반응</th>${gs.map(g => `<td>${g.moodText ? `<b>${esc(g.moodText)}</b> · ` : ''}${esc(g.verdict || '')}<br><a class="gl" href="#reaction-${esc(g.id)}">반응 보기 →</a></td>`).join('')}</tr>
+    ${framed}
+    ${rest.map(([lab, cells]) => `<tr><th>${esc(lab)}</th>${cells.map((c, n) => cell(c, gs[n] || {name: ''})).join('')}</tr>`).join('')}
+    <tr><th>이용자 반응</th>${gs.map(g => `<td data-g="${esc(g.name)}">${g.moodText ? `<b>${esc(g.moodText)}</b> · ` : ''}${esc(g.verdict || '')}<br><a class="gl" href="#reaction-${esc(g.id)}">반응 보기 →</a></td>`).join('')}</tr>
     </tbody></table></div>
-    ${v.nacho ? `<div class="say">${kong('biz')}<div class="bub"><span class="lb biz">나쵸의 비교</span>${esc(v.nacho)}</div></div>` : ''}</article>`;
+    ${v.nacho ? `<div class="say">${kong('biz')}<div class="bub"><span class="lb biz">사업PM 시사점</span>${esc(v.nacho)}</div></div>` : ''}</article>`;
   }).join('');
 }
 
@@ -6149,32 +6212,56 @@ const h = $('header'); if (h && D.weeks[0] && !$('.mweek')) h.insertAdjacentHTML
 const note = $('#appNote'), vt = $('#v-terms');
 if (note && vt && mob.matches && note.textContent.trim()) { const p = note.cloneNode(true); p.id = 'appNoteM'; p.classList.remove('me-only'); p.style.cssText = 'display:block;margin:0 0 4px'; vt.prepend(p); }
 // 3) 직무로 보기: 기사마다 마케팅·사업PM·운영 태그 (기사에 roles가 있으면 그대로, 없으면 낱말로 추정)
+// 점수: 기사에 scores(직무별 0~5)가 있으면 그대로, 없으면 제목·요약에 나온 직무 낱말로 셈 (제목은 2배, 굵은 낱말 2점)
 const ROLE = {
-  '마케팅': ['마케팅', '광고', '프로모션', '사전예약', '쇼케이스', '콜라보', '협업', '인플루언서', '스트리머', '팝업', '오프라인', '행사', '시상', '수상', 'TGA', '지스타', '트레일러', '티저', '홍보', '브랜드', '캠페인', '굿즈', '쿠폰', '기념'],
-  '사업PM': ['매출', '순위', 'BM', '과금', '패키지', '상품', '결제', '투자', '인수', '합병', '대표', '실적', '영업이익', '퍼블리', '계약', '판호', '글로벌', '해외', '중국', '일본', '북미', '출시', '정식 서비스', '서비스 종료', '구독', '패스', '가격', '상장', '주가', 'IP', '유료'],
-  '운영': ['업데이트', '점검', '서버', '보상', '이벤트', '패치', '소통', '라이브', '개발자 노트', '간담회', '공지', '오류', '버그', '해킹', '작업장', '매크로', '제재', '운영', '시즌', '밸런스', '신규 클래스', '콘텐츠', '커뮤니티', '사과']
+  '마케팅': [['사전예약', 2], ['쇼케이스', 2], ['광고', 2], ['마케팅', 2], ['콜라보', 2], ['협업', 2], ['프로모션', 2], ['TGA', 2], ['수상', 2], ['시상', 2], ['지스타', 2], ['트레일러', 2], ['출시', 1], ['행사', 1], ['인플루언서', 1], ['스트리머', 1], ['팝업', 1], ['굿즈', 1], ['쿠폰', 1], ['홍보', 1], ['브랜드', 1], ['캠페인', 1], ['티저', 1], ['기념', 1], ['오프라인', 1]],
+  '사업PM': [['매출', 2], ['BM', 2], ['과금', 2], ['패키지', 2], ['투자', 2], ['인수', 2], ['실적', 2], ['영업이익', 2], ['판호', 2], ['퍼블리', 2], ['계약', 2], ['순위', 1], ['글로벌', 1], ['해외', 1], ['중국', 1], ['일본', 1], ['북미', 1], ['출시', 1], ['정식 서비스', 1], ['서비스 종료', 2], ['구독', 1], ['패스', 1], ['가격', 1], ['상장', 1], ['주가', 1], ['IP', 1], ['유료', 1], ['대표', 1]],
+  '운영': [['보상', 2], ['점검', 2], ['서버', 2], ['해킹', 2], ['작업장', 2], ['소통', 2], ['라이브', 2], ['사과', 2], ['공지', 1], ['오류', 2], ['버그', 2], ['제재', 2], ['업데이트', 1], ['이벤트', 1], ['패치', 1], ['시즌', 1], ['밸런스', 1], ['신규 클래스', 1], ['콘텐츠', 1], ['커뮤니티', 1], ['운영', 1], ['간담회', 2], ['개발자 노트', 2]]
 };
 const NAMES = Object.keys(ROLE);
-const rolesOf = i => (Array.isArray(i.roles) && i.roles.length) ? i.roles.filter(r => ROLE[r]) : NAMES.filter(r => ROLE[r].some(k => `${i.title} ${i.sum} ${i.tag || ''}`.includes(k)));
+const CATBONUS = {biz: {'사업PM': 1}};
+function scoresOf(i){
+  if (i.scores && typeof i.scores === 'object') { const o = {}; NAMES.forEach(r => o[r] = Math.max(0, Math.min(5, +i.scores[r] || 0))); return o; }
+  const o = {};
+  NAMES.forEach(r => {
+    let raw = (CATBONUS[i.cat] || {})[r] || 0;
+    ROLE[r].forEach(([k, w]) => { if ((i.title || '').includes(k)) raw += w * 2; else if (`${i.sum} ${i.tag || ''}`.includes(k)) raw += w; });
+    o[r] = Math.min(5, Math.round(raw / 2 * 2) / 2);
+  });
+  return o;
+}
+const rolesOf = (i, sc) => (Array.isArray(i.roles) && i.roles.length) ? i.roles.filter(r => ROLE[r]) : NAMES.filter(r => sc[r] >= 1);
+const dots = v => `<span class="rdots" aria-label="중요도 5점 중 ${v}점">${[1, 2, 3, 4, 5].map(n => `<i class="${v >= n ? 'on' : v >= n - .5 ? 'half' : ''}"></i>`).join('')}</span>`;
+const RULE = '점수는 제목과 요약에 나온 직무 낱말로 매깁니다(제목은 2배). 마케팅은 출시·사전예약·행사·광고, 사업PM은 매출·BM·투자·해외, 운영은 업데이트·보상·점검·소통을 봅니다.';
 const CATS = ['mmo', 'gacha', 'mobile', 'pc', 'biz'];
 (D.weeks || []).forEach(w => {
   const sec = document.getElementById(w.id); if (!sec || sec.querySelector('.rolebar')) return;
-  const cnt = {}; let all = 0;
+  const cnt = {}; let all = 0; const pool = [];
   CATS.forEach(k => {
     const cat = document.getElementById(`${w.id}-${k}`); if (!cat) return;
     const its = w.items.filter(i => i.cat === k), lis = cat.querySelectorAll('ul.items > li, .etc li');
     lis.forEach((li, n) => {
       const it = its[n]; if (!it) return; all++;
-      const rs = rolesOf(it); li.dataset.roles = rs.join(' ');
+      const sc = scoresOf(it), rs = rolesOf(it, sc); li.dataset.roles = rs.join(' ');
+      pool.push({it, sc, li});
       rs.forEach(r => cnt[r] = (cnt[r] || 0) + 1);
       if (rs.length) { const t = `<div class="rtags">${rs.map(r => `<span>${esc(r)}</span>`).join('')}</div>`; const tgt = li.querySelector('details > p.sum') || li.querySelector(':scope > div:last-child'); if (tgt) tgt.insertAdjacentHTML('beforeend', t); }
     });
   });
-  const bar = `<div class="rolewrap"><b class="rh">직무로 보기</b><div class="rolebar" role="group" aria-label="직무로 거르기">` +
+  const bar = `<div class="rolewrap"><b class="rh">직무별 순위</b><div class="rolebar" role="group" aria-label="직무로 거르기">` +
     [['', '전체', all]].concat(NAMES.map(r => [r, r, cnt[r] || 0])).map(([v, l, n]) => `<button type="button" data-role="${esc(v)}" aria-pressed="${v === ''}">${esc(l)}<span>${n}</span></button>`).join('') +
-    `</div><p class="rn" hidden></p></div>`;
+    `</div><p class="rn" hidden></p><div class="rrank"></div><p class="rrule">${esc(RULE)}</p></div>`;
   const anchor = document.getElementById(`${w.id}-sum`) || sec.querySelector('.sh');
   anchor.insertAdjacentHTML('afterend', bar);
+  const rk = sec.querySelector('.rrank');
+  const row = (x, n, r) => `<li><span class="rk">${n}</span><div><a href="${esc(x.it.url)}" target="_blank" rel="noopener">${esc(x.it.title)}</a><small>${esc(x.it.src || '')} ${esc(x.it.date || '')}</small></div>${dots(x.sc[r])}</li>`;
+  const top = (r, n) => pool.filter(x => x.sc[r] >= 1).sort((a, b) => b.sc[r] - a.sc[r] || (b.it.title.length < a.it.title.length ? -1 : 0)).slice(0, n);
+  const drawRank = r => {
+    rk.innerHTML = r
+      ? `<div class="rcol one"><b class="rt">${esc(r)} 중요도 순위</b><ol>${top(r, 8).map((x, n) => row(x, n + 1, r)).join('') || '<li class="none">이번 주에는 해당 기사가 없습니다.</li>'}</ol></div>`
+      : `<div class="rcols">${NAMES.map(q => `<div class="rcol"><b class="rt">${esc(q)} TOP 3</b><ol>${top(q, 3).map((x, n) => row(x, n + 1, q)).join('') || '<li class="none">해당 기사 없음</li>'}</ol></div>`).join('')}</div>`;
+  };
+  drawRank('');
   sec.querySelector('.rolebar').addEventListener('click', e => {
     const b = e.target.closest('button[data-role]'); if (!b) return;
     const r = b.dataset.role;
@@ -6183,7 +6270,8 @@ const CATS = ['mmo', 'gacha', 'mobile', 'pc', 'biz'];
     sec.querySelectorAll('li[data-roles]').forEach(li => li.classList.toggle('off', !!r && !li.dataset.roles.split(' ').includes(r)));
     sec.querySelectorAll('.cat').forEach(c => c.classList.toggle('off', !!r && !c.querySelector('li[data-roles]:not(.off)')));
     sec.querySelectorAll('.etc details').forEach(d => { if (r) d.open = true; });
-    const rn = sec.querySelector('.rn'); rn.hidden = !r; rn.textContent = r ? `${r} 쪽에서 볼 소식 ${cnt[r] || 0}건입니다. 기사 제목과 요약의 낱말로 고른 것이라 빠진 기사가 있을 수 있습니다.` : '';
+    drawRank(r);
+    const rn = sec.querySelector('.rn'); rn.hidden = !r; rn.textContent = r ? `아래 분류별 기사도 ${r} 쪽 ${cnt[r] || 0}건만 보입니다.` : '';
   });
 });
 })();
