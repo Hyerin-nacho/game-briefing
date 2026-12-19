@@ -39,27 +39,27 @@ after me react
   span#.sr w=1 r=1861
 after me anal
   table#.vst w=560 r=624
-  thead#. w=560 r=624
-  tr#. w=560 r=624
-  th#. w=140 r=484
-  small#. w=128 r=472
-  th#. w=140 r=624
-  small#. w=128 r=612
   tbody#. w=560 r=624
   tr#. w=560 r=624
-  td#. w=140 r=484
-  a#. w=24 r=411
-  td#. w=140 r=624
+  th#. w=560 r=624
+  td#. w=560 r=624
+  td#. w=560 r=624
+  td#. w=560 r=624
+  tr#. w=560 r=624
+  th#. w=560 r=624
+  td#. w=560 r=624
+  td#. w=560 r=624
+  a#. w=24 r=579
 after public anal
   table#.vst w=560 r=624
-  thead#. w=560 r=624
-  tr#. w=560 r=624
-  th#. w=140 r=484
-  small#. w=128 r=472
-  th#. w=140 r=624
-  small#. w=128 r=612
   tbody#. w=560 r=624
   tr#. w=560 r=624
-  td#. w=140 r=484
-  a#. w=24 r=411
-  td#. w=140 r=624
+  th#. w=560 r=624
+  td#. w=560 r=624
+  td#. w=560 r=624
+  td#. w=560 r=624
+  tr#. w=560 r=624
+  th#. w=560 r=624
+  td#. w=560 r=624
+  td#. w=560 r=624
+  a#. w=24 r=579
