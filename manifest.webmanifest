@@ -1,7 +1,7 @@
 {
-  "name": "게임 분석",
-  "short_name": "게임 분석",
-  "description": "주간 게임 브리핑, 커뮤니티 반응, 주간 분석, 채용, 지표 노트",
+  "name": "겜노트",
+  "short_name": "겜노트",
+  "description": "게임 마케팅·사업PM·운영 지망생을 위한 주간 브리핑, 커뮤니티 반응, 분석, 채용, 지표 공부",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",
@@ -9,8 +9,23 @@
   "background_color": "#f6f6f4",
   "theme_color": "#f6f6f4",
   "icons": [
-    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

@@ -22,7 +22,7 @@
 <meta name="theme-color" content="#f6f6f4">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="게임 분석">
+<meta name="apple-mobile-web-app-title" content="겜노트">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="application-name" content="게임 분석">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -6415,6 +6415,7 @@ window.gbStudyDraw = draw;
 /* ---------- 앱 홈 화면: 순위 · 오늘의 기사 · 직무별 TOP · 공부 · 마감 · 커뮤니티 분위기 ---------- */
 (function(){
 const root = document.documentElement; if (root.dataset.mode !== 'app') return;
+const h1 = document.querySelector('header h1'); if (h1) h1.textContent = '겜노트';
 const el = document.getElementById('home'); if (!el) return;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const J = id => { try { return JSON.parse(document.getElementById(id).textContent); } catch (_) { return {}; } };
