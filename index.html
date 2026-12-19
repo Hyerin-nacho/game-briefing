@@ -6,7 +6,19 @@
 <title>주간 게임 브리핑</title>
 <!-- 홈 화면 앱(게임 분석) -->
 <link rel="manifest" href="manifest.webmanifest">
-<script type="application/json" id="push-config">{"apiKey": "", "authDomain": "", "projectId": "", "storageBucket": "", "messagingSenderId": "", "appId": "", "vapidKey": ""}</script>
+<script>
+/* 보기 모드: public = GitHub 사이트를 일반 브라우저로 연 사람 (브리핑·반응·분석만)
+   me = 홈 화면 앱·아티팩트·?me=1 (다섯 탭 모두) · app = 안드로이드 앱 (다섯 탭 + 예약 알림) */
+(function(){
+  var q = location.search, me = false;
+  try { if (/[?&]me=1\b/.test(q)) localStorage.setItem('gb-me', '1'); if (/[?&]me=0\b/.test(q)) localStorage.removeItem('gb-me'); me = localStorage.getItem('gb-me') === '1'; } catch (e) {}
+  var app = /[?&]app=1\b/.test(q) || !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+  var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  var pub = /\.github\.io$/.test(location.hostname) && !app && !standalone && !me;
+  document.documentElement.dataset.mode = app ? 'app' : (pub ? 'public' : 'me');
+})();
+</script>
+<script type="application/json" id="bm-reports">{"도깨비의세계": {"url": "", "title": "도깨비의세계 BM 분석서"}, "실버 팰리스": {"url": "", "title": "실버 팰리스 BM 분석서"}}</script>
 <meta name="theme-color" content="#f6f6f4">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -48,12 +60,6 @@ header{display:flex;flex-direction:column;gap:10px}
 .kicker{font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:.02em}
 h1{font-size:clamp(28px,6vw,38px);font-weight:750;letter-spacing:-.04em;line-height:1.2;margin:0}
 .lede{margin:0;color:var(--sub);font-size:15px;max-width:60ch}
-.push{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:4px}
-.push button{appearance:none;font:inherit;font-size:13.5px;font-weight:700;color:#fff;background:var(--accent);border:0;border-radius:999px;padding:8px 15px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
-.push button.off{color:var(--sub);background:var(--soft)}
-.push button:disabled{opacity:.5;cursor:default}
-.push .pm{font-size:13px;color:var(--muted);line-height:1.45}
-.push .pm b{color:var(--ink);font-weight:650}
 .srcs{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin-top:4px}
 .srcs a{text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px}
 .srcs a:hover{color:var(--ink);border-color:var(--ink)}
@@ -540,6 +546,18 @@ i.md.calm{background:var(--c-mobile)}
 .pubs b{font-weight:700;color:var(--sub);margin-right:2px}
 .pubs span{border:1px solid var(--line);border-radius:999px;padding:1px 9px;color:var(--sub);white-space:nowrap}
 .pubs span em{font-style:normal;font-weight:700;color:var(--ink);margin-left:3px}
+/* 한글은 단어 단위로 줄바꿈 */
+body{word-break:keep-all;overflow-wrap:break-word}
+/* 공개 사이트에서는 내 도구(채용·지표 노트)를 숨깁니다 */
+[data-mode="public"] .me-only,[data-mode="public"] #tab-jobs,[data-mode="public"] #tab-terms,[data-mode="public"] #v-jobs,[data-mode="public"] #v-terms,[data-mode="public"] .ttags{display:none!important}
+[data-mode="me"] .pub-only,[data-mode="app"] .pub-only{display:none!important}
+/* 휴대폰에서 탭이 잘리지 않게 두 줄로 감쌉니다 */
+@media (max-width:560px){.views{flex-wrap:wrap;overflow-x:visible;margin-left:0;margin-right:0}.views button{flex:0 0 auto}}
+ol.rl .bm{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:11.5px;font-weight:700;color:var(--accent);background:var(--accent-soft);text-decoration:none;vertical-align:1px;white-space:nowrap}
+ol.rl .bm:hover{text-decoration:underline}
+.appnote{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}
+.appnote b{color:var(--ink);font-weight:650}
+.appnote a{color:var(--accent)}
 </style>
 </head>
 <body>
@@ -5074,10 +5092,10 @@ i.md.calm{background:var(--c-mobile)}
 
 <div class="wrap">
   <header>
-    <span class="kicker">주간 브리핑 · 커뮤니티 반응 · 주간 분석 · 채용 · 지표 노트</span>
+    <span class="kicker">주간 브리핑 · 커뮤니티 반응 · 주간 분석<span class="me-only"> · 채용 · 지표 노트</span></span>
     <h1>게임 분석</h1>
-    <p class="lede">모바일 MMORPG와 수집형 RPG를 중심으로 한 주의 게임 기사와 순위를 요약하고, 순위 상위 게임의 커뮤니티 반응과 이번 주 분석, 채용공고와 지표 노트를 함께 봅니다.</p>
-    <div class="push" id="pushBox"><button type="button" id="pushBtn" hidden></button><span class="pm" id="pushMsg"></span></div>
+    <p class="lede">모바일 MMORPG와 수집형 RPG를 중심으로 한 주의 게임 기사와 순위를 요약하고, 순위 상위 게임의 커뮤니티 반응과 이번 주 분석<span class="pub-only">을</span><span class="me-only">, 채용공고와 지표 노트를</span> 함께 봅니다.</p>
+    <p class="appnote me-only" id="appNote"></p>
   </header>
 
   <div class="views" role="tablist" aria-label="보기 선택">
@@ -5238,6 +5256,8 @@ i.md.calm{background:var(--c-mobile)}
 const D = JSON.parse(document.getElementById('briefing-data').textContent);
 const CATS = [['mmo','MMORPG'],['gacha','수집형 RPG'],['mobile','모바일 · 기타 장르'],['pc','PC · 콘솔'],['biz','업계 · 행사']];
 const HL = {'MMORPG':'c-mmo','수집형':'c-gacha'};
+const BMR = (() => { try { return JSON.parse(document.getElementById('bm-reports').textContent) || {}; } catch (_) { return {}; } })();
+const bmLink = g => (BMR[g] && /^https:\/\//.test(BMR[g].url || '')) ? ` <a class="bm" href="${esc(BMR[g].url)}" target="_blank" rel="noopener" title="${esc(BMR[g].title || 'BM 분석서')}">BM 분석서</a>` : '';
 function chg(rk, r){ if (!rk || !rk.prev || !rk.prev.length) return '<span class="ch"></span>'; const pm = {}; rk.prev.forEach(x => pm[x[1]] = x[0]); const was = pm[r[1]], t = esc((rk.prevAsof||'') + ' 대비'); if (was == null) return `<span class="ch nw" title="${t} 새로 진입">NEW</span>`; const d = was - r[0]; if (d > 0) return `<span class="ch up" title="${t} ${d}계단 상승">▲${d}</span>`; if (d < 0) return `<span class="ch dn" title="${t} ${-d}계단 하락">▼${-d}</span>`; return `<span class="ch" title="${t} 변동 없음">–</span>`; }
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -5262,7 +5282,7 @@ function renderMobile(){
   const rows = mGen === '전체' ? m.list : m.list.filter(r => r[2] === mGen);
   const shown = (mGen === '전체' && !mAll) ? rows.slice(0, M_TOP) : rows;
   $('#mList').innerHTML = shown.map(r =>
-    `<li class="${HL[r[2]] ? 'hl ' + HL[r[2]] : ''}" title="${esc(r[3] || '')}"><span class="n">${r[0]}</span>${chg(m, r)}<span class="g">${esc(r[1])}</span><span class="k">${esc(r[2])}</span></li>`).join('');
+    `<li class="${HL[r[2]] ? 'hl ' + HL[r[2]] : ''}" title="${esc(r[3] || '')}"><span class="n">${r[0]}</span>${chg(m, r)}<span class="g">${esc(r[1])}${bmLink(r[1])}</span><span class="k">${esc(r[2])}</span></li>`).join('');
   const pc = {}; m.list.forEach(r => { if (r[3]) pc[r[3]] = (pc[r[3]] || 0) + 1; });
   const top = Object.entries(pc).filter(x => x[1] > 1).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ko'));
   $('#mPubs').innerHTML = top.length ? `<b>퍼블리셔별 ${m.list.length}위 내 게임 수</b>` + top.map(([n, k]) => `<span>${esc(n)}<em>${k}</em></span>`).join('') : '';
@@ -5314,7 +5334,7 @@ const $ = s => document.querySelector(s);
 const TAG = {pos:'긍정', neg:'부정', mix:'엇갈림'};
 const plain = t => String(t ?? '').replace(/\*\*/g, '');
 const hl = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<strong class="hl">$1</strong>').replace(/\*\*/g, '');
-const TABS = [['brief', $('#tab-brief'), $('#v-brief')], ['react', $('#tab-react'), $('#v-react')], ['anal', $('#tab-anal'), $('#v-anal')], ['jobs', $('#tab-jobs'), $('#v-jobs')], ['terms', $('#tab-terms'), $('#v-terms')]];
+const TABS = [['brief', $('#tab-brief'), $('#v-brief')], ['react', $('#tab-react'), $('#v-react')], ['anal', $('#tab-anal'), $('#v-anal')], ['jobs', $('#tab-jobs'), $('#v-jobs')], ['terms', $('#tab-terms'), $('#v-terms')]].filter(x => document.documentElement.dataset.mode !== 'public' || (x[0] !== 'jobs' && x[0] !== 'terms'));
 let wi = 0, gid = null, cur = 'brief';
 const link = (u, t, cls) => `<a${cls ? ` class="${cls}"` : ''} href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
 const srcs = a => (a||[]).map(([l,u]) => link(u, l)).join(' · ');
@@ -5459,7 +5479,7 @@ function renderAnal(){
 
 
 /* ---------- 주간 분석 달력 ---------- */
-const KIND = [['new', '신작·사전예약·테스트'], ['upd', '업데이트·이벤트'], ['iss', '이슈'], ['job', '신입 공고 마감']];
+const KIND = [['new', '신작·사전예약·테스트'], ['upd', '업데이트·이벤트'], ['iss', '이슈'], ['job', '신입 공고 마감']].filter(x => x[0] !== 'job' || document.documentElement.dataset.mode !== 'public');
 const KN = Object.fromEntries(KIND);
 const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const isISO = d => /^\d{4}-\d{2}-\d{2}$/.test(d || '');
@@ -5495,7 +5515,7 @@ function calEvents(){
     });
   });
   (D.upcoming || []).forEach(e => add({d: e.date, k: isNew(e.title) ? 'new' : 'upd', t: e.title, s: [['원문', e.url]], u: e.url}));
-  ((R.companies || {}).list || []).forEach(c => (c.jobs || []).forEach(j => { if (j.length > 3 && isISO(j[3])) add({d: j[3], k: 'job', t: `${c.name} 마감`, sub: j[1], x: j[0], s: [['공고', j[2]]], u: j[2]}); }));
+  ((R.companies || {}).list || []).forEach(c => (c.jobs || []).forEach(j => { if (document.documentElement.dataset.mode !== 'public' && j.length > 3 && isISO(j[3])) add({d: j[3], k: 'job', t: `${c.name} 마감`, sub: j[1], x: j[0], s: [['공고', j[2]]], u: j[2]}); }));
   const order = {iss: 0, new: 1, job: 2, upd: 3};
   out.sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : order[a.k] - order[b.k]);
   return CALEV = out;
@@ -5765,6 +5785,7 @@ try { FS = JSON.parse(localStorage.getItem(FK) || '{}') || {}; } catch(_) {}
 const fsave = () => { try { localStorage.setItem(FK, JSON.stringify(FS)); } catch(_) {} };
 const addDays = n => { const d = new Date(); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 const TC = () => R.termCards || {};
+window.gbCards = () => ({terms: termIndex().map(x => x.t), fs: FS});   // 앱 예약 알림이 오늘 복습할 카드 수를 셀 때 씁니다
 let fScope = 'due', fRun = null;
 function cardPool(scope){
   const T = termIndex(), today = todayStr();
@@ -5829,6 +5850,7 @@ document.addEventListener('keydown', e => {
 
 /* ---------- 탭 ---------- */
 function show(k){
+  if (!TABS.some(x => x[0] === k)) k = 'brief';
   cur = k;
   TABS.forEach(([n, t, v]) => { const on = n === k; v.hidden = !on; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
   if (k === 'react') render();
@@ -5910,78 +5932,102 @@ fromHash();
 
 </script>
 <script>
-/* ---------- 폰 알림 (Firebase 웹 푸시) ----------
-   월요일 브리핑 요약 · 화~일 오늘의 기사 · 신입 공고 마감 하루 전 · 저녁 복습 알림을 받습니다.
-   기기 토큰만 Firestore(pushTokens)에 저장하고, 보내는 일은 GitHub Actions(.github/workflows/push-notify.yml)가 합니다. */
+/* ---------- 안드로이드 앱: 폰 안에서 예약하는 알림 ----------
+   서버 없이 앱을 열 때마다 이 페이지의 데이터로 알림을 다시 예약합니다.
+   월 10:00 브리핑 안내 · 화~일 08:00 오늘의 기사 · 마감 전날 09:00 신입 공고 · 매일 09:00 지표 카드 */
 (function(){
-const box = document.getElementById('pushBox'); if (!box) return;
-const btn = document.getElementById('pushBtn'), msg = document.getElementById('pushMsg');
-let C = {}; try { C = JSON.parse(document.getElementById('push-config').textContent) || {}; } catch(_) {}
-const V = '10.14.1', FB = n => import(`https://www.gstatic.com/firebasejs/${V}/firebase-${n}.js`);
-const KEY = 'gb-push', ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch(_) { return null; } };
-const WHAT = '월요일 브리핑 요약 · 화~일 아침 오늘의 기사 · 신입 공고 마감 하루 전 · 저녁 9시 복습';
-const ready = !!(C.apiKey && C.projectId && C.messagingSenderId && C.appId && C.vapidKey);
-const onSite = /\.github\.io$/.test(location.hostname);
-const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-const can = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
-const say = (html, label, off, dis) => { msg.innerHTML = html; if (label) { btn.hidden = false; btn.textContent = label; btn.className = off ? 'off' : ''; btn.disabled = !!dis; } else btn.hidden = true; };
+const root = document.documentElement, note = document.getElementById('appNote');
+const RELEASE = 'https://github.com/Hyerin-nacho/game-briefing/releases/tag/app-latest';
+const isNative = !!(window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform());
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+if (!isNative) {
+  if (note && root.dataset.mode === 'me') note.innerHTML = `알림(월요일 브리핑 · 오늘의 기사 · 마감 전날 공고 · 지표 카드)은 <a href="${RELEASE}" target="_blank" rel="noopener">안드로이드 앱</a>에서 받을 수 있습니다.`;
+  return;
+}
+const LN = Capacitor.Plugins && Capacitor.Plugins.LocalNotifications;
+if (!LN) { if (note) note.textContent = '알림 기능을 불러오지 못했습니다. 앱을 새로 받아 주세요.'; return; }
+const J = id => { try { return JSON.parse(document.getElementById(id).textContent) || {}; } catch (_) { return {}; } };
+const B = J('briefing-data'), R = J('reaction-data');
+const TAPK = 'gb-notif-taps', NAME = {brief: '브리핑', article: '기사', deadline: '마감', card: '카드'};
+const taps = () => { try { return JSON.parse(localStorage.getItem(TAPK) || '{}') || {}; } catch (_) { return {}; } };
+const plain = s => String(s || '').replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
+const cut = (s, n) => s.length > n ? s.slice(0, n - 1).trimEnd() + '…' : s;
+const first = s => (plain(s).match(/^.*?(?:다\.|요\.)(?=\s|$)/) || [plain(s)])[0];
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const at = (d, h, m) => { const x = new Date(d); x.setHours(h, m || 0, 0, 0); return x; };
+const CH = 'game';
 
-async function fire(){
-  const {initializeApp} = await FB('app');
-  const [m, f] = await Promise.all([FB('messaging'), FB('firestore')]);
-  const app = initializeApp({apiKey: C.apiKey, authDomain: C.authDomain, projectId: C.projectId, storageBucket: C.storageBucket, messagingSenderId: C.messagingSenderId, appId: C.appId});
-  return {m, f, msging: m.getMessaging(app), db: f.getFirestore(app)};
+LN.addListener('localNotificationActionPerformed', a => {   // 알림을 눌러 들어온 횟수를 종류별로 셉니다
+  const ex = (a && a.notification && a.notification.extra) || {}, t = taps();
+  if (ex.kind) { t[ex.kind] = (t[ex.kind] || 0) + 1; try { localStorage.setItem(TAPK, JSON.stringify(t)); } catch (_) {} }
+  if (/^#[\w-]+$/.test(ex.url || '')) location.hash = ex.url;
+  draw(null);
+});
+
+function build(){
+  const now = new Date(), list = [];
+  // 1) 월요일 10:00 브리핑 안내 (매주 반복, 문구 고정)
+  list.push({id: 1, title: '이번 주 게임 브리핑이 올라왔습니다', body: '월요일에 업데이트된 순위와 기사 요약을 확인해 보세요.', schedule: {on: {weekday: 2, hour: 10, minute: 0}, allowWhileIdle: true}, extra: {kind: 'brief', url: '#briefing'}});
+  // 2) 화~일 08:00 오늘의 기사: 이번 주(다음 월요일 전까지) 날짜에 최신 주차 기사를 분류별로 번갈아
+  const items = ((B.weeks || [])[0] || {}).items || [], order = ['mmo', 'gacha', 'mobile', 'pc', 'biz'], by = {}, mix = [];
+  items.forEach(x => (by[x.cat] = by[x.cat] || []).push(x));
+  const cats = order.filter(c => by[c]).concat(Object.keys(by).filter(c => !order.includes(c)));
+  for (let i = 0; mix.length < items.length; i++) cats.forEach(c => by[c][i] && mix.push(by[c][i]));
+  for (let k = 0; k < 7 && mix.length; k++) {
+    const d = new Date(now); d.setDate(d.getDate() + k);
+    const dow = d.getDay();                       // 0 일 … 1 월
+    if (k > 0 && dow === 1) break;                // 다음 월요일부터는 새 주차가 올라온 뒤 다시 잡습니다
+    if (dow === 1) continue;
+    const when = at(d, 8, 0); if (when <= now) continue;
+    const x = mix[((dow + 6) % 7 - 1) % mix.length];
+    list.push({id: 100 + k, title: `오늘의 기사 · ${cut(plain(x.title), 40)}`, body: cut(first(x.sum), 90) + (x.src ? ` (${x.src})` : ''), schedule: {at: when, allowWhileIdle: true}, extra: {kind: 'article', url: '#briefing'}});
+  }
+  // 3) 마감 전날 09:00 신입 공고 (마감일이 2026-12-24처럼 적힌 공고만)
+  let n = 0;
+  ((R.companies || {}).list || []).forEach(c => (c.jobs || []).forEach(j => {
+    if (!(j.length > 3 && /^\d{4}-\d{2}-\d{2}$/.test(j[3] || ''))) return;
+    const [y, m, d] = j[3].split('-').map(Number), when = new Date(y, m - 1, d - 1, 9, 0, 0);
+    if (when <= now || n >= 30) return;
+    list.push({id: 200 + n++, title: `내일 마감 신입 공고 · ${c.name}`, body: cut(plain(j[0]), 90), schedule: {at: when, allowWhileIdle: true}, extra: {kind: 'deadline', url: '#jobs'}});
+  }));
+  // 4) 매일 09:00 지표 카드 하나 (앞으로 14일, 그날 복습할 카드 수는 이 폰의 복습 기록으로 셈)
+  const C = (window.gbCards && window.gbCards()) || {terms: Object.keys(R.termCards || {}), fs: {}};
+  const terms = C.terms || [], fs = C.fs || {};
+  for (let k = 0; k < 14 && terms.length; k++) {
+    const d = new Date(now); d.setDate(d.getDate() + k);
+    const when = at(d, 9, 0); if (when <= now) continue;
+    const day = iso(d), due = terms.filter(t => !fs[t] || (fs[t].due || '') <= day);
+    const pick = due.length ? due[k % due.length] : terms[(Math.floor(when / 864e5)) % terms.length];
+    list.push({id: 300 + k, title: `오늘의 지표 카드 · ${pick}`, body: due.length ? `뜻을 떠올려 본 뒤 눌러서 확인해 보세요. 오늘 복습할 카드 ${due.length}장` : '오늘 복습할 카드는 없습니다. 눌러서 한 장 더 봐 두세요.', schedule: {at: when, allowWhileIdle: true}, extra: {kind: 'card', url: '#cards'}});
+  }
+  return list.map(x => Object.assign({channelId: CH, smallIcon: 'ic_stat_game', iconColor: '#2f56e0', autoCancel: true}, x));
 }
-async function save(F, token){
-  await F.f.setDoc(F.f.doc(F.db, 'pushTokens', token), {at: F.f.serverTimestamp(), ua: ios ? 'ios' : (/Android/.test(navigator.userAgent) ? 'android' : 'desktop'), topics: ['brief', 'article', 'deadline', 'review']});
-  ls(KEY, 'on'); ls(KEY + '-token', token); ls(KEY + '-at', String(Date.now()));
-}
-async function turnOn(){
-  btn.disabled = true;
+
+let busy = false;
+async function plan(){
+  if (busy) return; busy = true;
   try {
-    const p = await Notification.requestPermission();   // 아이폰은 버튼을 누른 순간에 바로 물어야 합니다
-    if (p !== 'granted') { draw(); return; }
-    say('알림을 켜는 중입니다…');
-    const reg = await navigator.serviceWorker.register('sw.js');
-    await navigator.serviceWorker.ready;
-    const F = await fire();
-    const token = await F.m.getToken(F.msging, {vapidKey: C.vapidKey, serviceWorkerRegistration: reg});
-    if (!token) throw new Error('토큰을 받지 못했습니다');
-    await save(F, token);
-  } catch (e) { console.error(e); say('알림을 켜지 못했습니다. 잠시 뒤 다시 눌러 주세요.', '다시 시도'); return; }
-  draw();
+    let p = await LN.checkPermissions();
+    if (p.display !== 'granted') p = await LN.requestPermissions();
+    if (p.display !== 'granted') { if (note) note.innerHTML = '알림이 꺼져 있습니다. 휴대폰 <b>설정 → 애플리케이션 → 게임 분석 → 알림</b>에서 켜 주세요.'; return; }
+    if (LN.createChannel) await LN.createChannel({id: CH, name: '게임 분석 알림', description: '브리핑 · 오늘의 기사 · 공고 마감 · 지표 카드', importance: 4, visibility: 1}).catch(() => {});
+    const pend = await LN.getPending();
+    if (pend.notifications && pend.notifications.length) await LN.cancel({notifications: pend.notifications.map(x => ({id: x.id}))});
+    const list = build();
+    await LN.schedule({notifications: list});
+    draw(list);
+  } catch (e) { console.error(e); if (note) note.textContent = '알림을 예약하지 못했습니다. 앱을 다시 열어 주세요.'; }
+  finally { busy = false; }
 }
-async function turnOff(){
-  btn.disabled = true;
-  try {
-    const F = await fire(), t = ls(KEY + '-token');
-    if (t) await F.f.deleteDoc(F.f.doc(F.db, 'pushTokens', t)).catch(() => {});
-    await F.m.deleteToken(F.msging).catch(() => {});
-  } catch (e) { console.error(e); }
-  ls(KEY, null); ls(KEY + '-token', null); ls(KEY + '-at', null);
-  draw();
+let last = null;
+function draw(list){
+  if (list) last = list; if (!note || !last) return;
+  const c = {}; last.forEach(x => c[x.extra.kind] = (c[x.extra.kind] || 0) + 1);
+  const t = taps(), tt = Object.keys(NAME).map(k => `${NAME[k]} ${t[k] || 0}`).join(' · ');
+  note.innerHTML = `<b>알림 예약 ${last.length}개</b> · 브리핑 매주 · 기사 ${c.article || 0} · 마감 ${c.deadline || 0} · 카드 ${c.card || 0}<br>알림으로 들어온 횟수: ${esc(tt)}`;
 }
-async function refresh(){   // 토큰은 가끔 바뀌므로 일주일에 한 번 조용히 다시 저장합니다
-  if (Date.now() - +(ls(KEY + '-at') || 0) < 7 * 864e5) return;
-  try {
-    const reg = await navigator.serviceWorker.register('sw.js'); await navigator.serviceWorker.ready;
-    const F = await fire(), t = await F.m.getToken(F.msging, {vapidKey: C.vapidKey, serviceWorkerRegistration: reg});
-    if (t) { const old = ls(KEY + '-token'); if (old && old !== t) await F.f.deleteDoc(F.f.doc(F.db, 'pushTokens', old)).catch(() => {}); await save(F, t); }
-  } catch (e) { console.error(e); }
-}
-function draw(){
-  if (!onSite) return say(`폰 알림(${WHAT})은 GitHub 사이트를 홈 화면에 추가한 앱에서 켤 수 있습니다.`);
-  if (!ready) return say('폰 알림을 준비하고 있습니다.', '알림 받기', false, true);
-  if (ios && !standalone) return say('아이폰은 Safari 공유 버튼 → <b>홈 화면에 추가</b>로 연 앱에서만 알림을 받을 수 있습니다 (iOS 16.4 이상).');
-  if (!can) return say('이 브라우저는 알림을 지원하지 않습니다.');
-  if (Notification.permission === 'denied') return say('알림이 차단돼 있습니다. 휴대폰 설정에서 이 앱의 알림을 허용한 뒤 다시 열어 주세요.');
-  if (Notification.permission === 'granted' && ls(KEY) === 'on') return say(`<b>알림 켜짐</b> · ${WHAT}`, '알림 끄기', true);
-  say(WHAT, '알림 받기');
-}
-btn.addEventListener('click', () => (ls(KEY) === 'on' && Notification.permission === 'granted') ? turnOff() : turnOn());
-draw();
-if (onSite && ready && can && ls(KEY) === 'on' && Notification.permission === 'granted') refresh();
+plan();
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') plan(); });   // 복습 기록이 바뀌었을 수 있어 앱을 나갈 때 다시 예약
 })();
 </script>
 </body>

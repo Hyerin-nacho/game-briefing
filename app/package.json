@@ -1,0 +1,16 @@
+{
+  "name": "game-analysis-app",
+  "private": true,
+  "description": "게임 분석 사이트를 감싼 안드로이드 앱 (Capacitor) — 예약 알림은 폰 안에서",
+  "scripts": {
+    "sync": "cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/local-notifications": "^9.0.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.0"
+  }
+}

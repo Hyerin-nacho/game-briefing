@@ -1,0 +1,18 @@
+{
+  "appId": "io.github.hyerinnacho.gameanalysis",
+  "appName": "게임 분석",
+  "webDir": "www",
+  "server": {
+    "url": "https://hyerin-nacho.github.io/game-briefing/?app=1",
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_game",
+      "iconColor": "#2f56e0"
+    }
+  }
+}
