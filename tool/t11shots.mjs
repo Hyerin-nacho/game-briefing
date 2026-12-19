@@ -9,7 +9,7 @@ await page.route('https://hyerin-nacho.github.io/game-briefing/**', r => { const
 await page.addInitScript(() => {
   window.Capacitor = {isNativePlatform: () => true, Plugins: {LocalNotifications: {addListener() {}, checkPermissions: async () => ({display: 'granted'}), requestPermissions: async () => ({display: 'granted'}), createChannel: async () => {}, getPending: async () => ({notifications: []}), cancel: async () => {}, schedule: async () => {}}}};
 });
-const errs = []; page.on('pageerror', e => errs.push(e.message));
+const errs = []; page.on('pageerror', e => errs.push(e.message)); page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') errs.push('C:' + m.text().slice(0, 200)); });
 const U = 'https://hyerin-nacho.github.io/game-briefing/?app=1';
 await page.goto(U, {waitUntil: 'networkidle'});
 // 예시 기록 심기 (실제 기사 데이터에서 골라 저장·읽음)
@@ -26,7 +26,7 @@ await page.evaluate(() => {
 await page.goto(U, {waitUntil: 'networkidle'}); await page.waitForTimeout(700);
 try {
 const shot = async n => { await page.waitForTimeout(350); await page.screenshot({path: `out/t11-${n}.png`}); };
-appendFileSync('out/t11.txt', 'td=' + await page.evaluate(() => document.querySelectorAll('.td').length + ' hash=' + location.hash + ' home=' + (document.getElementById('v-home') || {}).hidden) + '\n'); await page.evaluate(() => window.scrollTo(0, 0)); await shot('1home');
+appendFileSync('out/t11.txt', 'dbg=' + await page.evaluate(() => [typeof window.gbTodoHTML, typeof window.gbVault, typeof window.gbJobRow, [...document.scripts].filter(x => x.textContent.includes('매일 읽게')).length, document.documentElement.outerHTML.length].join(',')) + ' errs=' + errs.join('|') + '\n'); appendFileSync('out/t11.txt', 'td=' + await page.evaluate(() => document.querySelectorAll('.td').length + ' hash=' + location.hash + ' home=' + (document.getElementById('v-home') || {}).hidden) + '\n'); await page.evaluate(() => window.scrollTo(0, 0)); await shot('1home');
 await page.evaluate(() => { const v = document.querySelector('a.vault'); if (v) { v.scrollIntoView({block: 'end'}); window.scrollBy(0, 40); } }); await shot('2home2');
 await page.evaluate(() => { location.hash = '#read'; }); await shot('3reader');
 await page.evaluate(() => { location.hash = '#saved'; }); await shot('4vault-art');
