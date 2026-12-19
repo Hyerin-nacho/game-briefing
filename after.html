@@ -22,7 +22,7 @@
 <meta name="theme-color" content="#f6f6f4">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="게임 분석">
+<meta name="apple-mobile-web-app-title" content="겜노트">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="application-name" content="게임 분석">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -568,6 +568,7 @@ body{font-size:16px}
 ol.rl li.hl{background:none;padding-left:0;padding-right:0}
 /* 옆으로 미는 칩 줄 안의 화면 낭독용 글자가 페이지 밖으로 나가 화면이 작아지던 문제 */
 .gtabs,.gtabs button,.rolebar,.rolebar button,.weeknav,.weeknav a{position:relative}
+.rx-wk{display:flex;max-width:100%;min-width:0}.rx-wk select{flex:1 1 auto;min-width:0;max-width:100%;text-overflow:ellipsis}
 header .kicker{display:none}
 :where(a,button,select,input,summary):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 :where(button,.links a,.weeknav a){transition:transform 160ms var(--ease-out),background-color 160ms ease,border-color 160ms ease,color 160ms ease}
@@ -909,6 +910,25 @@ a.hm-card:active,.hm-tile:active,.hm-rc:active{transform:scale(.97)}
 .hm-pill{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border-radius:999px;padding:8px 14px;font-size:14.5px;font-weight:650;color:var(--ink);text-decoration:none;min-height:40px}
 .hm-pill b{color:var(--accent)}
 @media (prefers-reduced-motion:reduce){a.hm-card,.hm-tile{transition:none}}
+
+/* ---------- 다듬기 v7 ---------- */
+/* 홈 카드: 처음 열 때만 아래에서 살짝 떠오르며 차례로 (260ms, 40ms 간격) */
+@keyframes hmIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.home.enter>*{animation:hmIn .26s var(--ease-out,cubic-bezier(.23,1,.32,1)) both}
+.home.enter>*:nth-child(2){animation-delay:.04s}.home.enter>*:nth-child(3){animation-delay:.08s}.home.enter>*:nth-child(4){animation-delay:.12s}.home.enter>*:nth-child(5){animation-delay:.16s}.home.enter>*:nth-child(n+6){animation-delay:.2s}
+@media (prefers-reduced-motion:reduce){.home.enter>*{animation:none}}
+/* 복습 진행 막대 */
+.hm-prog{height:6px;border-radius:999px;background:var(--soft);overflow:hidden;margin-top:6px}
+.hm-prog i{display:block;height:100%;border-radius:inherit;background:var(--accent);transition:width .4s var(--ease-out,ease-out)}
+/* PC 머리 숫자 줄 (넓은 화면만) */
+.stats{display:none}
+@media (min-width:1100px){
+  .stats{display:flex;gap:0;margin:6px 0 0;padding:0;list-style:none;border-top:1px solid var(--line);border-bottom:1px solid var(--line);max-width:720px}
+  .stats li{flex:1;padding:12px 16px 12px 0;display:flex;flex-direction:column;gap:2px}
+  .stats li+li{padding-left:16px;border-left:1px solid var(--line)}
+  .stats b{font-size:24px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink);line-height:1.2}
+  .stats span{font-size:14px;color:var(--muted)}
+}
 </style>
 </head>
 <body>
@@ -6414,6 +6434,7 @@ window.gbStudyDraw = draw;
 /* ---------- 앱 홈 화면: 순위 · 오늘의 기사 · 직무별 TOP · 공부 · 마감 · 커뮤니티 분위기 ---------- */
 (function(){
 const root = document.documentElement; if (root.dataset.mode !== 'app') return;
+const h1 = document.querySelector('header h1'); if (h1) h1.textContent = '겜노트';
 const el = document.getElementById('home'); if (!el) return;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const J = id => { try { return JSON.parse(document.getElementById(id).textContent); } catch (_) { return {}; } };
@@ -6443,10 +6464,11 @@ function deadlines(){
 }
 const dday = d => { const a = new Date(d + 'T00:00:00'), b = new Date(iso(new Date()) + 'T00:00:00'); const n = Math.round((a - b) / 864e5); return n === 0 ? 'D-day' : 'D-' + n; };
 const due = () => { const C = (window.gbCards && window.gbCards()) || {terms: [], fs: {}}, t = iso(new Date()); return (C.terms || []).filter(x => !C.fs[x] || (C.fs[x].due || '') <= t).length; };
+const known = () => { const C = (window.gbCards && window.gbCards()) || {terms: [], fs: {}}, t = iso(new Date()), T = C.terms || []; return [T.filter(x => C.fs[x] && (C.fs[x].due || '') > t).length, T.length]; };
 let rk = 'mobile', role = null;
 function hello(){
   const d = new Date(), h = d.getHours(), dn = ['일', '월', '화', '수', '목', '금', '토'][d.getDay()];
-  const g = h < 5 ? '늦은 밤까지 수고 많으십니다' : h < 11 ? '좋은 아침입니다' : h < 18 ? '오늘도 잘 보내고 계신가요' : '오늘 하루 수고하셨습니다';
+  const g = h < 5 ? '새벽까지 수고 많으십니다' : h < 11 ? '좋은 아침입니다' : h < 18 ? '좋은 오후입니다' : '좋은 저녁입니다';
   return `<div class="hm-hi"><h2>${g}</h2><p>${d.getMonth() + 1}월 ${d.getDate()}일 ${dn}요일 · ${esc(W.label || '')} 브리핑</p></div>`;
 }
 function rankRows(n){
@@ -6457,28 +6479,28 @@ function rankCard(){
   const {rows, asof} = rankRows(5);
   return `<div class="hm-card"><div class="hm-h"><h3>최신 순위</h3><div class="hm-seg" role="group" aria-label="순위 종류"><button type="button" data-rk="mobile" aria-pressed="${rk === 'mobile'}">모바일 매출</button><button type="button" data-rk="pc" aria-pressed="${rk === 'pc'}">PC방</button></div></div>
   <ol class="hm-rk">${rows.map(x => `<li><span class="n">${x[0]}</span><span class="t">${esc(x[1])}</span><span class="g">${esc(rk === 'pc' ? x[2] : x[2])}</span></li>`).join('')}</ol>
-  <p class="hm-asof">${esc(asof)} 기준 · <a href="#briefing" class="mo" style="color:inherit">전체 순위</a></p></div>`;
+  <p class="hm-asof">${esc(asof)} 기준 · <a href="#briefing" class="mo" style="color:inherit">순위 전체 보기</a></p></div>`;
 }
 function artCard(cls){
   const a = todayArticle(); if (!a) return '';
-  return `<a class="hm-card hm-art ${cls || ''}" href="${esc(a.url)}" target="_blank" rel="noopener"><div class="hm-h"><h3>오늘의 기사</h3><span class="mo" aria-hidden="true">원문</span></div>
+  return `<a class="hm-card hm-art ${cls || ''}" href="${esc(a.url)}" target="_blank" rel="noopener"><div class="hm-h"><h3>오늘의 기사</h3><span class="mo" aria-hidden="true">원문 읽기</span></div>
   <p class="src">${esc(CAT[a.cat] || '')} · ${esc(a.src || '')} ${esc(a.date || '')}</p><h4>${esc(plain(a.title))}</h4><p>${esc(first(a.sum))}</p></a>`;
 }
 function roleCard(){
   const T = window.gbRoleTop || {}, names = Object.keys(T); if (!names.length) return '';
   if (!role || !T[role]) role = names[0];
-  return `<div class="hm-card"><div class="hm-h"><h3>직무별로 볼 기사</h3><a class="mo" href="#briefing">브리핑</a></div>
+  return `<div class="hm-card"><div class="hm-h"><h3>직무별로 볼 기사</h3><a class="mo" href="#briefing">브리핑 보기</a></div>
   <div class="hm-roles" role="group" aria-label="직무">${names.map(n => `<button type="button" data-role="${esc(n)}" aria-pressed="${n === role}">${esc(n)}</button>`).join('')}</div>
   <ul class="hm-list">${(T[role] || []).slice(0, 3).map(it => `<li><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(plain(it.title))}<small>${esc(CAT[it.cat] || '')} · ${esc(it.src || '')} ${esc(it.date || '')}</small></a></li>`).join('')}</ul></div>`;
 }
 function tiles(){
   const n = due(), {near, open} = deadlines(), x = near[0];
-  return `<div class="hm-two"><a class="hm-tile" href="#cards"><span>오늘 복습</span><b>${n}장</b><small>지표 카드 외우기</small></a>
-  <a class="hm-tile ${x ? 'hot' : ''}" href="#jobs"><span>${x ? '가까운 마감' : '신입 공고'}</span><b>${x ? dday(x.d) : open + '건'}</b><small>${x ? esc(x.co + ' · ' + x.title) : '회사 8곳 공고 보기'}</small></a></div>`;
+  return `<div class="hm-two"><a class="hm-tile" href="#cards"><span>오늘 복습</span><b>${n}장</b><small>외운 카드 ${known()[0]} / ${known()[1]}장</small><div class="hm-prog" aria-hidden="true"><i style="width:${known()[1] ? Math.round(known()[0] / known()[1] * 100) : 0}%"></i></div></a>
+  <a class="hm-tile ${x ? 'hot' : ''}" href="#jobs"><span>${x ? '가까운 마감' : '신입 공고'}</span><b>${x ? dday(x.d) : open + '건'}</b><small>${x ? esc(x.co + ' · ' + x.title) : '공고 보러 가기'}</small></a></div>`;
 }
 function moodCard(){
   const gs = (RW.games || []).slice(0, 3); if (!gs.length) return '';
-  return `<div class="hm-card"><div class="hm-h"><h3>커뮤니티 분위기</h3><a class="mo" href="#reaction">반응</a></div>
+  return `<div class="hm-card"><div class="hm-h"><h3>커뮤니티 분위기</h3><a class="mo" href="#reaction">반응 더 보기</a></div>
   <ul class="hm-mood">${gs.map(g => `<li><a href="#reaction-${esc(g.id)}"><i class="m${+g.mood || 0}" aria-hidden="true"></i><span><b>${esc(g.name)}</b><small>${esc(g.verdict || '')}</small></span></a></li>`).join('')}</ul></div>`;
 }
 // 시안 B 조각
@@ -6510,10 +6532,20 @@ el.addEventListener('click', e => {
   const s = e.target.closest('[data-rk]'); if (s) { rk = s.dataset.rk; draw(); return; }
   const r = e.target.closest('[data-role]'); if (r) { role = r.dataset.role === '전체' ? null : r.dataset.role; draw(); }
 });
-draw();
+draw(); el.classList.add('enter'); setTimeout(() => el.classList.remove('enter'), 900);
 window.addEventListener('gb-study-drawn', draw);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') draw(); });
 window.gbHome = v => { V = v; try { localStorage.setItem('gb-home', v); } catch (_) {} draw(); };
+})();
+</script>
+<script>
+/* PC 머리 숫자 줄: 이번 주 기사 · 반응 본 게임 · 순위 · 쌓인 주차 */
+(function(){
+const J = id => { try { return JSON.parse(document.getElementById(id).textContent); } catch (_) { return {}; } };
+const B = J('briefing-data'), R = J('reaction-data'), h = document.querySelector('header .lede'); if (!h || document.querySelector('.stats')) return;
+const W = (B.weeks || [])[0] || {items: []}, RW = (R.weeks || [])[0] || {games: []}, M = ((B.ranks || {}).mobile || {}).list || [];
+const s = [[(W.items || []).length + '건', '이번 주 기사'], [(RW.games || []).length + '개', '반응 본 게임'], [M.length + '위까지', '모바일 매출 순위'], [(B.weeks || []).length + '주', '쌓인 브리핑']];
+h.insertAdjacentHTML('afterend', `<ul class="stats" aria-label="이번 주 한눈에">${s.map(x => `<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join('')}</ul>`);
 })();
 </script>
 <script>
