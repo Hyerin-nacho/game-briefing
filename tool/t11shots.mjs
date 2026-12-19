@@ -3,7 +3,7 @@ import {chromium} from 'playwright';
 import {readFileSync, mkdirSync, appendFileSync} from 'node:fs';
 const html = readFileSync('after.html', 'utf8');
 const browser = await chromium.launch(); mkdirSync('out', {recursive: true}); appendFileSync('out/t11.txt', 'start\n');
-const ctx = await browser.newContext({viewport: {width: 360, height: 780}, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul', reducedMotion: 'reduce'});
+const ctx = await browser.newContext({serviceWorkers: 'block', viewport: {width: 360, height: 780}, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul', reducedMotion: 'reduce'});
 const page = await ctx.newPage(); await page.clock.setFixedTime(new Date('2026-12-20T09:30:00+09:00'));
 await page.route('https://hyerin-nacho.github.io/game-briefing/**', r => { const u = new URL(r.request().url()); if (u.pathname.endsWith('/') || u.pathname.endsWith('index.html')) return r.fulfill({contentType: 'text/html; charset=utf-8', body: html}); if (u.pathname.endsWith('.woff2') || u.pathname.includes('/icons/') || u.pathname.includes('/data/')) return r.continue(); return r.fulfill({status: 404, body: ''}); });
 await page.addInitScript(() => {
