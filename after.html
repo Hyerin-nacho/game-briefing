@@ -986,6 +986,70 @@ details.dfold+details.rlfold{margin-top:-8px}
   .key3{padding:16px;border-radius:16px}
   details.dfold{border-radius:16px}
 }
+
+/* ---------- 오늘 할 일 · 피드 · 스크랩 v10 ---------- */
+.td{display:flex;flex-direction:column;gap:10px}
+.td-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.td-top h3{margin:0;font-size:17px;font-weight:750}
+.td-st{font-size:14px;font-weight:700;color:var(--accent);white-space:nowrap}
+.td-bar{height:8px;border-radius:999px;background:var(--soft);overflow:hidden}
+.td-bar i{display:block;height:100%;background:var(--accent);border-radius:inherit;transition:width .4s var(--ease-out,ease-out)}
+.td ul{list-style:none;margin:0;padding:0}
+.td li+li{border-top:1px solid var(--soft)}
+.td a{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:8px;padding:10px 0;color:var(--ink);text-decoration:none;font-size:15.5px;font-weight:650}
+.td .ck{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;color:#fff}
+.td li.ok .ck{background:var(--accent);border-color:var(--accent)}
+.td li.ok .tx{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+.td small{font-size:13.5px;font-weight:600;color:var(--muted);white-space:nowrap}
+.rdgo{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ink);color:var(--surface);border-radius:18px;padding:16px;text-decoration:none}
+.rdgo b{display:block;font-size:17px;font-weight:750}
+.rdgo span{font-size:14px;opacity:.8}
+.rdgo em{font-style:normal;font-size:15px;font-weight:750;white-space:nowrap;background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px}
+/* 넘기며 읽기 */
+#reader{position:fixed;inset:0;z-index:80;background:var(--bg);display:flex;flex-direction:column;padding:max(14px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}
+#reader[hidden]{display:none!important}
+.rd-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px}
+.rd-top button{appearance:none;border:0;background:var(--surface);border-radius:999px;font:inherit;font-size:15px;font-weight:650;padding:8px 14px;color:var(--ink);cursor:pointer}
+.rd-cnt{font-size:14px;font-weight:650;color:var(--muted)}
+.rd-prog{height:4px;border-radius:999px;background:var(--soft);overflow:hidden;margin-bottom:12px}
+.rd-prog i{display:block;height:100%;background:var(--accent)}
+.rd-card{flex:1;min-height:0;overflow:auto;background:var(--surface);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px;touch-action:pan-y}
+.rd-meta{font-size:14px;color:var(--muted);font-weight:600}
+.rd-card h2{margin:0;font-size:22px;line-height:1.45;letter-spacing:-.02em;word-break:keep-all}
+.rd-card p{margin:0;font-size:17px;line-height:1.75;color:var(--sub);word-break:keep-all}
+.rd-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.rd-acts a,.rd-acts button{appearance:none;font:inherit;font-size:15px;font-weight:650;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 16px;text-decoration:none;cursor:pointer}
+.rd-acts .on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.rd-nav{display:grid;grid-template-columns:1fr 2fr;gap:10px;padding-top:12px}
+.rd-nav button{appearance:none;font:inherit;font-size:17px;font-weight:750;border-radius:16px;padding:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.rd-nav button.next{background:var(--accent);border-color:var(--accent);color:#fff}
+.rd-nav button:disabled{opacity:.4}
+.rd-done{margin:auto 0;text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center}
+.rd-done b{font-size:20px}
+/* 읽음 · 저장 표시 */
+a.ti.read,.etc li.read .et{color:var(--muted)}
+a.ti.read::after{content:" · 읽음";font-size:13px;font-weight:600;color:var(--muted)}
+.svb{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--sub);font:inherit;font-size:13px;font-weight:650;border-radius:999px;padding:3px 10px;margin-left:6px;cursor:pointer;vertical-align:2px;position:relative}
+.svb.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+/* 스크랩 */
+.scrap{display:flex;flex-direction:column;gap:12px}
+.scrap h2{margin:0;font-size:21px}
+.scrap form{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px}
+.scrap input{font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-width:0;width:100%}
+.scrap .row2{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:8px}
+.scrap .acts{display:flex;gap:8px;flex-wrap:wrap}
+.scrap .acts button,.scrap .acts a{appearance:none;font:inherit;font-size:15px;font-weight:700;border-radius:999px;padding:9px 16px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;cursor:pointer}
+.scrap .acts button.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.scrap ul{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.scrap li{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 14px}
+.scrap li+li{border-top:1px solid var(--soft)}
+.scrap .dd{font-size:15px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.scrap .dd.hot{color:var(--c-iss,#e0473e)}
+.scrap li a{color:var(--ink);font-weight:650;text-decoration:none;font-size:15px;line-height:1.45}
+.scrap li small{display:block;color:var(--muted);font-size:13.5px}
+.scrap li button{appearance:none;border:0;background:none;color:var(--muted);font:inherit;font-size:14px;cursor:pointer;padding:6px}
+.scrap .empty{padding:14px;color:var(--muted);font-size:15px}
+.scrap .mt{margin:0;font-size:13.5px;color:var(--muted);line-height:1.55}
 </style>
 </head>
 <body>
@@ -6586,7 +6650,7 @@ function pills(){
 function draw(){
   el.dataset.v = V;
   el.innerHTML = V === 'b' ? hello() + rankStrip() + pills() + feed() + moodCard()
-                          : hello() + rankCard() + artCard() + roleCard() + tiles() + moodCard();
+                          : hello() + (window.gbTodoHTML ? window.gbTodoHTML() : '') + rankCard() + artCard() + roleCard() + tiles() + moodCard();
 }
 el.addEventListener('click', e => {
   const s = e.target.closest('[data-rk]'); if (s) { rk = s.dataset.rk; if (rk !== 'pc') { try { localStorage.setItem('gb-mkt', rk === 'ios' ? 'ios' : 'mobile'); } catch (_) {} } draw(); return; }
@@ -6679,6 +6743,112 @@ requestAnimationFrame(fit); window.addEventListener('resize', fit); document.add
 })();
 </script>
 <script>
+/* ---------- 매일 읽게 만들기: 오늘 할 일 · 넘기며 읽기 · 읽음/저장 · 공고 스크랩 ---------- */
+(function(){
+const root = document.documentElement; if (root.dataset.mode === 'public') return;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const plain = s => String(s || '').replace(/\*\*/g, '');
+const pad = n => String(n).padStart(2, '0');
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const T = () => iso(new Date());
+const ld = (k, f) => { try { return JSON.parse(localStorage.getItem(k) || '') ?? f; } catch (_) { return f; } };
+const sv = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} };
+const B = (() => { try { return JSON.parse(document.getElementById('briefing-data').textContent); } catch (_) { return {weeks: []}; } })();
+const CAT = {mmo: 'MMORPG', gacha: '수집형 RPG', mobile: '모바일 · 기타', pc: 'PC · 콘솔', biz: '업계 · 행사'};
+// 모든 주차 기사 (최신 주차부터)
+const ARTS = []; (B.weeks || []).forEach(w => (w.items || []).forEach(i => ARTS.push({u: i.url, t: plain(i.title), s: i.src || '', d: i.date || '', c: i.cat, sum: plain(i.sum), wk: w.label})));
+const BY = {}; ARTS.forEach(a => BY[a.u] = a);
+// 기록
+const read = () => ld('gb-read', {}), saved = () => ld('gb-saved', []), jobs = () => ld('gb-jobs', []), daily = () => ld('gb-daily', {});
+const GOAL = 3;
+function mark(kind, n){ const d = daily(), t = T(); d[t] = d[t] || {}; if (kind === 'art') d[t].art = (d[t].art || 0) + (n || 1); else d[t][kind] = 1; sv('gb-daily', d); redraw(); }
+function setRead(u){ if (!u || !BY[u]) return; const r = read(); if (!r[u]) { r[u] = T(); sv('gb-read', r); mark('art'); } else redraw(); }
+const todayDone = d => (d.art || 0) >= GOAL && d.rank && d.job;
+function streak(){ const d = daily(); let n = 0; const x = new Date(); if (!todayDone(d[T()] || {})) x.setDate(x.getDate() - 1); for (;;) { const k = iso(x); if (d[k] && todayDone(d[k])) { n++; x.setDate(x.getDate() - 1); } else break; } return n; }
+const unread = () => { const r = read(); return ARTS.filter(a => !r[a.u]); };
+// 1) 홈: 오늘 할 일 + 이어서 읽기
+window.gbTodoHTML = () => {
+  const d = daily()[T()] || {}, art = Math.min(d.art || 0, GOAL), done = (art >= GOAL) + !!d.rank + !!d.job, st = streak() + (todayDone(d) ? 0 : 0);
+  const u = unread(), wk = (B.weeks[0] || {}).items || [], r = read(), wkRead = wk.filter(i => r[i.url]).length;
+  const li = (ok, tx, sm, href) => `<li class="${ok ? 'ok' : ''}"><a href="${href}"><span class="ck" aria-hidden="true">${ok ? '✓' : ''}</span><span class="tx">${tx}</span><small>${sm}</small></a></li>`;
+  return `<div class="hm-card td"><div class="td-top"><h3>오늘 할 일 ${done}/3</h3><span class="td-st">${streak() ? `연속 ${streak()}일째` : '오늘부터 연속 기록'}</span></div>
+  <div class="td-bar" aria-hidden="true"><i style="width:${Math.round(done / 3 * 100)}%"></i></div>
+  <ul>${li(art >= GOAL, `기사 ${GOAL}개 읽기`, `오늘 ${d.art || 0}개`, '#read')}${li(!!d.rank, '이번 주 랭킹 보기', d.rank ? '봤음' : '', '#briefing')}${li(!!d.job, '공고 하나 보기·스크랩', `스크랩 ${jobs().length}`, '#jobs')}</ul></div>
+  <a class="rdgo" href="#read"><span><b>${u.length ? '이어서 읽기' : '이번 주 기사를 다 읽었습니다'}</b><span>이번 주 ${wk.length}개 중 ${wkRead}개 읽음${u.length && u[0].wk !== (B.weeks[0] || {}).label ? ' · 지난 주차로 이어짐' : ''}</span></span><em>${u.length ? '읽기 →' : '다시 보기'}</em></a>`;
+};
+function redraw(){ if (window.gbHomeDraw) window.gbHomeDraw(); paintBrief(); window.dispatchEvent(new Event('gb-redraw')); }
+// 2) 넘기며 읽기 (#read): 안 읽은 기사부터, 이번 주를 다 읽으면 지난 주차로
+const rd = document.createElement('div'); rd.id = 'reader'; rd.hidden = true; rd.setAttribute('role', 'dialog'); rd.setAttribute('aria-label', '기사 넘기며 읽기'); document.body.appendChild(rd);
+let Q = [], qi = 0, prevHash = '#home';
+function openReader(){ const r = read(); const un = ARTS.filter(a => !r[a.u]); Q = un.length ? un.concat(ARTS.filter(a => r[a.u])) : ARTS.slice(); qi = 0; rd.hidden = false; document.body.style.overflow = 'hidden'; drawReader(); }
+function closeReader(){ rd.hidden = true; document.body.style.overflow = ''; }
+function drawReader(){
+  const a = Q[qi], r = read(), total = ARTS.length, nRead = Object.keys(r).filter(u => BY[u]).length, today = (daily()[T()] || {}).art || 0;
+  if (!a) { rd.innerHTML = `<div class="rd-top"><button type="button" data-x>닫기</button></div><div class="rd-done"><b>모든 기사를 읽었습니다</b><span>다음 주 월요일에 새 기사가 올라옵니다.</span></div>`; return; }
+  const isSaved = saved().some(s => s.u === a.u);
+  rd.innerHTML = `<div class="rd-top"><button type="button" data-x>닫기</button><span class="rd-cnt">오늘 ${today}개 읽음 · 전체 ${nRead}/${total}</span></div>
+  <div class="rd-prog" aria-hidden="true"><i style="width:${Math.round(nRead / Math.max(total, 1) * 100)}%"></i></div>
+  <article class="rd-card"><span class="rd-meta">${esc(a.wk)} · ${esc(CAT[a.c] || '')} · ${esc(a.s)} ${esc(a.d)}${r[a.u] ? ' · 읽음' : ''}</span><h2>${esc(a.t)}</h2><p>${esc(a.sum)}</p>
+  <div class="rd-acts"><a href="${esc(a.u)}" target="_blank" rel="noopener">원문 읽기</a><button type="button" data-save class="${isSaved ? 'on' : ''}">${isSaved ? '저장함' : '저장'}</button></div></article>
+  <div class="rd-nav"><button type="button" data-prev ${qi ? '' : 'disabled'}>← 이전</button><button type="button" class="next" data-next>${qi + 1 < Q.length ? '다음 기사 →' : '다 읽었어요'}</button></div>`;
+}
+rd.addEventListener('click', e => {
+  if (e.target.closest('[data-x]')) { history.length > 1 && location.hash === '#read' ? history.back() : (location.hash = '#home'); return; }
+  const a = Q[qi];
+  if (e.target.closest('[data-next]')) { setRead(a && a.u); qi++; drawReader(); return; }
+  if (e.target.closest('[data-prev]')) { qi = Math.max(0, qi - 1); drawReader(); return; }
+  if (e.target.closest('[data-save]')) { toggleSave(a); drawReader(); return; }
+  if (e.target.closest('.rd-acts a')) setRead(a && a.u);
+});
+let sx = null; rd.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, {passive: true});
+rd.addEventListener('touchend', e => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (dx < -60) rd.querySelector('[data-next]')?.click(); else if (dx > 60) rd.querySelector('[data-prev]:not([disabled])')?.click(); });
+function onHash(){ if (location.hash === '#read') openReader(); else if (!rd.hidden) closeReader(); if (location.hash === '#jobs') mark('job'); if (location.hash === '#briefing') {} }
+window.addEventListener('hashchange', onHash);
+// 3) 읽음 · 저장 (브리핑)
+function toggleSave(a){ if (!a) return; let s = saved(); if (s.some(x => x.u === a.u)) s = s.filter(x => x.u !== a.u); else s.unshift({u: a.u, t: a.t, s: a.s, d: a.d, at: T()}); sv('gb-saved', s); redraw(); }
+function paintBrief(){
+  const r = read(), s = saved();
+  document.querySelectorAll('#v-brief a.ti').forEach(a => { const u = a.getAttribute('href'); a.classList.toggle('read', !!r[u]); let b = a.parentElement.querySelector(':scope > .svb'); if (!b && BY[u]) { b = document.createElement('button'); b.type = 'button'; b.className = 'svb'; b.dataset.u = u; a.after(b); } if (b) { const on = s.some(x => x.u === u); b.classList.toggle('on', on); b.textContent = on ? '저장함' : '저장'; } });
+  document.querySelectorAll('#v-brief .etc li').forEach(li => { const a = li.querySelector('a.ti2'); if (!a) return; const u = a.getAttribute('href'); li.classList.toggle('read', !!r[u]); let b = li.querySelector('.svb'); if (!b && BY[u]) { b = document.createElement('button'); b.type = 'button'; b.className = 'svb'; b.dataset.u = u; a.after(b); } if (b) { const on = s.some(x => x.u === u); b.classList.toggle('on', on); b.textContent = on ? '저장함' : '저장'; } });
+}
+document.addEventListener('click', e => {
+  const sb = e.target.closest('.svb'); if (sb) { e.preventDefault(); toggleSave(BY[sb.dataset.u]); return; }
+  const a = e.target.closest('a[href^="http"]'); if (a && BY[a.getAttribute('href')] && !a.closest('#reader')) setRead(a.getAttribute('href'));
+  if (e.target.closest('[data-rk], [data-mkt], #mMore, .rfold > summary, a[href="#briefing"].mo')) mark('rank');
+  const det = e.target.closest('#v-brief .etc details > summary'); if (det) { const l = det.parentElement.querySelector('a.ti2'); if (l) setRead(l.getAttribute('href')); }
+}, true);
+// 4) 공고 스크랩 (채용 화면 맨 위): 게임잡 등에서 본 공고 링크를 붙여 넣어 저장, 마감 전날 알림
+const vj = document.getElementById('v-jobs');
+if (vj && !document.getElementById('scrap')) {
+  const box = document.createElement('section'); box.className = 'scrap'; box.id = 'scrap'; vj.prepend(box);
+  const dday = d => { const n = Math.round((new Date(d + 'T00:00:00') - new Date(T() + 'T00:00:00')) / 864e5); return n < 0 ? '마감' : n === 0 ? 'D-day' : 'D-' + n; };
+  function drawScrap(){
+    const js = jobs().slice().sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999'));
+    box.innerHTML = `<div class="sh"><h2>내 공고 스크랩</h2><span class="r">마감 전날 알림</span></div>
+    <form id="scF" autocomplete="off"><input name="u" type="url" inputmode="url" placeholder="공고 링크 붙여 넣기 (게임잡·회사 채용 페이지)" aria-label="공고 링크">
+    <input name="t" placeholder="공고 이름 (예: 2027 신입 사업PM)" aria-label="공고 이름">
+    <div class="row2"><input name="co" placeholder="회사" aria-label="회사"><input name="due" type="date" aria-label="마감일"></div>
+    <div class="acts"><button type="submit" class="pri">스크랩</button><a href="https://www.gamejob.co.kr" target="_blank" rel="noopener" data-gj>게임잡에서 공고 찾기</a></div></form>
+    ${js.length ? `<ul>${js.map((j, i) => `<li><span class="dd ${j.due && dday(j.due).match(/^D-[0-3]$|D-day/) ? 'hot' : ''}">${j.due ? dday(j.due) : '–'}</span><span>${j.u ? `<a href="${esc(j.u)}" target="_blank" rel="noopener">${esc(j.t || j.u)}</a>` : `<b>${esc(j.t)}</b>`}<small>${esc(j.co || '')}${j.due ? ' · ' + esc(j.due.slice(5).replace('-', '.')) + ' 마감' : ''}</small></span><button type="button" data-del="${esc(j.id)}" aria-label="스크랩 지우기">지우기</button></li>`).join('')}</ul>` : '<p class="empty">아직 스크랩한 공고가 없습니다. 게임잡에서 공고를 보고 링크를 붙여 넣어 보세요.</p>'}
+    <p class="mt">게임잡은 공고를 자동으로 가져오는 공식 방법이 없어서, 보신 공고를 직접 붙여 넣어 저장합니다. 기록은 이 폰에만 남습니다.</p>`;
+  }
+  box.addEventListener('submit', e => { e.preventDefault(); const f = e.target, v = n => (f.elements[n].value || '').trim(); if (!v('u') && !v('t')) { f.elements.u.focus(); return; }
+    const u = v('u'); if (u && !/^https?:\/\//.test(u)) { f.elements.u.focus(); return; }
+    const js = jobs(); js.push({id: String(Date.now()), u, t: v('t') || u, co: v('co'), due: v('due'), at: T()}); sv('gb-jobs', js); mark('job'); drawScrap(); if (window.gbPlan) window.gbPlan(); });
+  box.addEventListener('click', e => { const d = e.target.closest('[data-del]'); if (d) { sv('gb-jobs', jobs().filter(j => j.id !== d.dataset.del)); drawScrap(); redraw(); if (window.gbPlan) window.gbPlan(); } if (e.target.closest('[data-gj]')) mark('job'); });
+  drawScrap();
+}
+// 5) 공부 탭: 저장한 기사
+const vt = document.getElementById('v-terms');
+if (vt) { const sb = document.createElement('section'); sb.className = 'scrap'; sb.id = 'savedArts'; const hub = document.getElementById('studyHub'); (hub ? hub.after(sb) : vt.prepend(sb));
+  const drawSaved = () => { const s = saved(); sb.innerHTML = `<div class="sh"><h2>저장한 기사</h2><span class="r">${s.length}개</span></div>` + (s.length ? `<ul>${s.slice(0, 30).map(x => `<li><span class="dd">${esc(x.d)}</span><span><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a><small>${esc(x.s)}</small></span><button type="button" class="svb on" data-u="${esc(x.u)}">저장함</button></li>`).join('')}</ul>` : '<p class="empty">기사의 "저장"을 누르면 여기에 모입니다.</p>'); };
+  drawSaved(); window.addEventListener('gb-redraw', drawSaved);
+}
+paintBrief(); onHash(); redraw();
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') redraw(); });
+})();
+</script>
+<script>
 /* ---------- 안드로이드 앱: 폰 안에서 예약하는 알림 ----------
    서버 없이 앱을 열 때마다 이 페이지의 데이터로 알림을 다시 예약합니다.
    월 10:00 브리핑 안내 · 화~일 08:00 오늘의 기사 · 마감 전날 09:00 신입 공고 · 매일 09:00 지표 카드 */
@@ -6740,6 +6910,10 @@ function build(){
     if (when <= now || n >= 30) return;
     list.push({id: 200 + n++, title: `내일 마감 신입 공고 · ${c.name}`, body: cut(plain(j[0]), 90), schedule: {at: when, allowWhileIdle: true}, extra: {kind: 'deadline', url: '#jobs'}});
   }));
+  // 3-2) 내가 스크랩한 공고: 마감 전날 같은 시각
+  let sj = []; try { sj = JSON.parse(localStorage.getItem('gb-jobs') || '[]') || []; } catch (_) {}
+  sj.forEach((j, i) => { if (i >= 20 || !/^\d{4}-\d{2}-\d{2}$/.test(j.due || '')) return; const [y, m, d] = j.due.split('-').map(Number), when = new Date(y, m - 1, d - 1, dH, dM, 0); if (when <= now) return;
+    list.push({id: 260 + i, title: `내일 마감 · ${j.co || '스크랩한 공고'}`, body: cut(plain(j.t || ''), 90), schedule: {at: when, allowWhileIdle: true}, extra: {kind: 'deadline', url: '#jobs'}}); });
   // 4) 매일 09:00 지표 카드 하나 (앞으로 14일, 그날 복습할 카드 수는 이 폰의 복습 기록으로 셈)
   const C = (window.gbCards && window.gbCards()) || {terms: Object.keys(R.termCards || {}), fs: {}};
   const terms = C.terms || [], fs = C.fs || {};
@@ -6794,6 +6968,7 @@ function settings(){
   });
   draw(null);
 }
+window.gbPlan = () => plan();
 window.addEventListener('gb-study-drawn', settings);
 settings();
 plan();
