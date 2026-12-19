@@ -1,4 +1,0 @@
-before app sw=360 errs=
-before pc sw=1280 errs=
-after app sw=360 errs=
-after pc sw=1280 errs=

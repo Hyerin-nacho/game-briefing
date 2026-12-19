@@ -1,0 +1,5 @@
+app-home-360 {"sw":360,"mode":"app","home":true,"hi":"새벽까지 수고 많으십니다","vis":"v-home"} errs=
+app-home-412 {"sw":412,"mode":"app","home":true,"hi":"새벽까지 수고 많으십니다","vis":"v-home"} errs=
+app-react-360 {"sw":360,"mode":"app","home":true,"hi":"새벽까지 수고 많으십니다","vis":"v-react"} errs=
+pc-1280 {"sw":1280,"mode":"public","home":false,"vis":"v-brief"} errs=
+public-360 {"sw":360,"mode":"public","home":false,"vis":"v-brief"} errs=
