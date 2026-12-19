@@ -1,0 +1,30 @@
+// 휴대폰 폭 화면 캡처: before.html / after.html 를 GitHub 사이트 주소로 띄워 탭마다 찍습니다.
+import {chromium} from 'playwright';
+import {readFileSync, mkdirSync} from 'node:fs';
+const W = +(process.env.W || 375), H = 812;
+const files = (process.env.FILES || 'before,after').split(',');
+const views = [['brief', ''], ['react', '#reaction'], ['anal', '#analysis'], ['jobs', '#jobs'], ['terms', '#terms'], ['cards', '#cards']];
+const browser = await chromium.launch();
+mkdirSync('out', {recursive: true});
+for (const f of files) {
+  const html = readFileSync(`${f}.html`, 'utf8');
+  for (const [name, hash] of views) {
+    for (const mode of ['me', 'public']) {
+      if (mode === 'public' && !['brief', 'anal'].includes(name)) continue;
+      const ctx = await browser.newContext({viewport: {width: W, height: H}, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul', userAgent: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36'});
+      const page = await ctx.newPage();
+      await page.route('https://hyerin-nacho.github.io/game-briefing/**', r => {
+        const u = new URL(r.request().url());
+        if (u.pathname.endsWith('/') || u.pathname.endsWith('index.html')) return r.fulfill({contentType: 'text/html; charset=utf-8', body: html});
+        if (u.pathname.includes('/icons/')) return r.fulfill({path: 'icons/' + u.pathname.split('/').pop()});
+        return r.fulfill({status: 404, body: ''});
+      });
+      const url = `https://hyerin-nacho.github.io/game-briefing/${mode === 'me' ? '?me=1' : '?me=0'}${hash}`;
+      await page.goto(url, {waitUntil: 'networkidle'}).catch(() => {});
+      await page.waitForTimeout(800);
+      await page.screenshot({path: `out/${f}-${W}-${mode}-${name}.png`, fullPage: true});
+      await ctx.close();
+    }
+  }
+}
+await browser.close();

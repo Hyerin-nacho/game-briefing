@@ -1,0 +1,22 @@
+name: 휴대폰 화면 캡처 (작업용)
+on:
+  push:
+    branches: [shots]
+    paths: ['before.html', 'after.html', 'tool/**', '.github/workflows/shots.yml']
+permissions:
+  contents: write
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
+      - run: node tool/take.mjs
+        env: {W: '375'}
+      - run: |
+          rm -rf shots && mv out shots
+          git config user.name Hyerin-nacho && git config user.email Hyerin-nacho@users.noreply.github.com
+          git add shots && git commit -qm "캡처 결과 [skip ci]" && git push
