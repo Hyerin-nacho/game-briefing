@@ -967,7 +967,19 @@ details.rfold>summary::after,details.rlfold>summary::after{content:"펼치기";f
 details.rfold[open]>summary::after,details.rlfold[open]>summary::after{content:"접기"}
 details.rfold>.ranks,details.rlfold>.rolewrap{padding:0 16px 16px}
 ul.items .sum.off{display:none}
+section.week{gap:16px}
+section.week>.sh{margin-bottom:4px}
+.cat{padding-top:12px;border-top:1px solid var(--line)}
+.catbar+.cat{border-top:0;padding-top:4px}
+.cat h3{font-size:17px;font-weight:750;margin-bottom:4px}
+ul.items li{border-bottom:0}
+.cat .etc{margin-top:6px;border-top:1px dashed var(--line);padding-top:6px}
+.cat .etc .eh{font-size:14px;font-weight:700;color:var(--muted)}
+.wpos{white-space:nowrap}
+details.dfold+details.rlfold{margin-top:-8px}
 @media (max-width:560px){
+  #v-brief .wpager:first-of-type{display:none}
+  .wpager button{padding:8px 12px}
   .catbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px}
   .catbar::-webkit-scrollbar{display:none}
   .catbar button{flex:none}
@@ -6638,24 +6650,31 @@ document.querySelectorAll('section.week').forEach(sec => {
     bar.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; bar.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); cats.forEach(c => c.hidden = !!b.dataset.c && !c.classList.contains('c-' + b.dataset.c)); });
   }
   // 3) 기사 요약은 2줄, 넘치면 '요약 더 보기'
-  sec.querySelectorAll('ul.items').forEach(ul => [...ul.children].forEach((li, i) => {
-    const p = li.querySelector('.sum'); if (!p) return;
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'sumx'; p.after(b);
-    if (i === 0) {   // 분류마다 첫 기사: 요약 2줄
-      p.classList.add('clamp'); b.textContent = '요약 더 보기'; b.hidden = true;
-      b.addEventListener('click', () => { const c = p.classList.toggle('clamp'); b.textContent = c ? '요약 더 보기' : '요약 접기'; });
-    } else {         // 나머지 기사: 제목만, 누르면 요약
-      p.classList.add('off'); b.textContent = '요약 보기'; b.dataset.k = 'off';
-      b.addEventListener('click', () => { const c = p.classList.toggle('off'); b.textContent = c ? '요약 보기' : '요약 접기'; });
-    }
-  }));
+  // 분류마다 대표 기사 1개(요약 2줄) + 나머지는 '더 많은 소식' 한 줄 목록으로
+  sec.querySelectorAll('.cat').forEach(cat => {
+    const ul = cat.querySelector('ul.items'); if (!ul) return;
+    const lis = [...ul.children];
+    let etc = cat.querySelector('.etc ul');
+    if (lis.length > 1 && !etc) { cat.insertAdjacentHTML('beforeend', '<div class="etc"><b class="eh">더 많은 소식</b><ul></ul></div>'); etc = cat.querySelector('.etc ul'); }
+    const eh = cat.querySelector('.etc .eh'); if (eh) eh.textContent = '더 많은 소식';
+    lis.slice(1).reverse().forEach(li => {
+      const a = li.querySelector('a.ti'), p = li.querySelector('.sum'), m = li.querySelector('.meta');
+      const src = m && m.querySelector('b') ? m.querySelector('b').textContent : '', date = m ? m.textContent.replace(src, '').trim() : '';
+      const row = document.createElement('li');
+      row.innerHTML = `<details><summary><span class="em">${esc(date)}</span><span class="et">${esc(a ? a.textContent : '')}</span></summary><p class="sum">${p ? p.innerHTML : ''} <a class="ti2" href="${esc(a ? a.getAttribute('href') : '#')}" target="_blank" rel="noopener">${esc(src)} 원문</a></p></details>`;
+      etc.prepend(row); li.remove();
+    });
+    const p = ul.querySelector('.sum');
+    if (p) { const b = document.createElement('button'); b.type = 'button'; b.className = 'sumx'; b.textContent = '요약 더 보기'; b.hidden = true; p.classList.add('clamp'); p.after(b);
+      b.addEventListener('click', () => { const c = p.classList.toggle('clamp'); b.textContent = c ? '요약 더 보기' : '요약 접기'; }); }
+  });
   // 직무별 순위는 접어 두기
   const rw = sec.querySelector('.rolewrap');
-  if (rw) { const d = document.createElement('details'); d.className = 'rlfold'; d.innerHTML = '<summary>직무별 기사 TOP 3 · 마케팅·사업PM·운영</summary>'; rw.replaceWith(d); d.appendChild(rw); }
+  if (rw) { const d = document.createElement('details'); d.className = 'rlfold'; d.innerHTML = '<summary>직무별 기사 TOP 3</summary>'; rw.replaceWith(d); d.appendChild(rw); }
 });
 function fit(){ document.querySelectorAll('ul.items .sum.clamp').forEach(p => { const b = p.nextElementSibling; if (!b || !b.classList.contains('sumx')) return; b.hidden = p.scrollHeight <= p.clientHeight + 2; }); }
 // 앱에서는 홈에 순위가 있으니 브리핑 탭의 순위 칸은 접어 두기
-if (document.documentElement.dataset.mode === 'app') { const rk = document.querySelector('#v-brief>.ranks'); if (rk) { const d = document.createElement('details'); d.className = 'rfold'; d.innerHTML = '<summary>최신 순위 · 구글플레이·앱스토어·PC방</summary>'; rk.replaceWith(d); d.appendChild(rk); } }
+if (document.documentElement.dataset.mode === 'app') { const rk = document.querySelector('#v-brief>.ranks'); if (rk) { const d = document.createElement('details'); d.className = 'rfold'; d.innerHTML = '<summary>최신 순위 전체</summary>'; rk.replaceWith(d); d.appendChild(rk); } }
 requestAnimationFrame(fit); window.addEventListener('resize', fit); document.addEventListener('click', e => { if (e.target.closest('.views [role="tab"], .wpager, .weeknav')) setTimeout(fit, 50); });
 })();
 </script>
