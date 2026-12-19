@@ -808,6 +808,29 @@ ol.rl .bm{font-size:13.5px}
   .vs table.vst td{padding:6px 0 6px 12px;border:0;border-left:3px solid var(--soft);margin:4px 0;font-size:15.5px;line-height:1.65}
   .vs table.vst td::before{content:attr(data-g);display:block;font-size:14px;font-weight:700;color:var(--sub)}
 }
+
+/* 공부 한곳 + 알림 설정 (앱·홈 화면 앱·아티팩트) */
+.study{display:flex;flex-direction:column;gap:12px;margin-bottom:8px}
+.study h2{font-size:21px;margin:0}
+.stbox{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.stbox .sth{font-size:15px;font-weight:700;margin:0}
+.strow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.strow p{margin:0;font-size:15px;color:var(--sub);line-height:1.5}
+.strow p b{color:var(--ink)}
+.stbtn{appearance:none;font:inherit;font-size:15px;font-weight:700;border-radius:999px;padding:9px 16px;cursor:pointer;white-space:nowrap;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.stbtn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.stread{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.stread li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--soft);font-size:15px;line-height:1.5}
+.stread li:first-child{border-top:0}
+.stread li b{font-size:14px;color:var(--sub)}
+.stread a{color:var(--ink);font-weight:650;text-decoration:none}
+.nset .nrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--soft)}
+.nset .nrow:first-of-type{border-top:0}
+.nset .nrow span{font-size:15px;font-weight:650}
+.nset .nrow small{display:block;font-size:13.5px;font-weight:500;color:var(--muted)}
+.nset input[type="time"]{font:inherit;font-size:15px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.nset input[type="checkbox"]{width:22px;height:22px;accent-color:var(--accent)}
+.nset .nstat{margin:0;font-size:14px;color:var(--muted);line-height:1.55}
 </style>
 </head>
 <body>
@@ -6199,7 +6222,7 @@ fromHash();
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const D = (() => { try { return JSON.parse(document.getElementById('briefing-data').textContent); } catch (_) { return {weeks: []}; } })();
-const ICON = {"brief": "<path d=\"M5 4h11a2 2 0 0 1 2 2v13H7a2 2 0 0 1-2-2V4z\"/><path d=\"M18 9h1.5A1.5 1.5 0 0 1 21 10.5V18a2 2 0 0 1-2 2\"/><path d=\"M8.5 8h6M8.5 11.5h6M8.5 15h4\"/>", "react": "<path d=\"M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A2 2 0 0 1 4 14z\"/><path d=\"M8.5 9h7M8.5 12h4.5\"/>", "anal": "<path d=\"M4 20h16\"/><path d=\"M7 16v-4M12 16V7M17 16v-6\"/>", "jobs": "<rect x=\"3.5\" y=\"7\" width=\"17\" height=\"12\" rx=\"2\"/><path d=\"M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3.5 12.5h17\"/>", "terms": "<rect x=\"6.5\" y=\"4\" width=\"13\" height=\"16\" rx=\"2\"/><path d=\"M4.5 7v11a2 2 0 0 0 2 2\"/><path d=\"M10 9h6M10 12.5h4\"/>"}, SHORT = {"brief": "브리핑", "react": "반응", "anal": "분석", "jobs": "채용", "terms": "노트"};
+const ICON = {"brief": "<path d=\"M5 4h11a2 2 0 0 1 2 2v13H7a2 2 0 0 1-2-2V4z\"/><path d=\"M18 9h1.5A1.5 1.5 0 0 1 21 10.5V18a2 2 0 0 1-2 2\"/><path d=\"M8.5 8h6M8.5 11.5h6M8.5 15h4\"/>", "react": "<path d=\"M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A2 2 0 0 1 4 14z\"/><path d=\"M8.5 9h7M8.5 12h4.5\"/>", "anal": "<path d=\"M4 20h16\"/><path d=\"M7 16v-4M12 16V7M17 16v-6\"/>", "jobs": "<rect x=\"3.5\" y=\"7\" width=\"17\" height=\"12\" rx=\"2\"/><path d=\"M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3.5 12.5h17\"/>", "terms": "<rect x=\"6.5\" y=\"4\" width=\"13\" height=\"16\" rx=\"2\"/><path d=\"M4.5 7v11a2 2 0 0 0 2 2\"/><path d=\"M10 9h6M10 12.5h4\"/>"}, SHORT = {"brief": "브리핑", "react": "반응", "anal": "분석", "jobs": "채용", "terms": "공부"};
 // 1) 아래 탭 바: 아이콘 + 짧은 이름 (넓은 화면에선 원래 이름)
 document.querySelectorAll('.views [role="tab"]').forEach(b => {
   const k = b.id.replace('tab-', ''); if (!ICON[k] || b.querySelector('.ls')) return;
@@ -6262,6 +6285,7 @@ const CATS = ['mmo', 'gacha', 'mobile', 'pc', 'biz'];
       : `<div class="rcols">${NAMES.map(q => `<div class="rcol"><b class="rt">${esc(q)} TOP 3</b><ol>${top(q, 3).map((x, n) => row(x, n + 1, q)).join('') || '<li class="none">해당 기사 없음</li>'}</ol></div>`).join('')}</div>`;
   };
   drawRank('');
+  if (w === D.weeks[0]) { window.gbRoleTop = {}; NAMES.forEach(q => window.gbRoleTop[q] = top(q, 1).map(x => x.it)); }
   sec.querySelector('.rolebar').addEventListener('click', e => {
     const b = e.target.closest('button[data-role]'); if (!b) return;
     const r = b.dataset.role;
@@ -6274,6 +6298,34 @@ const CATS = ['mmo', 'gacha', 'mobile', 'pc', 'biz'];
     const rn = sec.querySelector('.rn'); rn.hidden = !r; rn.textContent = r ? `아래 분류별 기사도 ${r} 쪽 ${cnt[r] || 0}건만 보입니다.` : '';
   });
 });
+})();
+</script>
+<script>
+/* ---------- 공부 한곳: 오늘 복습할 카드 · 퀴즈 · 직무별 오늘 읽을 기사 ---------- */
+(function(){
+const root = document.documentElement; if (root.dataset.mode === 'public') return;
+const vt = document.getElementById('v-terms'); if (!vt || document.getElementById('studyHub')) return;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const old = document.getElementById('appNoteM'); if (old) old.remove();
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const box = document.createElement('section'); box.className = 'study'; box.id = 'studyHub'; box.setAttribute('aria-labelledby', 'stH');
+vt.prepend(box);
+function draw(){
+  const C = (window.gbCards && window.gbCards()) || {terms: [], fs: {}}, t = today();
+  const due = (C.terms || []).filter(x => !C.fs[x] || (C.fs[x].due || '') <= t).length;
+  const R = window.gbRoleTop || {};
+  const reads = Object.keys(R).map(r => R[r][0] ? `<li><b>${esc(r)}</b><a href="${esc(R[r][0].url)}" target="_blank" rel="noopener">${esc(R[r][0].title)}</a></li>` : '').join('');
+  box.innerHTML = `<div class="sh"><h2 id="stH">오늘의 공부</h2><span class="r">${t.slice(5).replace('-', '.')}</span></div>
+  <div class="stbox"><div class="strow"><p>오늘 복습할 지표 카드 <b>${due}장</b></p><button type="button" class="stbtn pri" data-go="cards">카드 외우기</button></div>
+  <div class="strow"><p>뜻·설명·이슈 빈칸 퀴즈</p><button type="button" class="stbtn" data-go="quiz">퀴즈 풀기</button></div></div>
+  ${reads ? `<div class="stbox"><p class="sth">직무별로 오늘 읽을 기사</p><ul class="stread">${reads}</ul></div>` : ''}
+  <div class="stbox nset" id="notifSet" hidden></div>`;
+  window.dispatchEvent(new Event('gb-study-drawn'));
+}
+box.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) location.hash = '#' + b.dataset.go; });
+draw();
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') draw(); });
+window.gbStudyDraw = draw;
 })();
 </script>
 <script>
@@ -6301,6 +6353,9 @@ const first = s => (plain(s).match(/^.*?(?:다\.|요\.)(?=\s|$)/) || [plain(s)])
 const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const at = (d, h, m) => { const x = new Date(d); x.setHours(h, m || 0, 0, 0); return x; };
 const CH = 'game';
+const PK = 'gb-notif-prefs', DEF = {brief: {on: true, t: '10:00'}, article: {on: true, t: '08:00'}, deadline: {on: true, t: '09:00'}, card: {on: true, t: '09:00'}};
+const prefs = () => { let p = {}; try { p = JSON.parse(localStorage.getItem(PK) || '{}') || {}; } catch (_) {} const o = {}; Object.keys(DEF).forEach(k => o[k] = Object.assign({}, DEF[k], p[k] || {})); return o; };
+const hm = s => { const [h, m] = String(s || '09:00').split(':').map(Number); return [h || 0, m || 0]; };
 
 LN.addListener('localNotificationActionPerformed', a => {   // 알림을 눌러 들어온 횟수를 종류별로 셉니다
   const ex = (a && a.notification && a.notification.extra) || {}, t = taps();
@@ -6310,9 +6365,9 @@ LN.addListener('localNotificationActionPerformed', a => {   // 알림을 눌러 
 });
 
 function build(){
-  const now = new Date(), list = [];
+  const now = new Date(), list = [], P = prefs(), [bH, bM] = hm(P.brief.t), [aH, aM] = hm(P.article.t), [dH, dM] = hm(P.deadline.t), [cH, cM] = hm(P.card.t);
   // 1) 월요일 10:00 브리핑 안내 (매주 반복, 문구 고정)
-  list.push({id: 1, title: '이번 주 게임 브리핑이 올라왔습니다', body: '월요일에 업데이트된 순위와 기사 요약을 확인해 보세요.', schedule: {on: {weekday: 2, hour: 10, minute: 0}, allowWhileIdle: true}, extra: {kind: 'brief', url: '#briefing'}});
+  list.push({id: 1, title: '이번 주 게임 브리핑이 올라왔습니다', body: '월요일에 업데이트된 순위와 기사 요약을 확인해 보세요.', schedule: {on: {weekday: 2, hour: bH, minute: bM}, allowWhileIdle: true}, extra: {kind: 'brief', url: '#briefing'}});
   // 2) 화~일 08:00 오늘의 기사: 이번 주(다음 월요일 전까지) 날짜에 최신 주차 기사를 분류별로 번갈아
   const items = ((B.weeks || [])[0] || {}).items || [], order = ['mmo', 'gacha', 'mobile', 'pc', 'biz'], by = {}, mix = [];
   items.forEach(x => (by[x.cat] = by[x.cat] || []).push(x));
@@ -6323,7 +6378,7 @@ function build(){
     const dow = d.getDay();                       // 0 일 … 1 월
     if (k > 0 && dow === 1) break;                // 다음 월요일부터는 새 주차가 올라온 뒤 다시 잡습니다
     if (dow === 1) continue;
-    const when = at(d, 8, 0); if (when <= now) continue;
+    const when = at(d, aH, aM); if (when <= now) continue;
     const x = mix[((dow + 6) % 7 - 1) % mix.length];
     list.push({id: 100 + k, title: `오늘의 기사 · ${cut(plain(x.title), 40)}`, body: cut(first(x.sum), 90) + (x.src ? ` (${x.src})` : ''), schedule: {at: when, allowWhileIdle: true}, extra: {kind: 'article', url: '#briefing'}});
   }
@@ -6331,7 +6386,7 @@ function build(){
   let n = 0;
   ((R.companies || {}).list || []).forEach(c => (c.jobs || []).forEach(j => {
     if (!(j.length > 3 && /^\d{4}-\d{2}-\d{2}$/.test(j[3] || ''))) return;
-    const [y, m, d] = j[3].split('-').map(Number), when = new Date(y, m - 1, d - 1, 9, 0, 0);
+    const [y, m, d] = j[3].split('-').map(Number), when = new Date(y, m - 1, d - 1, dH, dM, 0);
     if (when <= now || n >= 30) return;
     list.push({id: 200 + n++, title: `내일 마감 신입 공고 · ${c.name}`, body: cut(plain(j[0]), 90), schedule: {at: when, allowWhileIdle: true}, extra: {kind: 'deadline', url: '#jobs'}});
   }));
@@ -6340,12 +6395,12 @@ function build(){
   const terms = C.terms || [], fs = C.fs || {};
   for (let k = 0; k < 14 && terms.length; k++) {
     const d = new Date(now); d.setDate(d.getDate() + k);
-    const when = at(d, 9, 0); if (when <= now) continue;
+    const when = at(d, cH, cM); if (when <= now) continue;
     const day = iso(d), due = terms.filter(t => !fs[t] || (fs[t].due || '') <= day);
     const pick = due.length ? due[k % due.length] : terms[(Math.floor(when / 864e5)) % terms.length];
     list.push({id: 300 + k, title: `오늘의 지표 카드 · ${pick}`, body: due.length ? `뜻을 떠올려 본 뒤 눌러서 확인해 보세요. 오늘 복습할 카드 ${due.length}장` : '오늘 복습할 카드는 없습니다. 눌러서 한 장 더 봐 두세요.', schedule: {at: when, allowWhileIdle: true}, extra: {kind: 'card', url: '#cards'}});
   }
-  return list.map(x => Object.assign({channelId: CH, smallIcon: 'ic_stat_game', iconColor: '#2f56e0', autoCancel: true}, x));
+  return list.filter(x => (P[x.extra.kind] || {on: true}).on).map(x => Object.assign({channelId: CH, smallIcon: 'ic_stat_game', iconColor: '#2f56e0', autoCancel: true}, x));
 }
 
 let busy = false;
@@ -6366,11 +6421,31 @@ async function plan(){
 }
 let last = null;
 function draw(list){
-  if (list) last = list; if (!note || !last) return;
+  if (list) last = list; if (!last) return;
+  const st = document.getElementById('nStat'); if (st) { const t0 = taps(); st.innerHTML = `예약 ${last.length}개 · 알림으로 들어온 횟수 ${Object.keys(NAME).map(k => `${NAME[k]} ${t0[k] || 0}`).join(' · ')}`; }
+  if (!note) return;
   const c = {}; last.forEach(x => c[x.extra.kind] = (c[x.extra.kind] || 0) + 1);
   const t = taps(), tt = Object.keys(NAME).map(k => `${NAME[k]} ${t[k] || 0}`).join(' · ');
   note.innerHTML = `<b>알림 예약 ${last.length}개</b> · 브리핑 매주 · 기사 ${c.article || 0} · 마감 ${c.deadline || 0} · 카드 ${c.card || 0}<br>알림으로 들어온 횟수: ${esc(tt)}`;
 }
+// 알림 설정 칸 (오늘의 공부 아래)
+const NM = {brief: ['브리핑', '매주 월요일'], article: ['오늘의 기사', '화~일'], deadline: ['신입 공고 마감', '마감 전날'], card: ['지표 카드', '매일']};
+function settings(){
+  const el = document.getElementById('notifSet'); if (!el) return;
+  const P = prefs(); el.hidden = false;
+  el.innerHTML = `<p class="sth">알림 설정</p>` + Object.keys(NM).map(k => `<label class="nrow"><span>${NM[k][0]}<small>${NM[k][1]}</small></span><input type="time" data-k="${k}" value="${esc(P[k].t)}" aria-label="${NM[k][0]} 알림 시간"><input type="checkbox" data-k="${k}" ${P[k].on ? 'checked' : ''} aria-label="${NM[k][0]} 알림 켜기"></label>`).join('') +
+    `<div class="strow"><p class="nstat" id="nStat"></p><button type="button" class="stbtn" id="nTest">시험 알림</button></div>`;
+  el.addEventListener('change', e => { const k = e.target.dataset.k; if (!k) return; const p = prefs(); if (e.target.type === 'time') p[k].t = e.target.value || DEF[k].t; else p[k].on = e.target.checked; try { localStorage.setItem(PK, JSON.stringify(p)); } catch (_) {} plan(); });
+  el.querySelector('#nTest').addEventListener('click', async () => {
+    const b = el.querySelector('#nTest'); b.disabled = true;
+    try { await LN.schedule({notifications: [{id: 999, title: '게임 분석 알림 시험', body: '알림이 잘 옵니다. 누르면 지표 카드가 열립니다.', schedule: {at: new Date(Date.now() + 5000), allowWhileIdle: true}, channelId: CH, smallIcon: 'ic_stat_game', iconColor: '#2f56e0', autoCancel: true, extra: {kind: 'test', url: '#cards'}}]}); b.textContent = '5초 뒤에 옵니다'; }
+    catch (e) { b.textContent = '보내지 못함'; }
+    setTimeout(() => { b.disabled = false; b.textContent = '시험 알림'; }, 6000);
+  });
+  draw(null);
+}
+window.addEventListener('gb-study-drawn', settings);
+settings();
 plan();
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') plan(); });   // 복습 기록이 바뀌었을 수 있어 앱을 나갈 때 다시 예약
 })();
