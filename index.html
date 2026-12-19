@@ -566,6 +566,8 @@ ol.rl .bm:hover{text-decoration:underline}
 html,body{overflow-x:clip}
 body{font-size:16px}
 ol.rl li.hl{background:none;padding-left:0;padding-right:0}
+/* 옆으로 미는 칩 줄 안의 화면 낭독용 글자가 페이지 밖으로 나가 화면이 작아지던 문제 */
+.gtabs,.gtabs button,.rolebar,.rolebar button,.weeknav,.weeknav a{position:relative}
 header .kicker{display:none}
 :where(a,button,select,input,summary):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 :where(button,.links a,.weeknav a){transition:transform 160ms var(--ease-out),background-color 160ms ease,border-color 160ms ease,color 160ms ease}
