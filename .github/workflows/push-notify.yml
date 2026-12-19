@@ -1,0 +1,49 @@
+name: 폰 알림
+
+# 시간은 UTC 기준입니다 (서울 = UTC+9). GitHub 예약 실행은 몇 분에서 수십 분 늦을 수 있습니다.
+on:
+  schedule:
+    - cron: '0 1 * * 1'    # 월요일 10:00 서울 · 이번 주 브리핑 요약 (08:52 브리핑 업데이트 뒤)
+    - cron: '0 23 * * 1-6' # 화~일 08:00 서울 · 오늘의 기사 (월요일은 주간 요약과 겹치지 않게 뺌)
+    - cron: '30 23 * * *'  # 매일 08:30 서울 · 내일 마감 신입 공고 (없으면 안 보냄)
+    - cron: '0 12 * * *'   # 매일 21:00 서울 · 오늘 복습할 지표 카드
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: '보낼 알림'
+        type: choice
+        default: test
+        options: [test, brief, article, deadline, review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: push-notify
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: .github/push/package-lock.json
+      - run: npm ci --prefix .github/push --no-audit --no-fund
+      - name: 알림 보내기
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          SCHEDULE: ${{ github.event.schedule }}
+          INPUT_KIND: ${{ inputs.kind }}
+        run: |
+          case "$SCHEDULE" in
+            '0 1 * * 1')   KIND=brief ;;
+            '0 23 * * 1-6') KIND=article ;;
+            '30 23 * * *') KIND=deadline ;;
+            '0 12 * * *')  KIND=review ;;
+            *)             KIND="${INPUT_KIND:-test}" ;;
+          esac
+          node .github/push/send.mjs "$KIND"

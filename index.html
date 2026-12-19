@@ -6,6 +6,7 @@
 <title>주간 게임 브리핑</title>
 <!-- 홈 화면 앱(게임 분석) -->
 <link rel="manifest" href="manifest.webmanifest">
+<script type="application/json" id="push-config">{"apiKey": "", "authDomain": "", "projectId": "", "storageBucket": "", "messagingSenderId": "", "appId": "", "vapidKey": ""}</script>
 <meta name="theme-color" content="#f6f6f4">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -47,6 +48,12 @@ header{display:flex;flex-direction:column;gap:10px}
 .kicker{font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:.02em}
 h1{font-size:clamp(28px,6vw,38px);font-weight:750;letter-spacing:-.04em;line-height:1.2;margin:0}
 .lede{margin:0;color:var(--sub);font-size:15px;max-width:60ch}
+.push{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:4px}
+.push button{appearance:none;font:inherit;font-size:13.5px;font-weight:700;color:#fff;background:var(--accent);border:0;border-radius:999px;padding:8px 15px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.push button.off{color:var(--sub);background:var(--soft)}
+.push button:disabled{opacity:.5;cursor:default}
+.push .pm{font-size:13px;color:var(--muted);line-height:1.45}
+.push .pm b{color:var(--ink);font-weight:650}
 .srcs{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin-top:4px}
 .srcs a{text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px}
 .srcs a:hover{color:var(--ink);border-color:var(--ink)}
@@ -5070,6 +5077,7 @@ i.md.calm{background:var(--c-mobile)}
     <span class="kicker">주간 브리핑 · 커뮤니티 반응 · 주간 분석 · 채용 · 지표 노트</span>
     <h1>게임 분석</h1>
     <p class="lede">모바일 MMORPG와 수집형 RPG를 중심으로 한 주의 게임 기사와 순위를 요약하고, 순위 상위 게임의 커뮤니티 반응과 이번 주 분석, 채용공고와 지표 노트를 함께 봅니다.</p>
+    <div class="push" id="pushBox"><button type="button" id="pushBtn" hidden></button><span class="pm" id="pushMsg"></span></div>
   </header>
 
   <div class="views" role="tablist" aria-label="보기 선택">
@@ -5900,6 +5908,81 @@ window.addEventListener('hashchange', fromHash);
 fromHash();
 })();
 
+</script>
+<script>
+/* ---------- 폰 알림 (Firebase 웹 푸시) ----------
+   월요일 브리핑 요약 · 화~일 오늘의 기사 · 신입 공고 마감 하루 전 · 저녁 복습 알림을 받습니다.
+   기기 토큰만 Firestore(pushTokens)에 저장하고, 보내는 일은 GitHub Actions(.github/workflows/push-notify.yml)가 합니다. */
+(function(){
+const box = document.getElementById('pushBox'); if (!box) return;
+const btn = document.getElementById('pushBtn'), msg = document.getElementById('pushMsg');
+let C = {}; try { C = JSON.parse(document.getElementById('push-config').textContent) || {}; } catch(_) {}
+const V = '10.14.1', FB = n => import(`https://www.gstatic.com/firebasejs/${V}/firebase-${n}.js`);
+const KEY = 'gb-push', ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch(_) { return null; } };
+const WHAT = '월요일 브리핑 요약 · 화~일 아침 오늘의 기사 · 신입 공고 마감 하루 전 · 저녁 9시 복습';
+const ready = !!(C.apiKey && C.projectId && C.messagingSenderId && C.appId && C.vapidKey);
+const onSite = /\.github\.io$/.test(location.hostname);
+const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const can = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+const say = (html, label, off, dis) => { msg.innerHTML = html; if (label) { btn.hidden = false; btn.textContent = label; btn.className = off ? 'off' : ''; btn.disabled = !!dis; } else btn.hidden = true; };
+
+async function fire(){
+  const {initializeApp} = await FB('app');
+  const [m, f] = await Promise.all([FB('messaging'), FB('firestore')]);
+  const app = initializeApp({apiKey: C.apiKey, authDomain: C.authDomain, projectId: C.projectId, storageBucket: C.storageBucket, messagingSenderId: C.messagingSenderId, appId: C.appId});
+  return {m, f, msging: m.getMessaging(app), db: f.getFirestore(app)};
+}
+async function save(F, token){
+  await F.f.setDoc(F.f.doc(F.db, 'pushTokens', token), {at: F.f.serverTimestamp(), ua: ios ? 'ios' : (/Android/.test(navigator.userAgent) ? 'android' : 'desktop'), topics: ['brief', 'article', 'deadline', 'review']});
+  ls(KEY, 'on'); ls(KEY + '-token', token); ls(KEY + '-at', String(Date.now()));
+}
+async function turnOn(){
+  btn.disabled = true;
+  try {
+    const p = await Notification.requestPermission();   // 아이폰은 버튼을 누른 순간에 바로 물어야 합니다
+    if (p !== 'granted') { draw(); return; }
+    say('알림을 켜는 중입니다…');
+    const reg = await navigator.serviceWorker.register('sw.js');
+    await navigator.serviceWorker.ready;
+    const F = await fire();
+    const token = await F.m.getToken(F.msging, {vapidKey: C.vapidKey, serviceWorkerRegistration: reg});
+    if (!token) throw new Error('토큰을 받지 못했습니다');
+    await save(F, token);
+  } catch (e) { console.error(e); say('알림을 켜지 못했습니다. 잠시 뒤 다시 눌러 주세요.', '다시 시도'); return; }
+  draw();
+}
+async function turnOff(){
+  btn.disabled = true;
+  try {
+    const F = await fire(), t = ls(KEY + '-token');
+    if (t) await F.f.deleteDoc(F.f.doc(F.db, 'pushTokens', t)).catch(() => {});
+    await F.m.deleteToken(F.msging).catch(() => {});
+  } catch (e) { console.error(e); }
+  ls(KEY, null); ls(KEY + '-token', null); ls(KEY + '-at', null);
+  draw();
+}
+async function refresh(){   // 토큰은 가끔 바뀌므로 일주일에 한 번 조용히 다시 저장합니다
+  if (Date.now() - +(ls(KEY + '-at') || 0) < 7 * 864e5) return;
+  try {
+    const reg = await navigator.serviceWorker.register('sw.js'); await navigator.serviceWorker.ready;
+    const F = await fire(), t = await F.m.getToken(F.msging, {vapidKey: C.vapidKey, serviceWorkerRegistration: reg});
+    if (t) { const old = ls(KEY + '-token'); if (old && old !== t) await F.f.deleteDoc(F.f.doc(F.db, 'pushTokens', old)).catch(() => {}); await save(F, t); }
+  } catch (e) { console.error(e); }
+}
+function draw(){
+  if (!onSite) return say(`폰 알림(${WHAT})은 GitHub 사이트를 홈 화면에 추가한 앱에서 켤 수 있습니다.`);
+  if (!ready) return say('폰 알림을 준비하고 있습니다.', '알림 받기', false, true);
+  if (ios && !standalone) return say('아이폰은 Safari 공유 버튼 → <b>홈 화면에 추가</b>로 연 앱에서만 알림을 받을 수 있습니다 (iOS 16.4 이상).');
+  if (!can) return say('이 브라우저는 알림을 지원하지 않습니다.');
+  if (Notification.permission === 'denied') return say('알림이 차단돼 있습니다. 휴대폰 설정에서 이 앱의 알림을 허용한 뒤 다시 열어 주세요.');
+  if (Notification.permission === 'granted' && ls(KEY) === 'on') return say(`<b>알림 켜짐</b> · ${WHAT}`, '알림 끄기', true);
+  say(WHAT, '알림 받기');
+}
+btn.addEventListener('click', () => (ls(KEY) === 'on' && Notification.permission === 'granted') ? turnOff() : turnOn());
+draw();
+if (onSite && ready && can && ls(KEY) === 'on' && Notification.permission === 'granted') refresh();
+})();
 </script>
 </body>
 </html>
