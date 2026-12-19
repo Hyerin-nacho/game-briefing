@@ -1050,6 +1050,58 @@ a.ti.read::after{content:" · 읽음";font-size:13px;font-weight:600;color:var(-
 .scrap li button{appearance:none;border:0;background:none;color:var(--muted);font:inherit;font-size:14px;cursor:pointer;padding:6px}
 .scrap .empty{padding:14px;color:var(--muted);font-size:15px}
 .scrap .mt{margin:0;font-size:13.5px;color:var(--muted);line-height:1.55}
+
+/* ---------- 보관함 · 주간 기록 · 공고 단계 v11 ---------- */
+.td-wk{list-style:none;margin:2px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.td-wk li{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12.5px;font-weight:650;color:var(--muted)}
+.td-wk i{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:block;box-sizing:border-box}
+.td-wk li.part i{border-color:var(--accent);background:linear-gradient(to top,var(--accent-soft) 50%,transparent 50%)}
+.td-wk li.full i{border-color:var(--accent);background:var(--accent)}
+.td-wk li.now span{color:var(--ink)}
+.td-wk li.now i{box-shadow:0 0 0 3px var(--accent-soft)}
+.td-wk li.fut i{border-style:dashed;opacity:.6}
+.td-ms{margin:0;font-size:13.5px;color:var(--muted);font-weight:600}
+a.vault{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--ink)}
+.vt-h{display:flex;justify-content:space-between;align-items:baseline}
+.vt-h b{font-size:17px;font-weight:750}
+.vt-h em{font-style:normal;font-size:14px;font-weight:700;color:var(--accent)}
+.vt-n{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.vt-n>span{background:var(--soft);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;font-size:13.5px;font-weight:650;color:var(--sub)}
+.vt-n b{font-size:22px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+/* 보관함 화면 */
+#vault{position:fixed;inset:0;z-index:80;background:var(--bg);display:flex;flex-direction:column;padding:max(14px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));overflow:auto}
+#vault[hidden]{display:none!important}
+.vt-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px}
+.vt-top h2{margin:0;font-size:22px}
+.vt-top button{appearance:none;border:0;background:var(--surface);border-radius:999px;font:inherit;font-size:15px;font-weight:650;min-height:44px;padding:8px 16px;color:var(--ink);cursor:pointer}
+.vt-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--surface);border-radius:14px;padding:4px;margin-bottom:12px}
+.vt-seg button{appearance:none;border:0;background:none;font:inherit;font-size:15px;font-weight:700;color:var(--sub);border-radius:10px;min-height:44px;cursor:pointer}
+.vt-seg button.on{background:var(--ink);color:var(--surface)}
+#vault ul{list-style:none;margin:0;padding:0;background:var(--surface);border-radius:16px}
+#vault li{padding:14px;display:flex;flex-direction:column;gap:6px}
+#vault li+li{border-top:1px solid var(--soft)}
+#vault li a.t{color:var(--ink);font-weight:700;font-size:16px;line-height:1.45;text-decoration:none;word-break:keep-all}
+#vault li .m{font-size:13.5px;color:var(--muted);font-weight:600}
+#vault li .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#vault .tip{font-size:15px;line-height:1.6;color:var(--sub);margin:0}
+.vt-empty{background:var(--surface);border-radius:16px;padding:22px 16px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.vt-empty b{font-size:17px}
+.vt-empty span{font-size:15px;color:var(--sub);line-height:1.55}
+.vt-btn{appearance:none;font:inherit;font-size:15px;font-weight:700;border-radius:999px;min-height:44px;padding:10px 18px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;cursor:pointer;display:inline-flex;align-items:center}
+.vt-btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.vt-badge{font-size:13px;font-weight:750;border-radius:999px;padding:3px 10px;background:var(--soft);color:var(--sub)}
+.vt-badge.ok{background:var(--accent-soft);color:var(--accent)}
+#vault li.jr{display:grid;grid-template-columns:58px minmax(0,1fr);gap:10px;align-items:start}
+#vault .dd{font-size:15px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;padding-top:2px}
+#vault .dd.hot{color:var(--c-iss,#e0473e)}
+/* 공고 단계 */
+.stp{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:2px}
+.stp i{height:5px;border-radius:999px;background:var(--soft)}
+.stp i.on{background:var(--accent)}
+.stc{appearance:none;font:inherit;font-size:13.5px;font-weight:750;border-radius:999px;min-height:36px;padding:6px 12px;border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);cursor:pointer;white-space:nowrap}
+.scrap li.jr{grid-template-columns:58px minmax(0,1fr)}
+.scrap li.jr .jb{display:flex;flex-direction:column;gap:6px;min-width:0}
+.scrap li.jr .row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -6767,14 +6819,22 @@ const todayDone = d => (d.art || 0) >= GOAL && d.rank && d.job;
 function streak(){ const d = daily(); let n = 0; const x = new Date(); if (!todayDone(d[T()] || {})) x.setDate(x.getDate() - 1); for (;;) { const k = iso(x); if (d[k] && todayDone(d[k])) { n++; x.setDate(x.getDate() - 1); } else break; } return n; }
 const unread = () => { const r = read(); return ARTS.filter(a => !r[a.u]); };
 // 1) 홈: 오늘 할 일 + 이어서 읽기
+const DOW = ['월', '화', '수', '목', '금', '토', '일'];
+function weekDots(){ const dd = daily(), now = new Date(), mon = new Date(now); mon.setDate(now.getDate() - ((now.getDay() + 6) % 7)); let s = '<ol class="td-wk" aria-label="이번 주 기록">';
+  for (let i = 0; i < 7; i++) { const x = new Date(mon); x.setDate(mon.getDate() + i); const k = iso(x), r = dd[k] || {}, full = todayDone(r), part = !full && ((r.art || 0) || r.rank || r.job), fut = k > T();
+    s += `<li class="${full ? 'full' : part ? 'part' : ''}${k === T() ? ' now' : ''}${fut ? ' fut' : ''}"><i></i><span>${DOW[i]}</span></li>`; }
+  const st = streak(), nx = [3, 7, 14, 30, 60, 100].find(g => g > st) || st + 30;
+  return s + `</ol><p class="td-ms">${nx}일 연속까지 ${nx - st}일 남았습니다</p>`; }
+const cardInfo = () => { const C = (window.gbCards && window.gbCards()) || {terms: [], fs: {}}, t = T(); return (C.terms || []).map(x => ({t: x, f: C.fs[x], ok: !!(C.fs[x] && (C.fs[x].due || '') > t)})); };
 window.gbTodoHTML = () => {
   const d = daily()[T()] || {}, art = Math.min(d.art || 0, GOAL), done = (art >= GOAL) + !!d.rank + !!d.job, st = streak() + (todayDone(d) ? 0 : 0);
   const u = unread(), wk = (B.weeks[0] || {}).items || [], r = read(), wkRead = wk.filter(i => r[i.url]).length;
   const li = (ok, tx, sm, href) => `<li class="${ok ? 'ok' : ''}"><a href="${href}"><span class="ck" aria-hidden="true">${ok ? '✓' : ''}</span><span class="tx">${tx}</span><small>${sm}</small></a></li>`;
   return `<div class="hm-card td"><div class="td-top"><h3>오늘 할 일 ${done}/3</h3><span class="td-st">${streak() ? `연속 ${streak()}일째` : '오늘부터 연속 기록'}</span></div>
-  <div class="td-bar" aria-hidden="true"><i style="width:${Math.round(done / 3 * 100)}%"></i></div>
+  <div class="td-bar" aria-hidden="true"><i style="width:${Math.round(done / 3 * 100)}%"></i></div>${weekDots()}
   <ul>${li(art >= GOAL, `기사 ${GOAL}개 읽기`, `오늘 ${d.art || 0}개`, '#read')}${li(!!d.rank, '이번 주 랭킹 보기', d.rank ? '봤음' : '', '#briefing')}${li(!!d.job, '공고 하나 보기·스크랩', `스크랩 ${jobs().length}`, '#jobs')}</ul></div>
-  <a class="rdgo" href="#read"><span><b>${u.length ? '이어서 읽기' : '이번 주 기사를 다 읽었습니다'}</b><span>이번 주 ${wk.length}개 중 ${wkRead}개 읽음${u.length && u[0].wk !== (B.weeks[0] || {}).label ? ' · 지난 주차로 이어짐' : ''}</span></span><em>${u.length ? '읽기 →' : '다시 보기'}</em></a>`;
+  <a class="rdgo" href="#read"><span><b>${u.length ? '이어서 읽기' : '이번 주 기사를 다 읽었습니다'}</b><span>이번 주 ${wk.length}개 중 ${wkRead}개 읽음${u.length && u[0].wk !== (B.weeks[0] || {}).label ? ' · 지난 주차로 이어짐' : ''}</span></span><em>${u.length ? '읽기 →' : '다시 보기'}</em></a>
+  <a class="hm-card vault" href="#saved"><span class="vt-h"><b>내 보관함</b><em>모두 보기</em></span><span class="vt-n"><span><b>${saved().length}</b>저장한 기사</span><span><b>${jobs().length}</b>스크랩 공고</span><span><b>${cardInfo().length}</b>용어 카드</span></span></a>`;
 };
 function redraw(){ if (window.gbHomeDraw) window.gbHomeDraw(); paintBrief(); window.dispatchEvent(new Event('gb-redraw')); }
 // 2) 넘기며 읽기 (#read): 안 읽은 기사부터, 이번 주를 다 읽으면 지난 주차로
@@ -6802,7 +6862,7 @@ rd.addEventListener('click', e => {
 });
 let sx = null; rd.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, {passive: true});
 rd.addEventListener('touchend', e => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (dx < -60) rd.querySelector('[data-next]')?.click(); else if (dx > 60) rd.querySelector('[data-prev]:not([disabled])')?.click(); });
-function onHash(){ if (location.hash === '#read') openReader(); else if (!rd.hidden) closeReader(); if (location.hash === '#jobs') mark('job'); if (location.hash === '#briefing') {} }
+function onHash(){ if (location.hash === '#read') openReader(); else if (!rd.hidden) closeReader(); if (window.gbVault) window.gbVault(location.hash === '#saved'); if (location.hash === '#jobs') mark('job'); if (location.hash === '#briefing') {} }
 window.addEventListener('hashchange', onHash);
 // 3) 읽음 · 저장 (브리핑)
 function toggleSave(a){ if (!a) return; let s = saved(); if (s.some(x => x.u === a.u)) s = s.filter(x => x.u !== a.u); else s.unshift({u: a.u, t: a.t, s: a.s, d: a.d, at: T()}); sv('gb-saved', s); redraw(); }
@@ -6817,19 +6877,57 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-rk], [data-mkt], #mMore, .rfold > summary, a[href="#briefing"].mo')) mark('rank');
   const det = e.target.closest('#v-brief .etc details > summary'); if (det) { const l = det.parentElement.querySelector('a.ti2'); if (l) setRead(l.getAttribute('href')); }
 }, true);
+// 3-2) 공고 한 줄 (단계 표시) · 보관함 화면 (#saved)
+const ST = ['관심', '지원 완료', '결과 대기', '마무리'];
+const ddayOf = d => { const n = Math.round((new Date(d + 'T00:00:00') - new Date(T() + 'T00:00:00')) / 864e5); return n < 0 ? '마감' : n === 0 ? 'D-day' : 'D-' + n; };
+window.gbJobRow = (j, tag) => { const s = +j.st || 0, dd = j.due ? ddayOf(j.due) : '–', hot = /^D-[0-3]$|D-day/.test(dd);
+  return `<li class="jr"><span class="dd ${hot ? 'hot' : ''}">${dd}</span><span class="jb">${j.u ? `<a class="t" href="${esc(j.u)}" target="_blank" rel="noopener">${esc(j.t || j.u)}</a>` : `<b>${esc(j.t)}</b>`}
+  <small class="m">${esc(j.co || '')}${j.due ? ' · ' + esc(j.due.slice(5).replace('-', '.')) + ' 마감' : ''}</small>
+  <span class="stp" aria-hidden="true">${ST.map((_, i) => `<i class="${i <= s ? 'on' : ''}"></i>`).join('')}</span>
+  <span class="row"><button type="button" class="stc" data-st="${esc(j.id)}" aria-label="단계 바꾸기, 지금 ${ST[s]}">${ST[s]}${s < 3 ? ' → ' + ST[s + 1] : ''}</button><button type="button" class="vt-btn" data-del="${esc(j.id)}" aria-label="스크랩 지우기">지우기</button></span></span></li>`; };
+document.addEventListener('click', e => { const b = e.target.closest('[data-st]'); if (!b) return; e.preventDefault(); const js = jobs(), j = js.find(x => x.id === b.dataset.st); if (!j) return; j.st = ((+j.st || 0) + 1) % 4; sv('gb-jobs', js); (window.gbDraws || []).forEach(f => f()); redraw(); }, true);
+const vt0 = document.createElement('div'); vt0.id = 'vault'; vt0.hidden = true; vt0.setAttribute('role', 'dialog'); vt0.setAttribute('aria-label', '보관함'); document.body.appendChild(vt0);
+let seg = 'art';
+function drawVault(){
+  const s = saved(), js = jobs().slice().sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999')), cs = cardInfo().sort((a, b) => (!!b.f - !!a.f) || (b.ok - a.ok));
+  let R0 = {}; try { R0 = JSON.parse(document.getElementById('reaction-data').textContent).termCards || {}; } catch (_) {}
+  const studied = cs.filter(c => c.f).length, okN = cs.filter(c => c.ok).length;
+  const empty = (b, sp, href, lab) => `<div class="vt-empty"><b>${b}</b><span>${sp}</span><a class="vt-btn pri" href="${href}">${lab}</a></div>`;
+  let body = '';
+  if (seg === 'art') body = s.length ? `<ul>${s.map(x => `<li><a class="t" href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a><span class="m">${esc(x.s)} ${esc(x.d)} · ${esc((x.at || '').slice(5).replace('-', '.'))} 저장</span><span class="row"><a class="vt-btn" href="${esc(x.u)}" target="_blank" rel="noopener">원문 읽기</a><button type="button" class="vt-btn" data-unsave="${esc(x.u)}">저장 빼기</button></span></li>`).join('')}</ul>`
+    : empty('저장한 기사가 없습니다', '넘겨 읽다가 다시 보고 싶은 기사에서 "저장"을 누르면 여기에 모입니다.', '#read', '기사 읽으러 가기');
+  if (seg === 'job') body = (js.length ? `<ul class="scrap-l">${js.map(j => window.gbJobRow(j)).join('')}</ul>` : empty('스크랩한 공고가 없습니다', '게임잡이나 회사 채용 페이지에서 본 공고 링크를 붙여 넣으면 마감 전날 알려 드립니다.', '#jobs', '공고 스크랩하러 가기'))
+    + (js.length ? `<p class="td-ms" style="margin-top:10px">단계 버튼을 누를 때마다 관심 → 지원 완료 → 결과 대기 → 마무리로 넘어갑니다.</p>` : '');
+  if (seg === 'card') body = cs.length ? `<p class="td-ms" style="margin-bottom:10px">외운 카드 ${okN} / 공부한 카드 ${studied} / 전체 ${cs.length}장</p><ul>${cs.map(c => { const tc = R0[c.t] || {}; return `<li><span class="row"><b style="font-size:16px">${esc(c.t)}</b><span class="vt-badge ${c.ok ? 'ok' : ''}">${c.ok ? '외움' : c.f ? '복습할 차례' : '아직 안 봄'}</span></span>${tc.tip ? `<p class="tip">${esc(tc.tip)}</p>` : ''}${tc.formula ? `<span class="m">${esc(tc.formula)}</span>` : ''}</li>`; }).join('')}</ul><p style="margin:12px 0 0"><a class="vt-btn pri" href="#cards">카드 복습하기</a></p>`
+    : empty('용어 카드가 없습니다', '분석 탭의 용어가 카드로 쌓입니다.', '#terms', '공부 탭으로 가기');
+  vt0.innerHTML = `<div class="vt-top"><h2>내 보관함</h2><button type="button" data-vx>닫기</button></div>
+  <div class="vt-seg" role="tablist"><button type="button" role="tab" data-seg="art" class="${seg === 'art' ? 'on' : ''}">기사 ${s.length}</button><button type="button" role="tab" data-seg="job" class="${seg === 'job' ? 'on' : ''}">공고 ${js.length}</button><button type="button" role="tab" data-seg="card" class="${seg === 'card' ? 'on' : ''}">용어 ${cs.length}</button></div>${body}`;
+}
+window.gbDraws = (window.gbDraws || []).concat(() => { if (!vt0.hidden) drawVault(); });
+window.gbVault = open => { if (open) { vt0.hidden = false; document.body.style.overflow = 'hidden'; drawVault(); } else if (!vt0.hidden) { vt0.hidden = true; document.body.style.overflow = ''; } };
+window.gbVaultSeg = s => { seg = s; drawVault(); };
+vt0.addEventListener('click', e => {
+  if (e.target.closest('[data-vx]')) { history.length > 1 && location.hash === '#saved' ? history.back() : (location.hash = '#home'); return; }
+  const g = e.target.closest('[data-seg]'); if (g) { seg = g.dataset.seg; drawVault(); return; }
+  const u = e.target.closest('[data-unsave]'); if (u) { toggleSave(BY[u.dataset.unsave] || saved().find(x => x.u === u.dataset.unsave)); drawVault(); return; }
+  const d = e.target.closest('[data-del]'); if (d) { sv('gb-jobs', jobs().filter(j => j.id !== d.dataset.del)); (window.gbDraws || []).forEach(f => f()); redraw(); if (window.gbPlan) window.gbPlan(); return; }
+  const a = e.target.closest('a[href^="#"]'); if (a) { vt0.hidden = true; document.body.style.overflow = ''; }
+});
 // 4) 공고 스크랩 (채용 화면 맨 위): 게임잡 등에서 본 공고 링크를 붙여 넣어 저장, 마감 전날 알림
 const vj = document.getElementById('v-jobs');
 if (vj && !document.getElementById('scrap')) {
   const box = document.createElement('section'); box.className = 'scrap'; box.id = 'scrap'; vj.prepend(box);
+  window.gbDraws = (window.gbDraws || []).concat(() => drawScrap());
   const dday = d => { const n = Math.round((new Date(d + 'T00:00:00') - new Date(T() + 'T00:00:00')) / 864e5); return n < 0 ? '마감' : n === 0 ? 'D-day' : 'D-' + n; };
-  function drawScrap(){
+  function drawScrap(){ box.innerHTML = scrapHTML(); }
+  function scrapHTML(){
     const js = jobs().slice().sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999'));
-    box.innerHTML = `<div class="sh"><h2>내 공고 스크랩</h2><span class="r">마감 전날 알림</span></div>
+    return `<div class="sh"><h2>내 공고 스크랩</h2><span class="r">마감 전날 알림</span></div>
     <form id="scF" autocomplete="off"><input name="u" type="url" inputmode="url" placeholder="공고 링크 붙여 넣기 (게임잡·회사 채용 페이지)" aria-label="공고 링크">
     <input name="t" placeholder="공고 이름 (예: 2027 신입 사업PM)" aria-label="공고 이름">
     <div class="row2"><input name="co" placeholder="회사" aria-label="회사"><input name="due" type="date" aria-label="마감일"></div>
     <div class="acts"><button type="submit" class="pri">스크랩</button><a href="https://www.gamejob.co.kr" target="_blank" rel="noopener" data-gj>게임잡에서 공고 찾기</a></div></form>
-    ${js.length ? `<ul>${js.map((j, i) => `<li><span class="dd ${j.due && dday(j.due).match(/^D-[0-3]$|D-day/) ? 'hot' : ''}">${j.due ? dday(j.due) : '–'}</span><span>${j.u ? `<a href="${esc(j.u)}" target="_blank" rel="noopener">${esc(j.t || j.u)}</a>` : `<b>${esc(j.t)}</b>`}<small>${esc(j.co || '')}${j.due ? ' · ' + esc(j.due.slice(5).replace('-', '.')) + ' 마감' : ''}</small></span><button type="button" data-del="${esc(j.id)}" aria-label="스크랩 지우기">지우기</button></li>`).join('')}</ul>` : '<p class="empty">아직 스크랩한 공고가 없습니다. 게임잡에서 공고를 보고 링크를 붙여 넣어 보세요.</p>'}
+    ${js.length ? `<ul>${js.map(j => window.gbJobRow(j, 'li')).join('')}</ul>` : '<p class="empty">아직 스크랩한 공고가 없습니다. 게임잡에서 공고를 보고 링크를 붙여 넣어 보세요.</p>'}
     <p class="mt">게임잡은 공고를 자동으로 가져오는 공식 방법이 없어서, 보신 공고를 직접 붙여 넣어 저장합니다. 기록은 이 폰에만 남습니다.</p>`;
   }
   box.addEventListener('submit', e => { e.preventDefault(); const f = e.target, v = n => (f.elements[n].value || '').trim(); if (!v('u') && !v('t')) { f.elements.u.focus(); return; }
@@ -6841,7 +6939,7 @@ if (vj && !document.getElementById('scrap')) {
 // 5) 공부 탭: 저장한 기사
 const vt = document.getElementById('v-terms');
 if (vt) { const sb = document.createElement('section'); sb.className = 'scrap'; sb.id = 'savedArts'; const hub = document.getElementById('studyHub'); (hub ? hub.after(sb) : vt.prepend(sb));
-  const drawSaved = () => { const s = saved(); sb.innerHTML = `<div class="sh"><h2>저장한 기사</h2><span class="r">${s.length}개</span></div>` + (s.length ? `<ul>${s.slice(0, 30).map(x => `<li><span class="dd">${esc(x.d)}</span><span><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a><small>${esc(x.s)}</small></span><button type="button" class="svb on" data-u="${esc(x.u)}">저장함</button></li>`).join('')}</ul>` : '<p class="empty">기사의 "저장"을 누르면 여기에 모입니다.</p>'); };
+  const drawSaved = () => { const s = saved(); sb.innerHTML = `<div class="sh"><h2>저장한 기사</h2><a class="r" href="#saved">보관함 전체 보기</a></div>` + (s.length ? `<ul>${s.slice(0, 3).map(x => `<li><span class="dd">${esc(x.d)}</span><span><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a><small>${esc(x.s)}</small></span><button type="button" class="svb on" data-u="${esc(x.u)}">저장함</button></li>`).join('')}</ul>` : '<p class="empty">기사의 "저장"을 누르면 여기에 모입니다.</p>'); };
   drawSaved(); window.addEventListener('gb-redraw', drawSaved);
 }
 paintBrief(); onHash(); redraw();
