@@ -26,6 +26,7 @@ for (const f of files) {
       const wide = await page.evaluate(() => { const W = innerWidth, out = []; document.querySelectorAll('body *').forEach(e => { const r = e.getBoundingClientRect(); if (r.width > 0 && r.right > W + 1 && out.length < 12) out.push(`${e.tagName.toLowerCase()}#${e.id}.${String(e.className).slice(0,40)} w=${Math.round(r.width)} r=${Math.round(r.right)}`); }); return out; });
       if (wide.length) (await import('node:fs')).appendFileSync('out/wide.txt', `${f} ${mode} ${name}\n  ` + wide.join('\n  ') + '\n');
       await page.screenshot({path: `out/${f}-${W}-${mode}-${name}.png`, fullPage: true});
+      if (name === 'anal' && mode === 'me') { await page.evaluate(() => document.querySelectorAll('details.fold').forEach(d => { if (d.querySelector('#anVs')) d.open = true; })); await page.waitForTimeout(300); await page.locator('#anVs').screenshot({path: `out/${f}-${W}-vs.png`}).catch(e => console.log(e.message)); }
       await ctx.close();
     }
   }

@@ -565,6 +565,7 @@ ol.rl .bm:hover{text-decoration:underline}
 /* 디자인 스킬 반영: 흰 바탕 대신 따뜻한 회색, 보라 없음(PC 분류는 청회색), 위 꼬리표(eyebrow) 없음, 옆 넘침 막기, 포커스 링, 누를 때 살짝 작아짐 */
 html,body{overflow-x:clip}
 body{font-size:16px}
+ol.rl li.hl{background:none;padding-left:0;padding-right:0}
 header .kicker{display:none}
 :where(a,button,select,input,summary):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 :where(button,.links a,.weeknav a){transition:transform 160ms var(--ease-out),background-color 160ms ease,border-color 160ms ease,color 160ms ease}
@@ -800,6 +801,7 @@ ol.rl .bm{font-size:13.5px}
   .rrule{font-size:14px}
   /* 비교 표: 좁은 화면에선 항목마다 카드로 */
   .vs table.vst,.vs table.vst tbody,.vs table.vst tr,.vs table.vst th,.vs table.vst td{display:block;width:auto}
+  .vs table.vst{min-width:0;table-layout:auto}
   .vs table.vst thead{display:none}
   .vs table.vst tr{padding:12px 0;border-top:1px solid var(--line)}
   .vs table.vst tbody th{font-size:15px;color:var(--ink);padding:0 0 6px;border:0}
