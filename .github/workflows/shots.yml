@@ -14,8 +14,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: {node-version: 22}
       - run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
-      - run: node tool/take.mjs
-        env: {W: '360', ONLY: '1', FILES: 'before,after'}
+      - run: node tool/live.mjs
       - run: |
           rm -rf shots && mv out shots
           git config user.name Hyerin-nacho && git config user.email Hyerin-nacho@users.noreply.github.com
