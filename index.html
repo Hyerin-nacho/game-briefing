@@ -834,6 +834,82 @@ ol.rl .bm{font-size:13.5px}
 .nset input[type="time"]{font:inherit;font-size:15px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 .nset input[type="checkbox"]{width:22px;height:22px;accent-color:var(--accent)}
 .nset .nstat{margin:0;font-size:14px;color:var(--muted);line-height:1.55}
+
+/* ---------- 앱 홈 화면 (앱에서만) ---------- */
+#tab-home,#v-home{display:none}
+:root[data-mode="app"] #tab-home{display:flex}
+:root[data-mode="app"] #v-home:not([hidden]){display:block}
+:root[data-mode="app"] #tab-jobs{display:none}
+:root[data-mode="app"] select,:root[data-mode="app"] .rx-wk{max-width:100%;min-width:0}
+.home{display:flex;flex-direction:column;gap:12px;padding-bottom:8px}
+.hm-hi{padding:4px 2px 6px}
+.hm-hi h2{margin:0;font-size:24px;line-height:1.3;letter-spacing:-.02em;font-weight:780}
+.hm-hi p{margin:4px 0 0;font-size:15px;color:var(--muted)}
+.hm-card{background:var(--surface);border-radius:18px;padding:16px;display:block;color:inherit;text-decoration:none;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+a.hm-card,.hm-tile{transition:transform .16s var(--ease-out,ease-out)}
+a.hm-card:active,.hm-tile:active,.hm-rc:active{transform:scale(.97)}
+.hm-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 10px}
+.hm-h h3{margin:0;font-size:17px;font-weight:750;letter-spacing:-.015em}
+.hm-h .mo{font-size:14px;color:var(--muted);text-decoration:none;white-space:nowrap}
+.hm-h .mo::after{content:" ›"}
+.hm-seg{display:inline-flex;background:var(--soft);border-radius:999px;padding:3px;gap:2px}
+.hm-seg button{appearance:none;border:0;background:none;font:inherit;font-size:14px;font-weight:650;color:var(--muted);padding:5px 12px;border-radius:999px;cursor:pointer;min-height:32px}
+.hm-seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.hm-rk{list-style:none;margin:0;padding:0}
+.hm-rk li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:8px;padding:9px 0;font-size:16px}
+.hm-rk li+li{border-top:1px solid var(--soft)}
+.hm-rk .n{font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink)}
+.hm-rk li:first-child .n{color:var(--accent)}
+.hm-rk .t{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hm-rk .g{font-size:13.5px;color:var(--muted);white-space:nowrap}
+.hm-asof{margin:8px 0 0;font-size:13px;color:var(--muted)}
+.hm-art .src{font-size:13.5px;color:var(--muted);margin:0 0 6px}
+.hm-art h4{margin:0;font-size:18px;line-height:1.45;font-weight:750;letter-spacing:-.015em;word-break:keep-all}
+.hm-art p{margin:8px 0 0;font-size:15px;line-height:1.6;color:var(--sub);word-break:keep-all}
+.hm-roles{display:flex;gap:6px;margin:0 0 8px;overflow-x:auto;scrollbar-width:none}
+.hm-roles::-webkit-scrollbar{display:none}
+.hm-roles button{appearance:none;font:inherit;font-size:14.5px;font-weight:650;border:1px solid var(--line);background:var(--surface);color:var(--sub);padding:6px 14px;border-radius:999px;white-space:nowrap;cursor:pointer;min-height:36px;position:relative}
+.hm-roles button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.hm-list{list-style:none;margin:0;padding:0}
+.hm-list li+li{border-top:1px solid var(--soft)}
+.hm-list a{display:block;padding:10px 0;color:var(--ink);text-decoration:none;font-size:15.5px;font-weight:600;line-height:1.5;word-break:keep-all}
+.hm-list small{display:block;font-size:13px;font-weight:500;color:var(--muted);margin-top:2px}
+.hm-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hm-tile{background:var(--surface);border-radius:18px;padding:14px 16px;color:inherit;text-decoration:none;display:flex;flex-direction:column;gap:4px;min-width:0}
+.hm-tile span{font-size:14px;color:var(--muted);font-weight:600}
+.hm-tile b{font-size:22px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.hm-tile small{font-size:13px;color:var(--muted);line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hm-tile.hot b{color:var(--c-iss,#e0473e)}
+.hm-mood{list-style:none;margin:0;padding:0}
+.hm-mood li+li{border-top:1px solid var(--soft)}
+.hm-mood a{display:grid;grid-template-columns:10px minmax(0,1fr);gap:10px;align-items:start;padding:10px 0;color:inherit;text-decoration:none}
+.hm-mood i{width:9px;height:9px;border-radius:50%;margin-top:7px;background:#159a8a}
+.hm-mood i.m3{background:#c98a12}.hm-mood i.m4,.hm-mood i.m5{background:var(--c-iss,#e0473e)}
+.hm-mood b{display:block;font-size:15.5px}
+.hm-mood small{display:block;font-size:14px;color:var(--sub);line-height:1.5;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+/* 시안 B: 뉴스앱형 */
+.hm-strip{display:flex;gap:10px;overflow-x:auto;margin:0 -16px;padding:2px 16px 4px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.hm-strip::-webkit-scrollbar{display:none}
+.hm-rc{flex:0 0 132px;scroll-snap-align:start;background:var(--surface);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;color:inherit;text-decoration:none;position:relative}
+.hm-rc .n{font-size:26px;font-weight:850;font-variant-numeric:tabular-nums;line-height:1.1}
+.hm-rc:first-child .n{color:var(--accent)}
+.hm-rc .t{font-size:15px;font-weight:700;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all;min-height:2.7em}
+.hm-rc .g{font-size:13px;color:var(--muted)}
+.hm-sec{font-size:17px;font-weight:750;margin:6px 2px 0;display:flex;justify-content:space-between;align-items:baseline}
+.hm-sec a{font-size:14px;font-weight:500;color:var(--muted);text-decoration:none}
+.hm-hero{padding:0;overflow:hidden}
+.hm-hero .bar{height:6px;background:var(--accent)}
+.hm-hero .in{padding:14px 16px 16px}
+.hm-feed{background:var(--surface);border-radius:18px;padding:2px 16px}
+.hm-feed a{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:12px 0;color:inherit;text-decoration:none}
+.hm-feed a+a{border-top:1px solid var(--soft)}
+.hm-feed .tt{font-size:15.5px;font-weight:650;line-height:1.5;word-break:keep-all}
+.hm-feed .mt{font-size:13px;color:var(--muted)}
+.hm-feed .mt em{font-style:normal;color:var(--accent);font-weight:650}
+.hm-pills{display:flex;gap:8px;flex-wrap:wrap}
+.hm-pill{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border-radius:999px;padding:8px 14px;font-size:14.5px;font-weight:650;color:var(--ink);text-decoration:none;min-height:40px}
+.hm-pill b{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){a.hm-card,.hm-tile{transition:none}}
 </style>
 </head>
 <body>
@@ -5375,12 +5451,15 @@ ol.rl .bm{font-size:13.5px}
   </header>
 
   <div class="views" role="tablist" aria-label="보기 선택">
+    <button type="button" role="tab" id="tab-home" aria-controls="v-home" aria-selected="false" tabindex="-1">홈</button>
     <button type="button" role="tab" id="tab-brief" aria-controls="v-brief" aria-selected="true">주간 브리핑</button>
     <button type="button" role="tab" id="tab-react" aria-controls="v-react" aria-selected="false" tabindex="-1">커뮤니티 반응</button>
     <button type="button" role="tab" id="tab-anal" aria-controls="v-anal" aria-selected="false" tabindex="-1">주간 분석</button>
     <button type="button" role="tab" id="tab-jobs" aria-controls="v-jobs" aria-selected="false" tabindex="-1">채용</button>
     <button type="button" role="tab" id="tab-terms" aria-controls="v-terms" aria-selected="false" tabindex="-1">지표 노트</button>
   </div>
+
+  <div class="view" id="v-home" role="tabpanel" aria-labelledby="tab-home" hidden><section class="home" id="home" aria-label="홈"></section></div>
 
   <div class="view" id="v-brief" role="tabpanel" aria-labelledby="tab-brief">
   <nav class="links" aria-label="사이트 바로가기">
@@ -5610,7 +5689,7 @@ const $ = s => document.querySelector(s);
 const TAG = {pos:'긍정', neg:'부정', mix:'엇갈림'};
 const plain = t => String(t ?? '').replace(/\*\*/g, '');
 const hl = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<strong class="hl">$1</strong>').replace(/\*\*/g, '');
-const TABS = [['brief', $('#tab-brief'), $('#v-brief')], ['react', $('#tab-react'), $('#v-react')], ['anal', $('#tab-anal'), $('#v-anal')], ['jobs', $('#tab-jobs'), $('#v-jobs')], ['terms', $('#tab-terms'), $('#v-terms')]].filter(x => document.documentElement.dataset.mode !== 'public' || (x[0] !== 'jobs' && x[0] !== 'terms'));
+const TABS = [['home', $('#tab-home'), $('#v-home')], ['brief', $('#tab-brief'), $('#v-brief')], ['react', $('#tab-react'), $('#v-react')], ['anal', $('#tab-anal'), $('#v-anal')], ['jobs', $('#tab-jobs'), $('#v-jobs')], ['terms', $('#tab-terms'), $('#v-terms')]].filter(x => document.documentElement.dataset.mode !== 'public' || (x[0] !== 'jobs' && x[0] !== 'terms')).filter(x => x[0] !== 'home' || document.documentElement.dataset.mode === 'app');
 let wi = 0, gid = null, cur = 'brief';
 const link = (u, t, cls) => `<a${cls ? ` class="${cls}"` : ''} href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
 const srcs = a => (a||[]).map(([l,u]) => link(u, l)).join(' · ');
@@ -6138,7 +6217,7 @@ document.addEventListener('keydown', e => {
 
 /* ---------- 탭 ---------- */
 function show(k){
-  if (!TABS.some(x => x[0] === k)) k = 'brief';
+  if (!TABS.some(x => x[0] === k)) k = TABS.some(x => x[0] === 'home') ? 'home' : 'brief';
   cur = k;
   TABS.forEach(([n, t, v]) => { const on = n === k; v.hidden = !on; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
   if (k === 'react') render();
@@ -6192,13 +6271,14 @@ function fromHash(){
     show('anal');
     const el = m && document.getElementById('lens-' + m[2]); if (el) { const f = el.closest('details'); if (f) f.open = true; el.scrollIntoView({block: 'start'}); }
   }
+  else if ((h === '' || h === 'home') && TABS.some(x => x[0] === 'home')) show('home');
   else {
     const i = WK.findIndex(sec => h === sec.id || h.startsWith(sec.id + '-'));
     show('brief');
     if (i >= 0) { showWeek(i); const el = document.getElementById(h); if (el) el.scrollIntoView({block: 'start'}); }
   }
 }
-const HASH = {brief: () => 'briefing', react: () => 'reaction' + (gid ? '-' + gid : ''), anal: () => 'analysis', jobs: () => 'jobs', terms: () => 'terms'};
+const HASH = {home: () => 'home', brief: () => 'briefing', react: () => 'reaction' + (gid ? '-' + gid : ''), anal: () => 'analysis', jobs: () => 'jobs', terms: () => 'terms'};
 TABS.forEach(([n, t]) => t.addEventListener('click', () => { setHash(HASH[n]()); show(n); }));
 $('.views').addEventListener('keydown', e => {
   if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
@@ -6225,7 +6305,7 @@ fromHash();
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const D = (() => { try { return JSON.parse(document.getElementById('briefing-data').textContent); } catch (_) { return {weeks: []}; } })();
-const ICON = {"brief": "<path d=\"M5 4h11a2 2 0 0 1 2 2v13H7a2 2 0 0 1-2-2V4z\"/><path d=\"M18 9h1.5A1.5 1.5 0 0 1 21 10.5V18a2 2 0 0 1-2 2\"/><path d=\"M8.5 8h6M8.5 11.5h6M8.5 15h4\"/>", "react": "<path d=\"M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A2 2 0 0 1 4 14z\"/><path d=\"M8.5 9h7M8.5 12h4.5\"/>", "anal": "<path d=\"M4 20h16\"/><path d=\"M7 16v-4M12 16V7M17 16v-6\"/>", "jobs": "<rect x=\"3.5\" y=\"7\" width=\"17\" height=\"12\" rx=\"2\"/><path d=\"M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3.5 12.5h17\"/>", "terms": "<rect x=\"6.5\" y=\"4\" width=\"13\" height=\"16\" rx=\"2\"/><path d=\"M4.5 7v11a2 2 0 0 0 2 2\"/><path d=\"M10 9h6M10 12.5h4\"/>"}, SHORT = {"brief": "브리핑", "react": "반응", "anal": "분석", "jobs": "채용", "terms": "공부"};
+const ICON = {"home": "<path d=\"M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H15v-6h-6v6H5.5A1.5 1.5 0 0 1 4 19z\"/>", "brief": "<path d=\"M5 4h11a2 2 0 0 1 2 2v13H7a2 2 0 0 1-2-2V4z\"/><path d=\"M18 9h1.5A1.5 1.5 0 0 1 21 10.5V18a2 2 0 0 1-2 2\"/><path d=\"M8.5 8h6M8.5 11.5h6M8.5 15h4\"/>", "react": "<path d=\"M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A2 2 0 0 1 4 14z\"/><path d=\"M8.5 9h7M8.5 12h4.5\"/>", "anal": "<path d=\"M4 20h16\"/><path d=\"M7 16v-4M12 16V7M17 16v-6\"/>", "jobs": "<rect x=\"3.5\" y=\"7\" width=\"17\" height=\"12\" rx=\"2\"/><path d=\"M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3.5 12.5h17\"/>", "terms": "<rect x=\"6.5\" y=\"4\" width=\"13\" height=\"16\" rx=\"2\"/><path d=\"M4.5 7v11a2 2 0 0 0 2 2\"/><path d=\"M10 9h6M10 12.5h4\"/>"}, SHORT = {"home": "홈", "brief": "브리핑", "react": "반응", "anal": "분석", "jobs": "채용", "terms": "공부"};
 // 1) 아래 탭 바: 아이콘 + 짧은 이름 (넓은 화면에선 원래 이름)
 document.querySelectorAll('.views [role="tab"]').forEach(b => {
   const k = b.id.replace('tab-', ''); if (!ICON[k] || b.querySelector('.ls')) return;
@@ -6288,7 +6368,7 @@ const CATS = ['mmo', 'gacha', 'mobile', 'pc', 'biz'];
       : `<div class="rcols">${NAMES.map(q => `<div class="rcol"><b class="rt">${esc(q)} TOP 3</b><ol>${top(q, 3).map((x, n) => row(x, n + 1, q)).join('') || '<li class="none">해당 기사 없음</li>'}</ol></div>`).join('')}</div>`;
   };
   drawRank('');
-  if (w === D.weeks[0]) { window.gbRoleTop = {}; NAMES.forEach(q => window.gbRoleTop[q] = top(q, 1).map(x => x.it)); }
+  if (w === D.weeks[0]) { window.gbRoleTop = {}; NAMES.forEach(q => window.gbRoleTop[q] = top(q, 5).map(x => x.it)); }
   sec.querySelector('.rolebar').addEventListener('click', e => {
     const b = e.target.closest('button[data-role]'); if (!b) return;
     const r = b.dataset.role;
@@ -6329,6 +6409,112 @@ box.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if
 draw();
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') draw(); });
 window.gbStudyDraw = draw;
+})();
+</script>
+<script>
+/* ---------- 앱 홈 화면: 순위 · 오늘의 기사 · 직무별 TOP · 공부 · 마감 · 커뮤니티 분위기 ---------- */
+(function(){
+const root = document.documentElement; if (root.dataset.mode !== 'app') return;
+const el = document.getElementById('home'); if (!el) return;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const J = id => { try { return JSON.parse(document.getElementById(id).textContent); } catch (_) { return {}; } };
+const B = J('briefing-data'), R = J('reaction-data');
+const W = (B.weeks || [])[0] || {items: []}, RW = (R.weeks || [])[0] || {games: []};
+const q = new URLSearchParams(location.search).get('home');
+let V = (q === 'a' || q === 'b') ? q : (localStorage.getItem('gb-home') || 'a');
+const pad = n => String(n).padStart(2, '0');
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const plain = s => String(s || '').replace(/\*\*/g, '');
+const first = s => (plain(s).match(/^.*?[.!?](\s|$)/) || [plain(s)])[0].trim();
+const CAT = {mmo: 'MMORPG', gacha: '수집형', mobile: '모바일', pc: 'PC·콘솔', biz: '업계'};
+function todayArticle(){
+  const items = W.items || [], order = ['mmo', 'gacha', 'mobile', 'pc', 'biz'], by = {}, mix = [];
+  items.forEach(x => (by[x.cat] = by[x.cat] || []).push(x));
+  const cats = order.filter(c => by[c]).concat(Object.keys(by).filter(c => !order.includes(c)));
+  for (let i = 0; mix.length < items.length; i++) cats.forEach(c => by[c][i] && mix.push(by[c][i]));
+  if (!mix.length) return null;
+  const dow = new Date().getDay(), k = Math.max(0, ((dow + 6) % 7) - 1);
+  return mix[k % mix.length];
+}
+function deadlines(){
+  const t = iso(new Date()), out = []; let open = 0;
+  ((R.companies || {}).list || []).forEach(c => (c.jobs || []).forEach(j => { open++; if (j[3] && /^\d{4}-\d{2}-\d{2}$/.test(j[3]) && j[3] >= t) out.push({co: c.name, title: plain(j[0]), d: j[3]}); }));
+  out.sort((a, b) => a.d.localeCompare(b.d));
+  return {near: out, open};
+}
+const dday = d => { const a = new Date(d + 'T00:00:00'), b = new Date(iso(new Date()) + 'T00:00:00'); const n = Math.round((a - b) / 864e5); return n === 0 ? 'D-day' : 'D-' + n; };
+const due = () => { const C = (window.gbCards && window.gbCards()) || {terms: [], fs: {}}, t = iso(new Date()); return (C.terms || []).filter(x => !C.fs[x] || (C.fs[x].due || '') <= t).length; };
+let rk = 'mobile', role = null;
+function hello(){
+  const d = new Date(), h = d.getHours(), dn = ['일', '월', '화', '수', '목', '금', '토'][d.getDay()];
+  const g = h < 5 ? '새벽까지 수고 많으십니다' : h < 11 ? '좋은 아침입니다' : h < 18 ? '좋은 오후입니다' : '좋은 저녁입니다';
+  return `<div class="hm-hi"><h2>${g}</h2><p>${d.getMonth() + 1}월 ${d.getDate()}일 ${dn}요일 · ${esc(W.label || '')} 브리핑</p></div>`;
+}
+function rankRows(n){
+  const r = (B.ranks || {})[rk] || {list: []};
+  return {rows: (r.list || []).slice(0, n), asof: r.asof || ''};
+}
+function rankCard(){
+  const {rows, asof} = rankRows(5);
+  return `<div class="hm-card"><div class="hm-h"><h3>최신 순위</h3><div class="hm-seg" role="group" aria-label="순위 종류"><button type="button" data-rk="mobile" aria-pressed="${rk === 'mobile'}">모바일 매출</button><button type="button" data-rk="pc" aria-pressed="${rk === 'pc'}">PC방</button></div></div>
+  <ol class="hm-rk">${rows.map(x => `<li><span class="n">${x[0]}</span><span class="t">${esc(x[1])}</span><span class="g">${esc(rk === 'pc' ? x[2] : x[2])}</span></li>`).join('')}</ol>
+  <p class="hm-asof">${esc(asof)} 기준 · <a href="#briefing" class="mo" style="color:inherit">전체 순위</a></p></div>`;
+}
+function artCard(cls){
+  const a = todayArticle(); if (!a) return '';
+  return `<a class="hm-card hm-art ${cls || ''}" href="${esc(a.url)}" target="_blank" rel="noopener"><div class="hm-h"><h3>오늘의 기사</h3><span class="mo" aria-hidden="true">원문</span></div>
+  <p class="src">${esc(CAT[a.cat] || '')} · ${esc(a.src || '')} ${esc(a.date || '')}</p><h4>${esc(plain(a.title))}</h4><p>${esc(first(a.sum))}</p></a>`;
+}
+function roleCard(){
+  const T = window.gbRoleTop || {}, names = Object.keys(T); if (!names.length) return '';
+  if (!role || !T[role]) role = names[0];
+  return `<div class="hm-card"><div class="hm-h"><h3>직무별로 볼 기사</h3><a class="mo" href="#briefing">브리핑</a></div>
+  <div class="hm-roles" role="group" aria-label="직무">${names.map(n => `<button type="button" data-role="${esc(n)}" aria-pressed="${n === role}">${esc(n)}</button>`).join('')}</div>
+  <ul class="hm-list">${(T[role] || []).slice(0, 3).map(it => `<li><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(plain(it.title))}<small>${esc(CAT[it.cat] || '')} · ${esc(it.src || '')} ${esc(it.date || '')}</small></a></li>`).join('')}</ul></div>`;
+}
+function tiles(){
+  const n = due(), {near, open} = deadlines(), x = near[0];
+  return `<div class="hm-two"><a class="hm-tile" href="#cards"><span>오늘 복습</span><b>${n}장</b><small>지표 카드 외우기</small></a>
+  <a class="hm-tile ${x ? 'hot' : ''}" href="#jobs"><span>${x ? '가까운 마감' : '신입 공고'}</span><b>${x ? dday(x.d) : open + '건'}</b><small>${x ? esc(x.co + ' · ' + x.title) : '회사 8곳 공고 보기'}</small></a></div>`;
+}
+function moodCard(){
+  const gs = (RW.games || []).slice(0, 3); if (!gs.length) return '';
+  return `<div class="hm-card"><div class="hm-h"><h3>커뮤니티 분위기</h3><a class="mo" href="#reaction">반응</a></div>
+  <ul class="hm-mood">${gs.map(g => `<li><a href="#reaction-${esc(g.id)}"><i class="m${+g.mood || 0}" aria-hidden="true"></i><span><b>${esc(g.name)}</b><small>${esc(g.verdict || '')}</small></span></a></li>`).join('')}</ul></div>`;
+}
+// 시안 B 조각
+function rankStrip(){
+  const {rows, asof} = rankRows(10);
+  return `<div class="hm-sec"><span>최신 순위</span><div class="hm-seg" role="group" aria-label="순위 종류"><button type="button" data-rk="mobile" aria-pressed="${rk === 'mobile'}">모바일</button><button type="button" data-rk="pc" aria-pressed="${rk === 'pc'}">PC방</button></div></div>
+  <div class="hm-strip">${rows.map(x => `<a class="hm-rc" href="#briefing"><span class="n">${x[0]}</span><span class="t">${esc(x[1])}</span><span class="g">${esc(x[2])}</span></a>`).join('')}</div><p class="hm-asof" style="margin:0 2px">${esc(asof)} 기준</p>`;
+}
+function feed(){
+  const T = window.gbRoleTop || {}, names = Object.keys(T), a = todayArticle();
+  let list;
+  if (role && T[role]) list = T[role].slice(0, 5);
+  else { list = (W.items || []).filter(x => !a || x.url !== a.url).slice(0, 5); }
+  return `<div class="hm-sec"><span>이번 주 소식</span><a href="#briefing">전체 ›</a></div>
+  <div class="hm-roles" role="group" aria-label="직무">${['전체'].concat(names).map(n => `<button type="button" data-role="${esc(n)}" aria-pressed="${(role || '전체') === n}">${esc(n)}</button>`).join('')}</div>
+  ${!role && a ? `<a class="hm-card hm-hero" href="${esc(a.url)}" target="_blank" rel="noopener"><div class="bar"></div><div class="in hm-art"><p class="src">오늘의 기사 · ${esc(a.src || '')} ${esc(a.date || '')}</p><h4>${esc(plain(a.title))}</h4><p>${esc(first(a.sum))}</p></div></a>` : ''}
+  <div class="hm-feed">${list.map(it => `<a href="${esc(it.url)}" target="_blank" rel="noopener"><span class="tt">${esc(plain(it.title))}</span><span class="mt"><em>${esc(CAT[it.cat] || '')}</em> · ${esc(it.src || '')} ${esc(it.date || '')}</span></a>`).join('')}</div>`;
+}
+function pills(){
+  const n = due(), {near, open} = deadlines(), x = near[0];
+  return `<div class="hm-pills"><a class="hm-pill" href="#cards">오늘 복습 <b>${n}장</b></a><a class="hm-pill" href="#jobs">${x ? `마감 <b>${dday(x.d)}</b> ${esc(x.co)}` : `신입 공고 <b>${open}건</b>`}</a><a class="hm-pill" href="#reaction">커뮤니티 반응</a></div>`;
+}
+function draw(){
+  el.dataset.v = V;
+  el.innerHTML = V === 'b' ? hello() + rankStrip() + pills() + feed() + moodCard()
+                          : hello() + rankCard() + artCard() + roleCard() + tiles() + moodCard();
+}
+el.addEventListener('click', e => {
+  const s = e.target.closest('[data-rk]'); if (s) { rk = s.dataset.rk; draw(); return; }
+  const r = e.target.closest('[data-role]'); if (r) { role = r.dataset.role === '전체' ? null : r.dataset.role; draw(); }
+});
+draw();
+window.addEventListener('gb-study-drawn', draw);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') draw(); });
+window.gbHome = v => { V = v; try { localStorage.setItem('gb-home', v); } catch (_) {} draw(); };
 })();
 </script>
 <script>
