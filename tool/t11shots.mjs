@@ -2,7 +2,7 @@
 import {chromium} from 'playwright';
 import {readFileSync, mkdirSync, appendFileSync} from 'node:fs';
 const html = readFileSync('after.html', 'utf8');
-const browser = await chromium.launch(); mkdirSync('out', {recursive: true});
+const browser = await chromium.launch(); mkdirSync('out', {recursive: true}); appendFileSync('out/t11.txt', 'start\n');
 const ctx = await browser.newContext({viewport: {width: 360, height: 780}, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul', reducedMotion: 'reduce'});
 const page = await ctx.newPage(); await page.clock.setFixedTime(new Date('2026-12-20T09:30:00+09:00'));
 await page.route('https://hyerin-nacho.github.io/game-briefing/**', r => { const u = new URL(r.request().url()); if (u.pathname.endsWith('/') || u.pathname.endsWith('index.html')) return r.fulfill({contentType: 'text/html; charset=utf-8', body: html}); if (u.pathname.endsWith('.woff2') || u.pathname.includes('/icons/') || u.pathname.includes('/data/')) return r.continue(); return r.fulfill({status: 404, body: ''}); });
@@ -25,8 +25,8 @@ await page.evaluate(() => {
 });
 await page.goto(U, {waitUntil: 'networkidle'}); await page.waitForTimeout(700);
 const shot = async n => { await page.waitForTimeout(350); await page.screenshot({path: `out/t11-${n}.png`}); };
-await page.locator('.td').scrollIntoViewIfNeeded(); await page.evaluate(() => { const e = document.querySelector('.hello, .hm-hello, #v-home'); window.scrollTo(0, 0); }); await shot('1home');
-await page.evaluate(() => document.querySelector('a.vault').scrollIntoView({block: 'end'})); await page.evaluate(() => window.scrollBy(0, 40)); await shot('2home2');
+appendFileSync('out/t11.txt', 'td=' + await page.evaluate(() => document.querySelectorAll('.td').length + ' hash=' + location.hash + ' home=' + (document.getElementById('v-home') || {}).hidden) + '\n'); await page.evaluate(() => window.scrollTo(0, 0)); await shot('1home');
+await page.evaluate(() => { const v = document.querySelector('a.vault'); if (v) { v.scrollIntoView({block: 'end'}); window.scrollBy(0, 40); } }); await shot('2home2');
 await page.evaluate(() => { location.hash = '#read'; }); await shot('3reader');
 await page.evaluate(() => { location.hash = '#saved'; }); await shot('4vault-art');
 await page.locator('#vault [data-seg=job]').tap(); await shot('5vault-job');
