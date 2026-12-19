@@ -1,4 +1,4 @@
 before app {"sw":360,"sh":8211,"vis":"v-brief"} errs=
 before pc {"sw":1280,"sh":3905,"vis":"v-brief"} errs=
-after app {"sw":360,"sh":4420,"vis":"v-brief"} errs=
-after pc {"sw":1280,"sh":3334,"vis":"v-brief"} errs=
+after app {"sw":360,"sh":3825,"vis":"v-brief"} errs=
+after pc {"sw":1280,"sh":3130,"vis":"v-brief"} errs=
