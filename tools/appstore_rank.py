@@ -19,9 +19,12 @@ try:
 except Exception as e: print('장르 표 읽기 실패', e)
 def norm(s): return re.sub(r'[\s:()（）\-·]|\(.*?\)', '', s).lower()
 gn = {norm(k): v for k, v in genre.items()}
-def short(name):  # '가십하버: 합성 & 스토리 게임' 같은 부제는 앞부분만
-    base = re.split(r'\s*[:：\-–]\s*', name)[0] if len(name) > 14 else name
-    return re.sub(r'\s*\((?:Roblox|[A-Za-z ]+)\)$', '', base).strip() or name
+GENERIC = re.compile(r'게임|RPG|퍼즐|방치|키우기|&|매치|합성|스토리|전략|시뮬|어드벤처|디펜스|Game|Puzzle', re.I)
+def short(name):  # '가십하버: 합성 & 스토리 게임'처럼 설명만 붙은 부제는 떼고, '와일드 리프트' 같은 진짜 이름은 남김
+    name = re.sub(r'\s*\((?:Roblox|[A-Za-z ]+)\)$', '', name).strip()
+    m = re.match(r'^(.+?)\s*[:：]\s*(.+)$', name)
+    if m and GENERIC.search(m.group(2)) and len(m.group(1)) >= 2: return m.group(1).strip()
+    return name
 lst = []
 for i, e in enumerate(entries, 1):
     full = e['im:name']['label']; name = short(full); pub = e['im:artist']['label']
