@@ -1,4 +1,5 @@
 start
+dbg=undefined,undefined,undefined,0,425726 errs=
 td=0 hash= home=false
 dom=#vault:0,#reader:0,.td:0,a.vault:0,#scrap:0 mode=app hash=#saved
 errs=STEP locator.tap: Timeout 30000ms exceeded. sw=360
