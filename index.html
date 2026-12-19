@@ -18,7 +18,8 @@
 <meta name="description" content="모바일 MMORPG·수집형 RPG 중심의 주간 게임 기사 요약과 모바일 매출·PC방 순위">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-/* Layout: 한 줄 칼럼 리포트 — 헤더 → 최신 순위(모바일 매출 · PC방) → 주차별 브리핑(과제 포인트 + 분류별 기사 목록), 최신 주차가 위 */
+/* Layout: 한 줄 칼럼 리포트 — 헤더 → 최신 순위(모바일 매출 · PC방) → 주차별 브리핑(요약 + 인사이트 + 분류별 기사 목록), 최신 주차가 위 */
+@font-face{font-family:"Pretendard";src:url("PretendardVariable.woff2") format("woff2-variations"),url("PretendardVariable.woff2") format("woff2");font-weight:45 920;font-style:normal;font-display:swap}
 :root{
   --bg:#f6f6f4; --surface:#ffffff; --ink:#141414; --sub:#3d3d3b; --muted:#76766f; --line:#e5e5e0; --soft:#efefeb;
   --accent:#2f56e0; --accent-soft:#e9eefd;
@@ -34,8 +35,6 @@
   --accent:#7d98ff; --accent-soft:#1d2440;
   --c-mmo:#7d98ff; --c-gacha:#ff7b9c; --c-mobile:#3cc7b8; --c-pc:#ac8bff; --c-biz:#eaa83c; color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0}
-img{max-width:100%}
 [hidden]{display:none!important}
 html,body{background:var(--bg)}
 body{color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.6;letter-spacing:-.01em;padding-inline:16px;padding-block:40px 72px;-webkit-font-smoothing:antialiased}
@@ -81,49 +80,16 @@ ol.rl li.hl .n,ol.rl li.hl .k{color:var(--cc);font-weight:700}
 .note{font-size:12px;color:var(--muted);margin:0;line-height:1.55}
 .note a{color:var(--sub)}
 
-/* publisher & upcoming */
-.pubs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--muted)}
-.pubs b{font-weight:700;color:var(--sub);margin-right:2px}
-.pubs span{border:1px solid var(--line);border-radius:999px;padding:1px 9px;color:var(--sub);white-space:nowrap}
-.pubs span em{font-style:normal;font-weight:700;color:var(--ink);margin-left:3px}
-.up{display:flex;flex-direction:column;gap:12px}
-ul.ul{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 18px;columns:2 300px;column-gap:28px}
-ul.ul li{display:grid;grid-template-columns:52px 44px minmax(0,1fr);gap:8px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--soft);font-size:14px;break-inside:avoid}
-ul.ul .d{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
-ul.ul .dd{font-size:11.5px;font-weight:700;color:var(--cc);white-space:nowrap}
-ul.ul a{text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:7px;min-width:0}
-ul.ul a::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--cc);flex:none}
-ul.ul a span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-ul.ul a:hover span{text-decoration:underline;text-underline-offset:3px}
-.point p{margin:0}.point p + p{margin-top:8px}
-.point strong{font-weight:700}
-
-.mh{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px;background:var(--bg)}
-.seg button{font:inherit;font-size:12.5px;font-weight:600;border:0;background:none;color:var(--muted);border-radius:999px;padding:3px 11px;cursor:pointer}
-.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
-
 /* weeks nav */
-.weeknav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;scroll-margin-top:16px}
-.wbtn{font:inherit;font-size:13px;font-weight:700;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;height:36px;padding:0 14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-.wbtn:hover:not(:disabled){border-color:var(--ink)}
-.wbtn:disabled{opacity:.35;cursor:default}
-.wmid{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;text-align:center}
-.wmid b{font-size:13px;font-weight:700;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.wdots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
-.wdots button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer}
-.wdots button[aria-current="true"]{background:var(--ink);width:20px;border-radius:4px}
-@media (max-width:480px){.wbtn .wl{display:none}.wbtn{padding:0 12px}}
-.wnext{display:flex;justify-content:center;padding-top:4px}
-#weeks{touch-action:pan-y}
-@keyframes wIn{from{opacity:0;transform:translateX(var(--dx,0))}to{opacity:1;transform:none}}
-section.week.slide{animation:wIn .28s ease-out}
-@media (prefers-reduced-motion: reduce){section.week.slide{animation:none}}
+.weeknav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.weeknav a{text-decoration:none;color:var(--ink);font-weight:600;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 12px}
+.weeknav a:hover{border-color:var(--ink)}
 
 /* week */
 section.week{display:flex;flex-direction:column;gap:22px;scroll-margin-top:16px}
 .point{background:var(--accent-soft);border-radius:10px;padding:14px 18px;font-size:14.5px;line-height:1.7;color:var(--ink)}
 .point b{display:block;font-size:12.5px;font-weight:700;color:var(--accent);margin-bottom:3px}
+.points{display:flex;flex-direction:column;gap:10px}
 .cat{display:flex;flex-direction:column}
 .cat h3{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--sub);margin:0 0 4px;letter-spacing:.01em}
 .cat h3::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--cc)}
@@ -161,62 +127,2389 @@ ul.items li:last-child{border-bottom:0}
 .digest dd strong{color:var(--ink);font-weight:700;background:linear-gradient(transparent 62%,color-mix(in srgb,var(--cc,var(--accent)) 15%,transparent) 66%);padding:0 1px}
 @media (max-width:480px){.digest .row{grid-template-columns:minmax(0,1fr)}.digest dt{height:auto}}
 
-/* play notes */
-.notes{display:flex;flex-direction:column;gap:16px}
-.nwrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:16px;align-items:start}
-@media (max-width:720px){.nwrap{grid-template-columns:minmax(0,1fr)}}
-.nside,.ned{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
-.nside{display:flex;flex-direction:column;gap:8px}
-.fl{font-size:12.5px;font-weight:700;color:var(--sub)}
-.fl span{color:var(--muted);font-weight:500}
-.pick{display:flex;gap:6px}
-input,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 11px;width:100%;min-width:0;font-size:14px;letter-spacing:-.01em}
-textarea{resize:vertical;line-height:1.6}
-input:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-input::placeholder,textarea::placeholder{color:var(--muted);opacity:.8}
-.btn{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:8px;padding:0 14px;cursor:pointer;white-space:nowrap;height:38px}
-.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line);height:34px;padding:0 12px}
-.btn.ghost:hover{border-color:var(--ink)}
-.btn.danger{color:#d23c3c}
-.lnk{font:inherit;font-size:12.5px;background:none;border:0;padding:0;color:var(--sub);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.hint{margin:0;font-size:12px;color:var(--muted)}
-.nlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-.nlist li button{width:100%;text-align:left;font:inherit;background:none;border:0;border-top:1px solid var(--soft);padding:9px 2px;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;color:var(--ink)}
-.nlist li:first-child button{border-top:0}
-.nlist li button[aria-current="true"] .nn{color:var(--accent)}
-.nlist .nn{font-size:14px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.nlist .ns{font-size:12px;color:#e0a100;letter-spacing:1px}
-.nlist .nd{grid-column:1/-1;font-size:11.5px;color:var(--muted)}
-.nlist .none{font-size:12.5px;color:var(--muted);padding:6px 0}
-.bk{display:flex;flex-wrap:wrap;gap:6px 12px;border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
-.ned{display:flex;flex-direction:column}
-.empty{display:flex;flex-direction:column;gap:4px;align-items:center;text-align:center;padding:48px 16px;color:var(--muted);font-size:13.5px}
-.empty b{color:var(--sub);font-size:15px}
-#noteForm{display:flex;flex-direction:column;gap:14px}
-.nh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--line)}
-.nh h3{margin:0;font-size:20px;font-weight:750;letter-spacing:-.03em}
-.sm{font-size:12.5px;color:var(--muted)}
-.stars{display:flex;gap:2px}
-.stars button{font:inherit;background:none;border:0;padding:2px;cursor:pointer;line-height:0;color:var(--line)}
-.stars button.on{color:#f0b400}
-.stars svg{width:24px;height:24px;fill:currentColor}
-.f{display:flex;flex-direction:column;gap:6px;min-width:0}
-.f > span{font-size:12.5px;font-weight:700;color:var(--sub)}
-.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media (max-width:520px){.g2{grid-template-columns:minmax(0,1fr)}}
-.nf{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px}
-.acts{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.confirm{font-size:12.5px;color:var(--sub);display:inline-flex;gap:8px;align-items:center}
-ol.rl li.gm{cursor:pointer;border-radius:4px}
-ol.rl li.gm:hover .g{text-decoration:underline;text-underline-offset:3px}
-ol.rl li.has .g::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#f0b400;margin-left:6px;vertical-align:2px}
-.ntoast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,10px);opacity:0;background:var(--ink);color:var(--bg);font-size:13px;font-weight:700;padding:9px 16px;border-radius:999px;transition:opacity .2s,transform .3s;pointer-events:none;z-index:30}
-.ntoast.on{opacity:1;transform:translate(-50%,0)}
+/* views: 주간 브리핑 | 커뮤니티 반응 */
+.views{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-top:-18px}
+.views button{appearance:none;background:none;border:0;border-bottom:2.5px solid transparent;margin-bottom:-1px;padding:10px 14px 9px;font:inherit;font-size:15px;font-weight:650;color:var(--muted);cursor:pointer;letter-spacing:-.02em}
+.views button:hover{color:var(--ink)}
+.views button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.view{display:flex;flex-direction:column;gap:44px}
+/* reaction */
+.rx{display:flex;flex-direction:column;gap:18px;scroll-margin-top:16px}
+.rx-top{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between}
+.gtabs{display:flex;flex-wrap:wrap;gap:8px}
+.gtabs button{appearance:none;font:inherit;font-size:13.5px;font-weight:650;color:var(--ink);border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;cursor:pointer;display:inline-flex;gap:7px;align-items:baseline}
+.gtabs button small{font-size:11.5px;font-weight:500;color:var(--muted)}
+.gtabs button:hover{border-color:var(--ink)}
+.gtabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.gtabs button[aria-selected="true"] small{color:var(--bg);opacity:.75}
+.rx-wk{font-size:13px;color:var(--muted);display:inline-flex;gap:8px;align-items:center}
+.rx-wk select{font:inherit;font-size:13px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+.rcd{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.rcd h3.sec{margin:0;font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.01em}
+.rx .mt{margin:0;font-size:12.5px;color:var(--muted);line-height:1.55}
+.verdict h3{margin:0;font-size:19px;font-weight:720;letter-spacing:-.03em;line-height:1.45}
+.mood{display:flex;flex-direction:column;gap:6px;margin-top:2px}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.scale span{height:8px;border-radius:3px;background:var(--soft)}
+.scale span.on{background:var(--c-gacha)}
+.scale span.on.calm{background:var(--c-mobile)}
+.scalelab{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted)}
+.moodtxt{font-size:14px;font-weight:700}
+.issues{display:flex;flex-direction:column}
+.issue{display:grid;grid-template-columns:26px minmax(0,1fr);gap:4px 12px;padding:12px 0;border-top:1px solid var(--soft)}
+.issue:first-child{border-top:0;padding-top:2px}
+.issue .num{font-weight:750;color:var(--accent);font-size:15px;font-variant-numeric:tabular-nums}
+.issue h4{margin:0;font-size:15.5px;font-weight:680;line-height:1.45}
+.issue p{margin:3px 0 0;font-size:14px;color:var(--sub);line-height:1.65}
+.issue .src,.rx .src{font-size:12px;color:var(--muted)}
+.issue .src a,.rx a.src{color:var(--sub)}
+.rx-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+@media (min-width:720px){.rx-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+ul.posts,ol.tl,ul.miss,ul.acc{list-style:none;margin:0;padding:0}
+ul.posts li{padding:10px 0;border-top:1px solid var(--soft)}
+ul.posts li:first-child{border-top:0;padding-top:0}
+ul.posts a{font-size:14.5px;font-weight:620;text-decoration:none;color:var(--ink);line-height:1.5}
+ul.posts a:hover{text-decoration:underline;text-underline-offset:3px}
+.pt{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;border-radius:4px;padding:0 5px;vertical-align:1px;border:1px solid currentColor}
+.pt.pos{color:var(--c-mobile)}.pt.neg{color:var(--c-gacha)}.pt.mix{color:var(--c-biz)}
+ol.tl li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--soft);font-size:14px;line-height:1.6;color:var(--sub)}
+ol.tl li:first-child{border-top:0;padding-top:0}
+ol.tl .d{font-size:12.5px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;padding-top:1px}
+ol.tl .d.plan{color:var(--accent)}
+ol.tl p{margin:0}
+ul.miss li{position:relative;padding:4px 0 4px 14px;font-size:13.5px;color:var(--sub);line-height:1.6}
+ul.miss li::before{content:"";position:absolute;left:2px;top:.85em;width:5px;height:5px;border-radius:50%;background:var(--muted)}
+ul.acc li{display:grid;grid-template-columns:150px 64px minmax(0,1fr);gap:4px 12px;padding:9px 0;border-top:1px solid var(--soft);font-size:13.5px;line-height:1.55;color:var(--sub)}
+ul.acc li:first-child{border-top:0;padding-top:0}
+ul.acc b{color:var(--ink);font-weight:650}
+.st{font-size:12px;font-weight:700}
+.st.y{color:var(--c-mobile)}.st.p{color:var(--c-biz)}.st.n{color:var(--c-gacha)}
+@media (max-width:560px){ul.acc li{grid-template-columns:minmax(0,1fr) auto}ul.acc li span:last-child{grid-column:1/-1}}
+
+/* 주차 넘기기 */
+section.week[hidden]{display:none}
+.wpager{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.wpager button{appearance:none;font:inherit;font-size:13.5px;font-weight:650;color:var(--ink);border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;cursor:pointer;white-space:nowrap}
+.wpager button:hover:not(:disabled){border-color:var(--ink)}
+.wpager button:disabled{opacity:.35;cursor:default}
+.wpos{font-size:13px;font-weight:650;color:var(--muted);text-align:center}
+.weeknav a[aria-current="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+/* 나쵸 해설 */
+.kong{display:block;overflow:visible}
+.kong-hi{display:flex;gap:16px;align-items:flex-end}
+.kong-hi .kong{width:132px;height:77px;flex:none}
+.kong .nk{stroke:var(--ink)}
+.kong-hi:empty{display:none}
+.bub{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:13px 17px;font-size:14.5px;line-height:1.7;color:var(--sub)}
+.bub::before{content:"";position:absolute;left:-7px;bottom:22px;width:12px;height:12px;background:var(--surface);border-left:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
+.lens h3{margin:0;font-size:17px;font-weight:700;line-height:1.45;letter-spacing:-.02em}
+.lens .sum{margin:0;font-size:14.5px;line-height:1.7;color:var(--sub)}
+.says{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.say{display:flex;gap:10px;align-items:flex-start}
+.say .kong{width:76px;height:44px;flex:none;margin-top:2px}
+.say .bub{flex:1;min-width:0;background:var(--soft);border-color:var(--soft);padding:11px 15px;font-size:14px}
+.say .bub::before{top:18px;bottom:auto;background:var(--soft);border-color:var(--soft)}
+.lb{display:inline-block;font-size:12px;font-weight:700;color:var(--cc);border:1px solid var(--cc);border-radius:999px;padding:0 8px;margin-right:7px;line-height:1.6;vertical-align:1px}
+.lb.biz{--cc:var(--c-biz)}.lb.mkt{--cc:var(--c-gacha)}.lb.ops{--cc:var(--c-mmo)}
+.lens a.gl{align-self:flex-start;font-size:13px;font-weight:650;color:var(--accent);text-decoration:none}
+.lens a.gl:hover{text-decoration:underline;text-underline-offset:3px}
+/* search */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.find{display:flex;gap:8px}
+.find input{flex:1;min-width:0;font:inherit;font-size:15px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.find input:focus{outline:2px solid var(--ink);outline-offset:1px}
+.find button{appearance:none;font:inherit;font-size:14px;font-weight:650;color:var(--bg);background:var(--ink);border:0;border-radius:10px;padding:0 18px;cursor:pointer}
+#rxFind:empty{display:none}
+.found{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px;display:flex;flex-direction:column;gap:10px}
+.found h3{margin:0;font-size:16px;font-weight:700;letter-spacing:-.02em}
+.found .lk{display:flex;flex-wrap:wrap;gap:8px}
+.found .lk a,.found .lk button{appearance:none;font:inherit;font-size:13.5px;font-weight:650;color:var(--ink);border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;cursor:pointer;text-decoration:none}
+.found .lk a:hover,.found .lk button:hover{border-color:var(--ink)}
+.found ul{list-style:none;margin:0;padding:0}
+.found li{padding:7px 0;border-top:1px solid var(--soft);font-size:14px;line-height:1.55}
+.found li:first-child{border-top:0}
+.found li a{color:var(--ink);font-weight:600;text-decoration:none}
+.found li a:hover{text-decoration:underline;text-underline-offset:3px}
+.found li small{color:var(--muted);margin-right:6px;font-variant-numeric:tabular-nums}
+/* analysis */
+dl.ins{margin:0;display:flex;flex-direction:column}
+dl.ins div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 14px;padding:11px 0;border-top:1px solid var(--soft)}
+dl.ins div:first-child{border-top:0}
+dl.ins dt{font-size:13px;font-weight:700;color:var(--accent)}
+dl.ins dd{margin:0;font-size:14.5px;line-height:1.7;color:var(--sub)}
+@media (max-width:480px){dl.ins div{grid-template-columns:minmax(0,1fr)}}
+ol.mv{list-style:none;margin:0;padding:0}
+ol.mv li{display:grid;grid-template-columns:28px 46px minmax(0,1fr);gap:2px 8px;padding:8px 0;border-top:1px solid var(--soft);font-size:14px;line-height:1.5}
+ol.mv li:first-child{border-top:0;padding-top:0}
+ol.mv .n{font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+ol.mv .c{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+ol.mv .c.up{color:#e0473e}ol.mv .c.dn{color:#2f7be0}ol.mv .c.nw{color:var(--accent)}
+ol.mv b{font-weight:650;color:var(--ink)}
+ol.mv p{grid-column:3;margin:0;font-size:13px;color:var(--sub)}
+ol.mv p a{color:var(--muted);font-size:12px}
+.tblwrap{overflow-x:auto;padding:8px 20px}
+table.bm{width:100%;border-collapse:collapse;font-size:14px;line-height:1.55;min-width:560px}
+table.bm th{text-align:left;font-size:12px;font-weight:700;color:var(--muted);padding:8px 10px 8px 0;border-bottom:1px solid var(--line)}
+table.bm td{padding:9px 10px 9px 0;border-top:1px solid var(--soft);vertical-align:top;color:var(--sub)}
+table.bm td:first-child{color:var(--ink);font-weight:650;white-space:nowrap}
+table.bm td:nth-child(2){white-space:nowrap;font-variant-numeric:tabular-nums}
+table.bm td:nth-child(3){white-space:nowrap}
+table.bm a{color:var(--muted);font-size:12px;margin-left:4px}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media (min-width:720px){.cmp{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.cmp h4{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--muted)}
+.cmp ul{list-style:none;margin:0;padding:0}
+.cmp li{padding:6px 0;border-top:1px solid var(--soft);font-size:14px;line-height:1.55}
+.cmp li:first-child{border-top:0}
+.cmp li a{color:var(--ink);text-decoration:none}
+.cmp li a:hover{text-decoration:underline;text-underline-offset:3px}
+ol.cal{list-style:none;margin:0;padding:0}
+ol.cal li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--soft);font-size:14px;line-height:1.55}
+ol.cal li:first-child{border-top:0;padding-top:0}
+ol.cal .d{font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink);display:flex;align-items:center;gap:7px;font-size:13px}
+ol.cal .d::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--cc,var(--muted));flex:none}
+ol.cal a{color:var(--ink);text-decoration:none}
+ol.cal a:hover{text-decoration:underline;text-underline-offset:3px}
+details.past{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+details.past summary{cursor:pointer;font-size:13px;font-weight:650;color:var(--muted)}
+details.past ol.cal{margin-top:10px;opacity:.75}
+/* 주간 분석 바로 가기 */
+.annav{display:flex;flex-wrap:wrap;gap:6px}
+.annav a{font-size:13px;font-weight:650;color:var(--sub);border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;text-decoration:none}
+.annav a:hover{border-color:var(--ink);color:var(--ink)}
+#v-anal h2[id]{scroll-margin-top:16px}
+/* 지표 노트 */
+.terms-all{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
+.terms-all:empty{display:none}
+.terms-all a{font-weight:650;color:var(--ink);background:var(--soft);border-radius:999px;padding:4px 11px;text-decoration:none}
+.terms-all a:hover{text-decoration:underline;text-underline-offset:3px}
+.tnote{border:1px dashed var(--line);border-radius:12px;padding:12px 16px;display:flex;flex-direction:column;gap:10px}
+.tnote h4{margin:0;font-size:13px;font-weight:700;color:var(--accent)}
+.tnote dl{margin:0;display:flex;flex-direction:column;gap:10px}
+.tnote dt{font-size:14.5px;font-weight:700;color:var(--ink)}
+.tnote dt small{font-weight:500;color:var(--muted);margin-left:6px;font-size:12px}
+.tnote dd{margin:3px 0 0;font-size:14px;line-height:1.65;color:var(--sub)}
+.tnote dd b{font-weight:650;color:var(--ink)}
+/* 신작·사전예약 */
+ol.lch{list-style:none;margin:0;padding:0}
+ol.lch li{padding:10px 0;border-top:1px solid var(--soft);display:flex;flex-direction:column;gap:3px}
+ol.lch li:first-child{border-top:0;padding-top:0}
+ol.lch .top{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+ol.lch .d{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+ol.lch b{font-size:15px;font-weight:700;color:var(--ink)}
+ol.lch .meta{font-size:12.5px;color:var(--muted)}
+ol.lch p{margin:0;font-size:13.5px;line-height:1.6;color:var(--sub)}
+ol.lch .src a{font-size:12px;color:var(--muted)}
+.bd{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 8px;line-height:1.6;white-space:nowrap;background:var(--soft);color:var(--sub)}
+.bd.on{background:var(--accent);color:var(--bg)}
+details.past ol.lch{margin-top:10px}
+/* 게임 비교 */
+.vs{overflow-x:auto}
+table.vst{width:100%;border-collapse:collapse;font-size:14px;line-height:1.6;min-width:560px;table-layout:fixed}
+table.vst th,table.vst td{padding:10px 12px 10px 0;border-top:1px solid var(--soft);vertical-align:top;text-align:left}
+table.vst thead th{border-top:0;font-size:15px;font-weight:700;color:var(--ink)}
+table.vst thead th small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+table.vst tbody th{font-size:12.5px;font-weight:700;color:var(--muted);width:104px}
+table.vst td{color:var(--sub)}
+table.vst td a{font-size:12px;color:var(--muted);margin-left:4px}
+table.vst td a.gl{margin:0;font-size:12.5px;font-weight:650;color:var(--accent);text-decoration:none}
+/* 관심 회사 */
+.cos{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media (min-width:720px){.cos{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.co{display:flex;flex-direction:column;gap:10px}
+.co .hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.co h3{margin:0;font-size:17px;font-weight:700;letter-spacing:-.02em}
+.co .cnt{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.co .cnt a{color:var(--muted)}
+.co h4{margin:0;font-size:12.5px;font-weight:700;color:var(--muted)}
+.co ul{list-style:none;margin:0;padding:0}
+.co li{padding:6px 0;border-top:1px solid var(--soft);font-size:14px;line-height:1.55}
+.co li:first-child{border-top:0}
+.co li a{color:var(--ink);font-weight:600;text-decoration:none}
+.co li a:hover{text-decoration:underline;text-underline-offset:3px}
+.co li small{display:block;color:var(--muted);font-size:12.5px}
+.co .none{font-size:13.5px;color:var(--muted)}
+.co .nt{margin:0;font-size:13.5px;line-height:1.6;color:var(--sub)}
+#anCoNow h3{margin:0 0 6px;font-size:15px;font-weight:700}
+#anCoNow:empty{display:none}
+/* 탭 5개 */
+.views button{white-space:nowrap;flex:none}
+@media (max-width:560px){.views{overflow-x:auto;scrollbar-width:none;margin-left:-4px;margin-right:-4px}.views::-webkit-scrollbar{display:none}.views button{padding:10px 10px 9px;font-size:14px;margin-bottom:0}}
+#v-jobs h2[id],#v-terms h2[id]{scroll-margin-top:16px}
+/* 이슈 용어 태그 */
+.ttags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--muted)}
+.ttags a{font-size:13px;font-weight:650;color:var(--accent);border:1px solid var(--line);border-radius:999px;padding:3px 10px;text-decoration:none}
+.ttags a:hover{border-color:var(--accent)}
+/* 채용 */
+ul.jnow{list-style:none;margin:0;padding:0}
+ul.jnow li{padding:10px 0;border-top:1px solid var(--soft);display:flex;gap:10px;align-items:baseline}
+ul.jnow li:first-child{border-top:0;padding-top:0}
+ul.jnow .due{flex:none;min-width:74px;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--muted)}
+ul.jnow .due.soon{color:var(--accent)}
+ul.jnow a{color:var(--ink);font-weight:650;text-decoration:none;font-size:15px}
+ul.jnow a:hover{text-decoration:underline;text-underline-offset:3px}
+ul.jnow small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+/* 지표 노트 탭 */
+article.term{display:flex;flex-direction:column;gap:8px;scroll-margin-top:16px}
+article.term h3{margin:0;font-size:18px;font-weight:700;letter-spacing:-.02em}
+article.term h3 small{font-size:12.5px;font-weight:500;color:var(--muted);margin-left:8px}
+article.term .def{margin:0;font-size:14.5px;line-height:1.7;color:var(--sub)}
+article.term ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--soft)}
+article.term li{padding:9px 0 0;font-size:14px;line-height:1.65;color:var(--sub)}
+article.term li .wh{display:block;font-size:12.5px;font-weight:700;color:var(--muted)}
+article.term li .wh a{color:var(--accent);font-weight:650;text-decoration:none;margin-left:6px}
+article.term.hit{outline:2px solid var(--accent);outline-offset:2px}
+#tmIdx a{background:var(--soft)}
+/* 주간 분석 줄이기 */
+.oneline{margin:0;font-size:16px;line-height:1.7;color:var(--ink);font-weight:600}
+.lens.c3{gap:10px}
+.lens.c3 .says{gap:8px}
+.lens.c3 .say .bub{padding:9px 13px;font-size:14px;line-height:1.6}
+.lens .lh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.lens details.more summary{font-size:13px;font-weight:650;color:var(--muted);cursor:pointer}
+.lens details.more[open]{display:flex;flex-direction:column;gap:10px}
+.lens details.more .sum{margin-top:8px}
+.folds{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
+details.fold{border-top:1px solid var(--line)}
+details.fold:first-child{border-top:0}
+details.fold > summary{list-style:none;display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:14px 18px;cursor:pointer}
+details.fold > summary::-webkit-details-marker{display:none}
+details.fold > summary b{font-size:15px;font-weight:700;color:var(--ink)}
+details.fold > summary b::before{content:"+";display:inline-block;width:18px;color:var(--muted);font-weight:600}
+details.fold[open] > summary b::before{content:"−"}
+details.fold > summary span{font-size:12.5px;color:var(--muted);text-align:right}
+.fbody{padding:4px 18px 18px;display:flex;flex-direction:column;gap:14px;background:var(--bg)}
+/* 외우기 카드 */
+#tmCards[hidden]{display:none!important}
+.fcnum{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline}
+.fcnum b{font-size:26px;font-weight:750;letter-spacing:-.03em;color:var(--ink)}
+.fcnum span{font-size:13px;color:var(--muted)}
+#fcStart{appearance:none;font:inherit;font-size:14px;font-weight:700;color:var(--bg);background:var(--ink);border:0;border-radius:10px;padding:9px 18px;cursor:pointer}
+.fc{display:flex;flex-direction:column;gap:12px}
+.fc .qn{margin:0;font-size:12.5px;font-weight:700;color:var(--muted);display:flex;justify-content:space-between}
+.fc .face{appearance:none;width:100%;min-height:190px;font:inherit;text-align:center;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:22px 18px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--ink)}
+.fc .face .w{font-size:28px;font-weight:750;letter-spacing:-.03em;line-height:1.3}
+.fc .face .en{font-size:13.5px;color:var(--muted)}
+.fc .face .hint{font-size:12px;color:var(--muted);margin-top:6px}
+.fc .back{text-align:left;align-items:stretch;justify-content:flex-start;cursor:default;background:var(--surface)}
+.fc .back h3{margin:0;font-size:20px;font-weight:750;letter-spacing:-.02em}
+.fc .back h3 small{font-size:12.5px;font-weight:500;color:var(--muted);margin-left:8px}
+.fc .back dl{margin:0;display:flex;flex-direction:column;gap:10px}
+.fc .back dt{font-size:12px;font-weight:700;color:var(--muted)}
+.fc .back dd{margin:2px 0 0;font-size:14.5px;line-height:1.65;color:var(--sub)}
+.fc .back dd.tip{color:var(--ink);font-weight:600}
+.fc .back dd.fx{font-variant-numeric:tabular-nums;background:var(--soft);border-radius:8px;padding:6px 10px;color:var(--ink)}
+.fc .back a{color:var(--accent);font-weight:650;text-decoration:none;font-size:13px}
+.fc .rate{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fc .rate button{appearance:none;font:inherit;font-size:15px;font-weight:700;border-radius:12px;padding:12px 10px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.fc .rate button.know{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fc .rate small{display:block;font-size:11.5px;font-weight:500;opacity:.75;margin-top:2px}
+article.term .tip{margin:0;font-size:14px;font-weight:600;color:var(--ink)}
+article.term .fx{margin:0;font-size:13.5px;background:var(--soft);border-radius:8px;padding:6px 10px;color:var(--ink);align-self:flex-start}
+/* 퀴즈 */
+.tmode{display:inline-flex;gap:4px;background:var(--soft);border-radius:999px;padding:3px;align-self:flex-start}
+.tmode button{appearance:none;border:0;background:none;font:inherit;font-size:13.5px;font-weight:650;color:var(--muted);padding:6px 14px;border-radius:999px;cursor:pointer}
+.tmode button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+#tmQuiz[hidden],#tmListWrap[hidden]{display:none!important}
+.qzset{display:flex;flex-direction:column;gap:12px}
+.qzsc{display:flex;flex-wrap:wrap;gap:6px}
+.qzsc button{appearance:none;font:inherit;font-size:13.5px;font-weight:650;color:var(--sub);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 13px;cursor:pointer}
+.qzsc button[aria-pressed="true"]{border-color:var(--ink);color:var(--ink);background:var(--soft)}
+.qzsc button:disabled{opacity:.45;cursor:default}
+.qzgo{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.qz button.pri,#qzStart{appearance:none;font:inherit;font-size:14px;font-weight:700;color:var(--bg);background:var(--ink);border:0;border-radius:10px;padding:9px 18px;cursor:pointer}
+.qz{display:flex;flex-direction:column;gap:12px}
+.qz .qn{margin:0;font-size:12.5px;font-weight:700;color:var(--muted)}
+.qz h3{margin:0;font-size:17px;line-height:1.5;font-weight:700;letter-spacing:-.02em}
+.qz .ctx{margin:0;font-size:14.5px;line-height:1.7;color:var(--sub);background:var(--soft);border-radius:10px;padding:10px 14px}
+.qz ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.qz ol button{appearance:none;width:100%;text-align:left;font:inherit;font-size:14.5px;line-height:1.55;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.qz ol button:hover:not(:disabled){border-color:var(--ink)}
+.qz ol button:disabled{cursor:default}
+.qz ol button.ok{border-color:var(--accent);background:var(--soft);font-weight:650}
+.qz ol button.no{border-style:dashed;color:var(--muted);text-decoration:line-through}
+.qz .fb{display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.7;color:var(--sub)}
+.qz .fb b{color:var(--ink)}
+.qz .fb .res{font-size:15px;font-weight:700;color:var(--ink)}
+.qz .fb a{color:var(--accent);font-weight:650;text-decoration:none}
+.qz .end{font-size:16px;font-weight:700;margin:0}
+/* 주간 분석 달력 + 색 표시 */
+:root{--c-new:var(--c-mobile);--c-upd:var(--c-pc);--c-iss:#e0473e;--c-job:var(--c-biz)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--c-iss:#ff6b62}}
+:root[data-theme="dark"]{--c-iss:#ff6b62}
+.k-new{--cc:var(--c-new)}.k-upd{--cc:var(--c-upd)}.k-iss{--cc:var(--c-iss)}.k-job{--cc:var(--c-job)}
+.hl{color:var(--ink);font-weight:700;background:linear-gradient(transparent 60%,color-mix(in srgb,var(--cc,var(--accent)) 22%,transparent) 62%);padding:0 1px}
+.mcal{gap:12px;padding:14px 14px 12px}
+.mc-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mc-top b{font-size:18px;font-weight:750;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.mc-nav{appearance:none;font:inherit;font-size:14px;width:40px;height:36px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;cursor:pointer}
+.mc-nav:hover{border-color:var(--ink)}.mc-nav:disabled{opacity:.3;cursor:default;border-color:var(--line)}
+.mc-legend{display:flex;flex-wrap:wrap;gap:6px}
+.mc-legend button{appearance:none;font:inherit;font-size:12.5px;font-weight:650;color:var(--sub);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 8px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.mc-legend button::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--cc)}
+.mc-legend button[aria-pressed="false"]{opacity:.45;text-decoration:line-through}
+.mc-legend button small{font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+.mc-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;touch-action:pan-y}
+.mc-grid .wd{font-size:11.5px;font-weight:650;color:var(--muted);text-align:center;padding:2px 0}
+.mc-grid .wd.su{color:var(--c-iss)}
+.mc-cell{appearance:none;font:inherit;text-align:left;min-width:0;min-height:74px;background:var(--bg);border:1px solid transparent;border-radius:8px;padding:4px 5px;display:flex;flex-direction:column;gap:2px;cursor:pointer;color:var(--ink)}
+.mc-cell.out{visibility:hidden}
+.mc-cell .n{font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.3}
+.mc-cell.su .n{color:var(--c-iss)}
+.mc-cell.wk{background:var(--accent-soft)}
+.mc-cell.today .n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg)}
+.mc-cell:hover{border-color:var(--line)}
+.mc-cell[aria-pressed="true"]{border-color:var(--ink);background:var(--surface)}
+.mc-cell .lbl{display:block;font-size:11px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:2.5px solid var(--cc);padding-left:4px;color:var(--sub)}
+.mc-cell .more{font-size:10.5px;color:var(--muted)}
+.mc-cell .dots{display:none;gap:3px;flex-wrap:wrap}
+.mc-cell .dots i{width:6px;height:6px;border-radius:50%;background:var(--cc)}
+@media (max-width:560px){.mcal{padding:12px 8px 10px}.mc-cell{min-height:50px;padding:3px;align-items:center}.mc-cell .lbl,.mc-cell .more{display:none}.mc-cell .dots{display:flex;justify-content:center}}
+.mc-foot{margin:0}
+.mc-day{gap:10px}
+.mc-day h3{margin:0;font-size:16px;font-weight:700}
+.mc-day h3 small{font-size:12.5px;font-weight:500;color:var(--muted);margin-left:6px}
+ul.mcl{list-style:none;margin:0;padding:0}
+ul.mcl li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;padding:10px 0;border-top:1px solid var(--soft)}
+ul.mcl li:first-child{border-top:0;padding-top:2px}
+ul.mcl .kb{grid-row:span 2;align-self:start;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--cc);white-space:nowrap;padding-top:2px}
+ul.mcl .kb::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--cc)}
+ul.mcl .t{font-size:14.5px;font-weight:650;line-height:1.5;color:var(--ink)}
+ul.mcl .t small{font-weight:500;color:var(--muted);margin-left:6px;font-size:12.5px}
+ul.mcl .x{font-size:13px;color:var(--sub);line-height:1.6}
+ul.mcl .x a{color:var(--accent);text-decoration:none;font-weight:650;margin-right:10px;white-space:nowrap}
+ul.mcl .x a:hover{text-decoration:underline;text-underline-offset:3px}
+.mc-day .up{font-size:12.5px;font-weight:700;color:var(--muted);margin:4px 0 0}
+.lens .ik{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:12.5px;font-weight:700;color:var(--cc)}
+.lens .ik::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--cc)}
+.lens .ik span{color:var(--muted);font-weight:600}
+.lens.c3{border-left:3px solid var(--cc)}
+.lens.c3 .bub .row{display:block}
+.lens.c3 .bub .row + .row{margin-top:5px}
 footer{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;line-height:1.6}
 @media (max-width:480px){ul.items li{grid-template-columns:minmax(0,1fr)}.meta{display:flex;gap:8px}.meta b{display:inline}body{padding-block:28px 56px}}
+
+/* v-refs: 참고 사이트 반영 (SteamDB 장르 필터 · View on Game 그 외 소식 · OpenCritic 한눈에) */
+.rfil{display:flex;flex-wrap:wrap;gap:6px;margin-top:-2px}
+.rfil button{appearance:none;font:inherit;font-size:12.5px;font-weight:600;color:var(--sub);background:transparent;border:1px solid var(--line);border-radius:999px;padding:3px 10px;cursor:pointer;display:inline-flex;gap:5px;align-items:baseline}
+.rfil button span{font-size:11px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+.rfil button.c-mmo,.rfil button.c-gacha{color:var(--cc)}
+.rfil button:hover{border-color:var(--ink)}
+.rfil button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.rfil button[aria-pressed="true"] span{color:var(--bg);opacity:.7}
+.rmore{appearance:none;font:inherit;font-size:13px;font-weight:650;color:var(--sub);background:var(--soft);border:0;border-radius:8px;padding:8px 12px;cursor:pointer;align-self:flex-start}
+.rmore:hover{color:var(--ink)}
+.etc{margin-top:2px;padding:10px 0 2px;border-top:1px dashed var(--line)}
+.etc .eh{display:block;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.02em;margin-bottom:2px}
+.etc ul{list-style:none;margin:0;padding:0}
+.etc li{border-bottom:1px solid var(--soft)}
+.etc li:last-child{border-bottom:0}
+.etc summary{list-style:none;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:8px 0;cursor:pointer;font-size:14px}
+.etc summary::-webkit-details-marker{display:none}
+.etc summary::after{content:"요약";font-size:11.5px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 8px}
+.etc details[open] summary::after{content:"접기"}
+.etc .em{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.etc .et{font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.etc details[open] .et{white-space:normal}
+.etc .sum{margin:0 0 10px 54px;font-size:14px;color:var(--sub)}
+.etc .ti2{font-size:12.5px;font-weight:650;color:var(--accent);text-decoration:none;white-space:nowrap}
+.etc .ti2:hover{text-decoration:underline}
+@media (max-width:480px){.etc summary{grid-template-columns:38px minmax(0,1fr) auto}.etc .sum{margin-left:0}}
+.gwrap{display:flex;flex-direction:column;gap:8px;min-width:0}
+.gleg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.gleg span{display:inline-flex;align-items:center;gap:6px}
+i.md{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none;align-self:center;background:var(--muted)}
+i.md.bad{background:#e0473e}
+i.md.mix{background:var(--c-biz)}
+i.md.calm{background:var(--c-mobile)}
+.gtabs button[aria-selected="true"] i.md{box-shadow:0 0 0 2px var(--bg)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* 모바일 매출: 구글플레이·앱스토어 전환, 퍼블리셔별 게임 수 */
+.mh{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px;background:var(--bg)}
+.seg button{font:inherit;font-size:12.5px;font-weight:600;border:0;background:none;color:var(--muted);border-radius:999px;padding:3px 11px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.pubs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--muted)}
+.pubs b{font-weight:700;color:var(--sub);margin-right:2px}
+.pubs span{border:1px solid var(--line);border-radius:999px;padding:1px 9px;color:var(--sub);white-space:nowrap}
+.pubs span em{font-style:normal;font-weight:700;color:var(--ink);margin-left:3px}
 </style>
 </head>
 <body>
+
+<!-- 커뮤니티 반응 데이터: 주간 브리핑 업데이트(briefing-data)와 별개입니다. 이 블록은 지우지 않습니다 -->
+<script type="application/json" id="reaction-data">
+{
+ "access": [
+  [
+   "인벤 게시판",
+   "y",
+   "읽음",
+   "리니지M, 리니지 클래식, 패스 오브 엑자일 2, LoL 게시판의 글과 추천글을 읽었습니다."
+  ],
+  [
+   "디시인사이드 갤러리",
+   "p",
+   "저장본",
+   "도깨비의세계(12.08), 리니지M(12.10), 템빨(11.30·12.10), 니케(12.11), 에픽세븐(12.09·12.11), 제우스(12.13–12.14) 갤러리의 저장본을 읽었습니다."
+  ],
+  [
+   "루리웹",
+   "y",
+   "읽음",
+   "LoL 패치 노트 번역 글을 읽었습니다."
+  ],
+  [
+   "게임 기사",
+   "y",
+   "읽음",
+   "인벤 웹진, 게임메카, 게임뷰, 플레이포럼, 비즈워치 등에서 업데이트 날짜와 운영사 발표를 확인했습니다."
+  ]
+ ],
+ "method": "이슈는 그 주 글 제목, 추천·조회·댓글 수, 관련 기사에서 많이 나온 주제를 골랐습니다. 분위기 눈금은 그 글들을 읽고 제가 판단한 것이며 측정값이 아닙니다. 게임은 모바일·PC방 상위의 MMORPG·수집형, 최근 2주 브리핑 기사 2건 이상, 그 주 신작 순으로 골랐습니다. 순위는 주간 게임 브리핑 기준입니다(모바일 모바일인덱스 12.14, PC방 게임트릭스 12.12).",
+ "weeks": [
+  {
+   "id": "2026-12w2",
+   "label": "12월 2주차 (12.07–12.13)",
+   "games": [
+    {
+     "id": "dokkaebi",
+     "name": "도깨비의세계",
+     "rank": "모바일 1위",
+     "genre": "MMORPG · 카카오게임즈/슈퍼캣",
+     "why": "모바일 순위 1위이고, 출시 두 달 만에 운영 소통이 매주 이슈가 되는 게임입니다.",
+     "verdict": "매출 1위를 되찾은 건 반기지만, 신규 서버 보상과 성장 구조 불만이 공식 라이브 방송 채팅까지 번졌습니다.",
+     "mood": 4,
+     "moodText": "엇갈림, 불만 쪽",
+     "issues": [
+      {
+       "t": "신규 서버 보상이 공평하지 않다는 불만",
+       "d": "12월 8일 라이브 방송 채팅에 이세·유이 서버 보상 형평성 비판이 몰렸고, 사업실장이 \"요즘 분위기가 삭막해 헛소리도 못 한다\"고 말할 정도였습니다.",
+       "s": [
+        [
+         "내외경제TV 12.09",
+         "https://www.nbntv.co.kr/news/articleView.html?idxno=4028647"
+        ]
+       ]
+      },
+      {
+       "t": "성장 구조와 할 거리 부족",
+       "d": "커뮤니티와 스트리머가 꼽은 3대 불만은 스탯을 올리는 이유가 불분명한 점, 도술 조합이 몇 개로 굳은 점, 할 콘텐츠가 적은 점입니다. 갤러리에서도 무기 돌파 비용과 특별도술·일반도술 덱 비교 글이 많았습니다.",
+       "s": [
+        [
+         "내외경제TV 12.09",
+         "https://www.nbntv.co.kr/news/articleView.html?idxno=4028647"
+        ],
+        [
+         "디시 갤러리 저장본 12.08",
+         "https://gall.dcinside.com/mgallery/board/lists/?id=tokkebiworld"
+        ]
+       ]
+      },
+      {
+       "t": "매출 순위와 쌀먹(현금 거래) 이야기",
+       "d": "12월 1주 주간 매출에서 7주 연속 1위를 리니지M에 내주고 2위가 됐고, 갤러리에는 '매출 1위 탈환' 글과 게임 재화 시세 글이 함께 올라왔습니다.",
+       "s": [
+        [
+         "게임뷰 12.09",
+         "https://www.gamevu.co.kr/news/articleView.html?idxno=63015"
+        ]
+       ]
+      }
+     ],
+     "posts": [
+      [
+       "현재 시각 매출 1위 탈환 ㄷㄷㄷ 도대체 언제망함??",
+       "디시 · 12.08 · 조회 530 · 추천 4",
+       "pos",
+       "https://gall.dcinside.com/mgallery/board/view/?id=tokkebiworld&no=342033"
+      ],
+      [
+       "컨텐츠는 분신 넣고 자사 돌린대서 추방한 게 머가 잘못이냐",
+       "디시 · 12.08 · 조회 373 · 추천 14 · 문파 운영 갈등",
+       "neg",
+       "https://gall.dcinside.com/mgallery/board/view/?id=tokkebiworld&no=342057"
+      ],
+      [
+       "밧듀말이 맞았다 특별도술덱보다 일반도술덱이 전망 더좋을듯",
+       "디시 · 12.08 · 조회 379 · 덱 메타 토론",
+       "mix",
+       "https://gall.dcinside.com/mgallery/board/view/?id=tokkebiworld&no=342036"
+      ],
+      [
+       "무기 8돌은 천요4000갠데 버프안해줌?",
+       "디시 · 12.08 · 조회 172 · 성장 비용 불만",
+       "neg",
+       "https://gall.dcinside.com/mgallery/board/view/?id=tokkebiworld&no=342050"
+      ]
+     ],
+     "ops": [
+      [
+       "12.08",
+       "라이브 방송에서 이세 서버 주말 보상 누락분과 유이 서버 요혼석을 추가 지급하기로 했고, 투표 오류가 난 보상 10종은 전원 지급했습니다. 12월은 시스템 안정화 달로, 큰 콘텐츠는 1월부터라고 밝혔습니다.",
+       false,
+       "https://www.nbntv.co.kr/news/articleView.html?idxno=4028647"
+      ],
+      [
+       "12.09",
+       "업데이트: 하루 10분 솔로 사냥터 '특별 비경', 모바일 조작 개선, 기부 이벤트.",
+       false,
+       "https://www.gamevu.co.kr/news/articleView.html?idxno=63000"
+      ],
+      [
+       "12.16",
+       "예정: 장비·가호·도술 100강 확장, 전투력별 새 사냥터, PvP 지역 '심처', 1대1 '환영비무'.",
+       true,
+       "https://www.gamevu.co.kr/news/articleView.html?idxno=63000"
+      ],
+      [
+       "12.24",
+       "예정: 1월 콘텐츠와 개발 계획 쇼케이스.",
+       true,
+       "https://www.nbntv.co.kr/news/articleView.html?idxno=4028647"
+      ]
+     ],
+     "aliases": [
+      "도깨비",
+      "도깨비의 세계",
+      "도세"
+     ]
+    },
+    {
+     "id": "lineagem",
+     "name": "리니지M",
+     "rank": "모바일 3위 · 12월 1주 주간 매출 1위",
+     "genre": "MMORPG · 엔씨소프트",
+     "why": "모바일 3위지만 12월 1주 주간 매출 1위를 되찾았고, 클래스 개편 직후라 반응이 가장 뜨겁습니다.",
+     "verdict": "12월 9일 기사·마법사 추가 손질 직후 '3차 케어'를 요구하는 글이 게시판을 덮었고, 클래스 체인지 참여가 적다는 분석도 나왔습니다.",
+     "mood": 5,
+     "moodText": "불만 우세",
+     "issues": [
+      {
+       "t": "기사·마법사 추가 손질(2차 케어)이 부족하다는 반응",
+       "d": "인벤 자유게시판 추천글 상위가 대부분 이 주제였습니다. 기사는 광역 사냥이 약해졌다는 체감 글이, 마법사는 '3차 케어' 투표 글이 가장 많은 추천(26)을 받았습니다.",
+       "s": [
+        [
+         "인벤 추천글 목록",
+         "https://www.inven.co.kr/board/lineagem/5019?my=chu"
+        ]
+       ]
+      },
+      {
+       "t": "클래스 체인지 시즌이 실패했다는 분석",
+       "d": "레거시 서버 상위 100명 중 기사로 바꾼 사람이 16~18%, 마법사는 2~3%뿐이라 예년 30% 이상보다 훨씬 적다는 글이 나왔습니다. 이 수치는 글쓴이 주장입니다. 주말에는 유명 유저의 마법사 전환 영상을 두고 '마법사 너프' 논쟁도 붙었습니다.",
+       "s": [
+        [
+         "인벤 12.12",
+         "https://www.inven.co.kr/board/lineagem/5019/775763"
+        ]
+       ]
+      },
+      {
+       "t": "업데이트 뒤 버그 제보",
+       "d": "기사 타운트 버그(12.10), 혈맹 기부 버그(12.11), 조우의 지팡이 잠김(12.13) 제보가 이어졌습니다.",
+       "s": [
+        [
+         "인벤 12.10",
+         "https://www.inven.co.kr/board/lineagem/5019/775454"
+        ],
+        [
+         "인벤 12.11",
+         "https://www.inven.co.kr/board/lineagem/5019/775707"
+        ]
+       ]
+      }
+     ],
+     "posts": [
+      [
+       "마법사 3차 케어 관련 투표",
+       "인벤 · 12.09 · 추천 26",
+       "neg",
+       "https://www.inven.co.kr/board/lineagem/5019/775155"
+      ],
+      [
+       "이번 클체시즌은 역대급 실패작이다",
+       "인벤 · 12.12 · 조회 1,558",
+       "neg",
+       "https://www.inven.co.kr/board/lineagem/5019/775763"
+      ],
+      [
+       "기사 2차케어 사냥, 쟁 체감",
+       "인벤 · 12.09 · 추천 11",
+       "mix",
+       "https://www.inven.co.kr/board/lineagem/5019/775101"
+      ],
+      [
+       "요정 -> 기사로 클체 완료 (후기)",
+       "인벤 · 12.10 · 추천 8",
+       "pos",
+       "https://www.inven.co.kr/board/lineagem/5019/775361"
+      ],
+      [
+       "기사 타운트 버그 얼른 고쳐주세요",
+       "인벤 · 12.10 · 추천 4",
+       "neg",
+       "https://www.inven.co.kr/board/lineagem/5019/775454"
+      ]
+     ],
+     "ops": [
+      [
+       "12.02",
+       "'UNBREAKABLE' 업데이트로 기사·마법사 리부트와 클래스 체인지를 열었습니다. 이 영향으로 12월 1주 주간 매출이 9위에서 1위로 올랐습니다.",
+       false,
+       "https://www.gamevu.co.kr/news/articleView.html?idxno=63015"
+      ],
+      [
+       "12.09",
+       "후속 케어: 기사 신화 스킬 뱅가드 등 5개 스킬 개선, 마법사 프레스티지 2타 카운터 매직 관통, 스킬 버그 2건 수정. 3차 케어 계획은 기사에 없었습니다.",
+       false,
+       "https://www.playforum.net/news/articleView.html?idxno=636073"
+      ],
+      [
+       "12.16",
+       "예정: 마스터 던전 '에오딘의 알현실'.",
+       true,
+       "https://www.gamevu.co.kr/news/articleView.html?idxno=63015"
+      ]
+     ],
+     "aliases": [
+      "리니지m",
+      "린엠",
+      "리니지 엠"
+     ]
+    },
+    {
+     "id": "lol",
+     "name": "리그 오브 레전드",
+     "rank": "PC방 1위",
+     "genre": "MOBA · 라이엇 게임즈",
+     "why": "PC방 1위 게임이라 넣었습니다. 다만 비시즌이라 게임 자체에 대한 반응은 적었습니다.",
+     "verdict": "게임 반응은 조용했고, 화제는 26.24 패치의 팀 음성 채팅 한국 도입과 e스포츠 이적 소식이었습니다.",
+     "mood": 2,
+     "moodText": "조용함",
+     "issues": [
+      {
+       "t": "팀 음성 채팅 한국 서버 도입",
+       "d": "26.24 패치 이후 적용되며 한국은 기본 꺼짐입니다. 명예 3단계 이상만 말할 수 있고, 신고 항목에 '부적절한 음성 채팅'이 생깁니다.",
+       "s": [
+        [
+         "인벤 12.09",
+         "https://www.inven.co.kr/webzine/news/?news=324343&site=lol"
+        ]
+       ]
+      },
+      {
+       "t": "올해 마지막 26.24 패치",
+       "d": "12월 9일 점검으로 적용됐습니다. 2026 시즌 3 랭크는 2027년 1월 6일에 끝나고, 클래식 대기열은 27.1 패치에서 닫힙니다.",
+       "s": [
+        [
+         "루리웹 12.09",
+         "https://bbs.ruliweb.com/family/1476/board/300007/read/2360754"
+        ],
+        [
+         "이투데이 12.09",
+         "https://www.etoday.co.kr/news/view/2658499"
+        ]
+       ]
+      },
+      {
+       "t": "e스포츠 스토브리그 여파",
+       "d": "인벤 e스포츠 게시판 추천글 대부분이 선수 이적과 팬 사이 논쟁이었습니다. 지난주 자유게시판에는 디플러스 기아 해체를 걱정하는 글도 올라왔습니다.",
+       "s": [
+        [
+         "인벤 12.11",
+         "https://www.inven.co.kr/board/lol/4626/4834292"
+        ]
+       ]
+      }
+     ],
+     "posts": [
+      [
+       "딮기 진짜 공중분해 되는 각임...??",
+       "인벤 자유 · 12.11 · 조회 187",
+       "mix",
+       "https://www.inven.co.kr/board/lol/4626/4834292"
+      ],
+      [
+       "근데 롤망했음?",
+       "인벤 자유 · 12.08 · 조회 531",
+       "neg",
+       "https://www.inven.co.kr/board/lol/4626/4834272"
+      ],
+      [
+       "Showmaker 2027년이 마지막..",
+       "인벤 유저 정보 게시판 · 날짜 미확인",
+       "mix",
+       "https://www.inven.co.kr/board/lol/2778/83746"
+      ]
+     ],
+     "ops": [
+      [
+       "12.09",
+       "26.24 패치 적용(오전 6시~11시 점검). 팀 음성 채팅은 명예 등급 제한과 신고 항목으로 관리하겠다고 밝혔습니다.",
+       false,
+       "https://www.inven.co.kr/webzine/news/?news=324343&site=lol"
+      ],
+      [
+       "01.06",
+       "예정: 2026 랭크 시즌 3 종료.",
+       true,
+       "https://bbs.ruliweb.com/family/1476/board/300007/read/2360754"
+      ]
+     ],
+     "aliases": [
+      "롤",
+      "리그오브레전드",
+      "리그 오브 레전드",
+      "lol",
+      "league of legends"
+     ]
+    },
+    {
+     "id": "zeus",
+     "name": "제우스: 오만의 신",
+     "rank": "모바일 2위",
+     "genre": "MMORPG · 컴투스",
+     "aliases": [
+      "제우스",
+      "오만의 신",
+      "오만의신"
+     ],
+     "why": "모바일 매출 2위이고, 12월 13일 주말 공성전 결과로 갤러리 글이 가장 많이 움직였습니다.",
+     "verdict": "주말 공성전 결과와 분배금 다툼이 갤러리를 채웠고, 끝 콘텐츠 보상이 쓸 데 없는 귀속 다이아뿐이라는 불만이 나왔습니다.",
+     "mood": 4,
+     "moodText": "불만 쪽",
+     "issues": [
+      {
+       "t": "공성전·요새전 보상이 귀속 다이아뿐이라는 불만",
+       "d": "\"최종 콘텐츠가 공성·요새전인데 보상은 귀속 다이아뿐이고, 실타래·영혼석 같은 성장 재료는 패키지로 판다\"는 글이 댓글 7개를 받았습니다. 같은 주말 \"귀속 다야 사용처 개쓰레기네\"라는 제목의 글도 올라왔습니다.",
+       "s": [
+        [
+         "디시 12.14",
+         "https://gall.dcinside.com/mgallery/board/view/?id=zeusthegodofpride&no=119894&page=1"
+        ],
+        [
+         "디시 12.13",
+         "https://gall.dcinside.com/mgallery/board/view/?id=zeusthegodofpride&no=119884&page=1"
+        ]
+       ]
+      },
+      {
+       "t": "아프 서버 공성 결과와 분배금 다툼",
+       "d": "아프2 서버의 한 길드가 공성에서 크게 진 뒤 길드원이 58명에서 45명으로 줄었다는 글이 추천 5를 받았습니다. 다른 길드의 \"시스템 악용\" 주장을 비꼬는 글과 분배금 이야기도 이어졌습니다.",
+       "s": [
+        [
+         "디시 12.13",
+         "https://gall.dcinside.com/mgallery/board/view/?id=zeusthegodofpride&no=119878&page=1"
+        ],
+        [
+         "디시 12.14",
+         "https://gall.dcinside.com/mgallery/board/view/?id=zeusthegodofpride&no=119898&page=1"
+        ]
+       ]
+      },
+      {
+       "t": "신규 서버로 들어온 이용자의 질문",
+       "d": "65레벨 리세, 레벨별 적정 전투력, 신서버 상점 구매를 묻는 글이 여러 개 올라왔고, \"뉴비들이 보여서\" 쓴 팁 글도 나왔습니다.",
+       "s": [
+        [
+         "디시 12.13 팁 글",
+         "https://gall.dcinside.com/mgallery/board/view/?id=zeusthegodofpride&no=119888&page=1"
+        ],
+        [
+         "디시 12.14 질문",
+         "https://gall.dcinside.com/mgallery/board/view/?id=zeusthegodofpride&no=119903&page=1"
+        ]
+       ]
+      }
+     ],
+     "posts": [
+      [
+       "속보) 아프2 히트 공성 개쳐발리고 인원 이탈중 비상비상!!!",
+       "디시 · 12.13 · 추천 5",
+       "neg",
+       "https://gall.dcinside.com/mgallery/board/view/?id=zeusthegodofpride&no=119878&page=1"
+      ],
+      [
+       "최종컨텐츠가 공성 요새전인데 다야만주는 방식은 고칠생각을 안하네",
+       "디시 · 12.14 · 댓글 7",
+       "neg",
+       "https://gall.dcinside.com/mgallery/board/view/?id=zeusthegodofpride&no=119894&page=1"
+      ],
+      [
+       "와쏘 쌀먹해야하는데 분배금 별로 못 받아서 화난거면 개추",
+       "디시 · 12.13 · 추천 4",
+       "mix",
+       "https://gall.dcinside.com/mgallery/board/view/?id=zeusthegodofpride&no=119889&page=1"
+      ],
+      [
+       "뉴비들좀 보이는거같아서 소소한 꿀팁",
+       "디시 · 12.13 · 추천 1",
+       "pos",
+       "https://gall.dcinside.com/mgallery/board/view/?id=zeusthegodofpride&no=119888&page=1"
+      ]
+     ],
+     "ops": [
+      [
+       "11.11",
+       "신규 길드 콘텐츠 요새전을 추가했습니다.",
+       false,
+       "https://www.gamemeca.com/view.php?gid=1783278"
+      ],
+      [
+       "12.02",
+       "출시 100일 기념 피자헛 협업(12.31까지), 인게임 피자 이벤트(12.23까지), 출석 등 이벤트 5종을 열었습니다.",
+       false,
+       "https://www.gamemeca.com/view.php?gid=1784615"
+      ]
+     ]
+    },
+    {
+     "id": "tembbal",
+     "name": "템빨: 오버기어드",
+     "rank": "모바일 4위 · 11.26 출시",
+     "genre": "MMORPG · 넥슨",
+     "aliases": [
+      "템빨",
+      "오버기어드"
+     ],
+     "why": "11월 26일 출시 3일 만에 구글 매출 1위에 올랐다가 지금은 4위입니다. 출시 3주차에 평가가 갈리고 있습니다.",
+     "verdict": "\"하면 할수록 괜찮다\"는 글과 \"린라로 나온 게 아쉽다\"는 글이 함께 올라왔고, 유니크 장비 값이 빠르게 떨어진다는 이야기가 많았습니다.",
+     "mood": 4,
+     "moodText": "엇갈림, 불만 쪽",
+     "issues": [
+      {
+       "t": "유니크 장비 값이 빠르게 떨어짐",
+       "d": "12월 9일 하루에 \"6유니크 무기 2만이면 팔린다\", 칸 서버 6유니크 활을 19,999에 판다는 글, \"유니크 무기 만들고 3주면 또 만드네\" 같은 제목이 이어졌습니다. 장비를 직접 만들어 팔고 차원을 오가며 재료를 모으는 것이 이 게임의 핵심입니다(인벤 12.01).",
+       "s": [
+        [
+         "디시 12.09",
+         "https://gall.dcinside.com/mgallery/board/view/?id=satisfy&no=10354&page=1"
+        ],
+        [
+         "디시 12.09",
+         "https://gall.dcinside.com/mgallery/board/view/?id=satisfy&no=10344&page=1"
+        ],
+        [
+         "인벤 12.01",
+         "https://www.inven.co.kr/webzine/news/?news=324019"
+        ]
+       ]
+      },
+      {
+       "t": "자동 사냥 중심(린라) 구조에 대한 아쉬움",
+       "d": "추천 3을 받은 \"템빨이 린라로 나온 게 아쉬운듯\"은 \"차라리 린라를 버렸으면 더 흥했을 게임\"이라고 썼고, \"수동이 많은데 린라라 애매\"라는 제목의 글도 올라왔습니다.",
+       "s": [
+        [
+         "디시 12.09",
+         "https://gall.dcinside.com/mgallery/board/view/?id=satisfy&no=10331&page=1"
+        ],
+        [
+         "디시 12.09",
+         "https://gall.dcinside.com/mgallery/board/view/?id=satisfy&no=10348&page=1"
+        ]
+       ]
+      },
+      {
+       "t": "필드 PK와 점검 시간 불만",
+       "d": "자동 사냥을 켜 두면 세 시간 안에 다시 죽어 있어 진행이 안 된다는 글과, 점검을 새벽 5시에 시작해 6시 30분에 끝낸다는 항의 글(추천 2)이 12월 10일에 올라왔습니다.",
+       "s": [
+        [
+         "디시 12.10",
+         "https://gall.dcinside.com/mgallery/board/view/?id=satisfy&no=10366&page=1"
+        ],
+        [
+         "디시 12.10",
+         "https://gall.dcinside.com/mgallery/board/view/?id=satisfy&no=10363&page=1"
+        ]
+       ]
+      }
+     ],
+     "posts": [
+      [
+       "템빨이 린라로 나온 게 아쉬운듯",
+       "디시 · 12.09 · 추천 3",
+       "neg",
+       "https://gall.dcinside.com/mgallery/board/view/?id=satisfy&no=10331&page=1"
+      ],
+      [
+       "63렙인데 하면할수록 괜찮은거같은데",
+       "디시 · 12.09 · 조회 125",
+       "pos",
+       "https://gall.dcinside.com/mgallery/board/view/?id=satisfy&no=10328&page=1"
+      ],
+      [
+       "6유니크무기 2만이면 팔린다 …",
+       "디시 · 12.09 · 조회 201",
+       "neg",
+       "https://gall.dcinside.com/mgallery/board/view/?id=satisfy&no=10354&page=1"
+      ],
+      [
+       "일반필드 PK 너무심한데 겜 진행이 안됨",
+       "디시 · 12.10 · 조회 160",
+       "neg",
+       "https://gall.dcinside.com/mgallery/board/view/?id=satisfy&no=10366&page=1"
+      ],
+      [
+       "같은날 나온 아주르는 흥갤 10위노…",
+       "디시 · 12.09 · 조회 136",
+       "mix",
+       "https://gall.dcinside.com/mgallery/board/view/?id=satisfy&no=10350&page=1"
+      ]
+     ],
+     "ops": [
+      [
+       "11.26",
+       "PC·모바일 정식 출시(국내·대만·홍콩·마카오).",
+       false,
+       "https://www.inven.co.kr/webzine/news/?news=324019"
+      ],
+      [
+       "11.29",
+       "출시 3일 차에 국내 구글플레이 매출 1위.",
+       false,
+       "https://www.inven.co.kr/webzine/news/?news=324019"
+      ]
+     ]
+    },
+    {
+     "id": "lclassic",
+     "name": "리니지 클래식",
+     "rank": "PC방 9위",
+     "genre": "MMORPG · 엔씨",
+     "aliases": [
+      "린클",
+      "리니지클래식"
+     ],
+     "why": "PC방 상위 10위 안의 유일한 MMORPG이고, 12월 2일 시즌2 '트리아'와 신규 클래스 도적이 나온 뒤 두 번째 주입니다.",
+     "verdict": "도적 장비와 사냥터를 묻는 복귀 유저 글이 많았고, 드롭률과 자동 사냥 단속을 두고 불만이 나왔습니다.",
+     "mood": 3,
+     "moodText": "엇갈림",
+     "issues": [
+      {
+       "t": "도적·복귀 유저의 장비와 사냥터 질문",
+       "d": "도적 장비 세팅, 30레벨대 복귀 유저 사냥터 추천, 법사 장비 고민 같은 질문 글이 12월 8~10일 자유게시판의 대부분을 차지했습니다.",
+       "s": [
+        [
+         "인벤 12.08",
+         "https://www.inven.co.kr/board/lineageclassic/6482/18586"
+        ],
+        [
+         "인벤 12.09",
+         "https://www.inven.co.kr/board/lineageclassic/6482/18599"
+        ],
+        [
+         "인벤 12.09",
+         "https://www.inven.co.kr/board/lineageclassic/6482/18598"
+        ]
+       ]
+      },
+      {
+       "t": "드롭률과 자동 사냥 단속",
+       "d": "\"버땅 드랍률로 장난치냐\"는 글(조회 2,266)과 \"엔씨 자동 이거 못 잡아?\" 글(조회 1,875)이 올라왔습니다. 뒤 글은 시즌2부터 자동 사냥 단속이 강해졌다면서, 버땅 사냥터에 법사가 몰리는 이유를 짚었습니다.",
+       "s": [
+        [
+         "인벤 12.09",
+         "https://www.inven.co.kr/board/lineageclassic/6482/18601"
+        ],
+        [
+         "인벤 12.10",
+         "https://www.inven.co.kr/board/lineageclassic/6482/18606"
+        ]
+       ]
+      },
+      {
+       "t": "아데나 시세와 상점 검색",
+       "d": "12월 2주차 아데나 시세 정리 글이 조회 2,217을 기록했습니다. 12월 9일 업데이트로 생긴 개인 상점 검색판(교역의 전령)에는 \"시세검색 너무 좋네요\"라는 글이 나왔습니다.",
+       "s": [
+        [
+         "인벤 12.11",
+         "https://www.inven.co.kr/board/lineageclassic/6482/18610"
+        ],
+        [
+         "인벤 12.09",
+         "https://www.inven.co.kr/board/lineageclassic/6482/18603"
+        ]
+       ]
+      }
+     ],
+     "posts": [
+      [
+       "ㅅㅂ것들 버땅 그신 드랍률로 장난치냐",
+       "인벤 · 12.09 · 조회 2,266",
+       "neg",
+       "https://www.inven.co.kr/board/lineageclassic/6482/18601"
+      ],
+      [
+       "12월 2주차 뎅시세 및 거래순위",
+       "인벤 · 12.11 · 조회 2,217",
+       "mix",
+       "https://www.inven.co.kr/board/lineageclassic/6482/18610"
+      ],
+      [
+       "형들 엔씨 자동 이거 못잡아???",
+       "인벤 · 12.10 · 조회 1,875",
+       "mix",
+       "https://www.inven.co.kr/board/lineageclassic/6482/18606"
+      ],
+      [
+       "시세검색 너무 좋네요",
+       "인벤 · 12.09",
+       "pos",
+       "https://www.inven.co.kr/board/lineageclassic/6482/18603"
+      ]
+     ],
+     "ops": [
+      [
+       "12.02",
+       "시즌2 '트리아' 업데이트, 신규 클래스 도적 추가.",
+       false,
+       "https://www.inven.co.kr/webzine/news/?news=324064"
+      ],
+      [
+       "12.09",
+       "개인 상점 검색판 '교역의 전령', 클래스 퀘스트 아이템 드롭률 상향, 편의 기능 개선.",
+       false,
+       "https://www.inven.co.kr/board/lineageclassic/6482/18594"
+      ],
+      [
+       "12.09",
+       "신규 상품·상시 외형 판매와 네이버페이 결제 즉시할인 이벤트를 공지했습니다.",
+       false,
+       "https://www.inven.co.kr/board/lineageclassic/6482/18593"
+      ]
+     ]
+    },
+    {
+     "id": "nikke",
+     "name": "승리의 여신: 니케",
+     "rank": "모바일 13위",
+     "genre": "수집형 · 레벨 인피니트",
+     "aliases": [
+      "니케"
+     ],
+     "why": "수집형 중 모바일 순위가 가장 높고(10월 12일 21위에서 13위), 12월 10일 크리스마스 한정 SSR이 나왔습니다.",
+     "verdict": "12월 10일 나온 한정 SSR 키리를 뽑았다는 글과 확률 불만이 섞였고, 나머지는 솔로 레이드 공략 같은 평소 글이었습니다.",
+     "mood": 2,
+     "moodText": "조용함",
+     "issues": [
+      {
+       "t": "한정 SSR 키리 모집",
+       "d": "12월 10일부터 31일까지 한정 모집하는 '키리 : 블라인드 루돌프'를 두고 \"키리 뽑다보니\", \"키리 이년 2퍼아니지\" 같은 글이 올라왔습니다. 뒤 글은 댓글 13개가 달렸고, 필그림이 나오지 않는다는 불만이었습니다.",
+       "s": [
+        [
+         "디시 12.11",
+         "https://gall.dcinside.com/mgallery/board/view/?id=gov&no=6628915&page=1"
+        ],
+        [
+         "디시 12.11",
+         "https://gall.dcinside.com/mgallery/board/view/?id=gov&no=6628912&page=1"
+        ],
+        [
+         "인벤 12.03",
+         "https://www.inven.co.kr/webzine/news/?news=324125"
+        ]
+       ]
+      },
+      {
+       "t": "솔로 레이드 공략 질문",
+       "d": "\"이번 솔레 속성저지 있음?\", \"풍스웰 손컨 빡세게 해야겠는데\" 같은 솔로 레이드 질문과 모의전 기록 글이 이어졌습니다.",
+       "s": [
+        [
+         "디시 12.11",
+         "https://gall.dcinside.com/mgallery/board/view/?id=gov&no=6628925&page=1"
+        ],
+        [
+         "디시 12.11",
+         "https://gall.dcinside.com/mgallery/board/view/?id=gov&no=6628911&page=1"
+        ]
+       ]
+      }
+     ],
+     "posts": [
+      [
+       "키리 이년 2퍼아니지",
+       "디시 · 12.11 · 댓글 13",
+       "neg",
+       "https://gall.dcinside.com/mgallery/board/view/?id=gov&no=6628915&page=1"
+      ],
+      [
+       "키리 뽑다보니",
+       "디시 · 12.11 · 추천 1",
+       "mix",
+       "https://gall.dcinside.com/mgallery/board/view/?id=gov&no=6628912&page=1"
+      ],
+      [
+       "폴리 맞나요?..",
+       "디시 창작 · 12.11 · 추천 8",
+       "pos",
+       "https://gall.dcinside.com/mgallery/board/view/?id=gov&no=6628909&page=1"
+      ],
+      [
+       "정실 찾기 서비스 개시",
+       "디시 정보 · 12.11 · 추천 7",
+       "pos",
+       "https://gall.dcinside.com/mgallery/board/view/?id=gov&no=6628895&page=1"
+      ]
+     ],
+     "ops": [
+      [
+       "12.03",
+       "겨울 업데이트: '브래디 : 산타 슈톨렌' 한정 모집(12.24까지), 21일 누적 로그인 이벤트.",
+       false,
+       "https://www.inven.co.kr/webzine/news/?news=324125"
+      ],
+      [
+       "12.10",
+       "'키리 : 블라인드 루돌프' 한정 모집(12.31까지), 스토리 이벤트 'STORY II' 공개.",
+       false,
+       "https://www.inven.co.kr/webzine/news/?news=324125"
+      ]
+     ]
+    },
+    {
+     "id": "epic7",
+     "name": "에픽세븐",
+     "rank": "모바일 38위",
+     "genre": "수집형 · 스마일게이트",
+     "aliases": [
+      "에픽7",
+      "에픽 세븐",
+      "에세",
+      "epic seven"
+     ],
+     "why": "최근 2주 브리핑에 기사가 2건(E7WC 결승, 12월 업데이트) 나왔고, 12월 10일 8년 만의 신규 속성 '에테르'가 들어왔습니다.",
+     "verdict": "신규 영웅 프시케가 대전에서 상대하기 까다롭다는 후기가 나왔고, 같은 판에 함께 쓸 영웅을 고민하는 글이 이어졌습니다.",
+     "mood": 2,
+     "moodText": "조용함, 긍정 쪽",
+     "issues": [
+      {
+       "t": "신규 영웅 프시케의 성능",
+       "d": "전날 약 40판을 대부분 프시케 상대로 해 본 사람이 \"에테르 속성이라 상대하기 까다롭고, 면역이 쓸 만하다\"고 정리했습니다(댓글 11).",
+       "s": [
+        [
+         "디시 12.11",
+         "https://gall.dcinside.com/mgallery/board/view/?id=epicseven&no=2779091&page=1"
+        ]
+       ]
+      },
+      {
+       "t": "프시케와 함께 쓸 영웅",
+       "d": "프시케와 다른 영웅을 같이 썼더니 그 영웅이 행동 게이지 증가를 받지 못하고 서 있었다는 글이 나왔습니다. 프시케에는 상대의 행동 게이지 증가를 100% 줄이는 효과가 있습니다(인벤 12.11).",
+       "s": [
+        [
+         "디시 12.10",
+         "https://gall.dcinside.com/mgallery/board/view/?id=epicseven&no=2777971&page=1"
+        ],
+        [
+         "인벤 12.11",
+         "https://www.inven.co.kr/webzine/news/?news=324512"
+        ]
+       ]
+      }
+     ],
+     "posts": [
+      [
+       "프시케 상대 후기",
+       "디시 · 12.11 · 댓글 11",
+       "pos",
+       "https://gall.dcinside.com/mgallery/board/view/?id=epicseven&no=2779091&page=1"
+      ],
+      [
+       "프시케랑 집빌이랑 같이 뽑으면 븅신되네",
+       "디시 · 12.10",
+       "neg",
+       "https://gall.dcinside.com/mgallery/board/view/?id=epicseven&no=2777971&page=1"
+      ],
+      [
+       "스토리안보고 프시케관계도만 봤는데",
+       "디시 · 12.11",
+       "mix",
+       "https://gall.dcinside.com/mgallery/board/view/?id=epicseven&no=2778944&page=1"
+      ]
+     ],
+     "ops": [
+      [
+       "12.10",
+       "에피소드 6 파트 2 '재의 묵시', 신규 속성 에테르, 신규 5성 프시케 추가. 프시케 확률 업은 2027년 1월 7일까지입니다.",
+       false,
+       "https://www.inven.co.kr/webzine/news/?news=324512"
+      ]
+     ]
+    },
+    {
+     "id": "poe2",
+     "name": "패스 오브 엑자일 2",
+     "rank": "신작 · 12.12 정식 출시",
+     "genre": "ARPG · 카카오게임즈",
+     "aliases": [
+      "poe2",
+      "poe 2",
+      "poe",
+      "패오엑2",
+      "패오엑",
+      "패스오브엑자일2",
+      "패스 오브 엑자일2",
+      "패스 오브 엑자일"
+     ],
+     "why": "그 주의 신작입니다. 12월 12일 정식 출시와 함께 별도 구매 없이 무료로 바뀌었습니다.",
+     "verdict": "출시 첫날 인벤 게시판에는 포탈을 열면 튕긴다는 글과 다운로드가 느리다는 글이 먼저 올라왔고, 글 수 자체는 적었습니다.",
+     "mood": 3,
+     "moodText": "엇갈림",
+     "issues": [
+      {
+       "t": "출시 첫날 튕김과 느린 다운로드",
+       "d": "\"필드에서 마을로 가기 포털만 열었다 하면 튕기네요\"를 비롯해 포탈을 열면 튕긴다는 글 2개, 접속이 튕긴다는 글, 다운로드가 느리다는 글이 12월 12~13일에 올라왔습니다.",
+       "s": [
+        [
+         "인벤",
+         "https://www.inven.co.kr/board/poe/6317/40486"
+        ],
+        [
+         "인벤",
+         "https://www.inven.co.kr/board/poe/6317/40518"
+        ],
+        [
+         "인벤",
+         "https://www.inven.co.kr/board/poe/6317/40531"
+        ]
+       ]
+      },
+      {
+       "t": "얼리 액세스 때 산 것과 초기화된 스킬",
+       "d": "얼리 액세스 때 산 유료 상인 탭을 정식 출시 뒤 다시 사야 하는지 묻는 글과, 스킬이 왜 초기화됐는지 묻는 글이 12월 12일에 올라왔습니다.",
+       "s": [
+        [
+         "인벤",
+         "https://www.inven.co.kr/board/poe/6317/40490"
+        ],
+        [
+         "인벤",
+         "https://www.inven.co.kr/board/poe/6317/40500"
+        ]
+       ]
+      },
+      {
+       "t": "게시판이 조용하다는 반응",
+       "d": "\"정식 출시되었는데 글이 왤케 없나요?\"라는 글이 올라왔고, 12월 7일 이후 추천 3을 넘긴 글은 2개뿐이었습니다(12.13 오후 기준).",
+       "s": [
+        [
+         "인벤",
+         "https://www.inven.co.kr/board/poe/6317/40505"
+        ]
+       ]
+      }
+     ],
+     "posts": [
+      [
+       "필드에서 마을로 가기 포털만 열었다 하면 튕기네요",
+       "인벤 · 12.12",
+       "neg",
+       "https://www.inven.co.kr/board/poe/6317/40486"
+      ],
+      [
+       "게임 다운로드 원래 이렇게 느린가요?",
+       "인벤 · 12.13",
+       "neg",
+       "https://www.inven.co.kr/board/poe/6317/40531"
+      ],
+      [
+       "신캐 근딜하니깐 벽느낀다",
+       "인벤 · 12.12",
+       "mix",
+       "https://www.inven.co.kr/board/poe/6317/40494"
+      ],
+      [
+       "불세출의 대작 poe2가 정식 출시되었는데 글이 왤케 없나요?",
+       "인벤 · 12.12",
+       "mix",
+       "https://www.inven.co.kr/board/poe/6317/40505"
+      ]
+     ],
+     "ops": [
+      [
+       "12.12",
+       "정식 출시, 무료로 전환. 5·6막, 신규 직업 듀얼리스트·쉐도우, 리그 '레이클라스트의 정복자들'.",
+       false,
+       "https://news.bizwatch.co.kr/article/mobile/2026/12/11/0013"
+      ]
+     ]
+    }
+   ],
+   "analysis": {
+    "insight": {
+     "title": "템빨: 오버기어드, 출시 3주 만에 장비 값이 떨어지기 시작했습니다",
+     "game": "tembbal",
+     "rows": [
+      [
+       "원인",
+       "장비를 직접 만들어 팔고 차원을 오가며 재료를 모으는 것이 핵심인 게임입니다. 출시 첫 주부터 작업장 때문에 거래소 값이 하루 만에 무너진다는 글이 나왔고, 3주차에는 6유니크 무기가 2만에 팔린다는 글과 \"3주면 또 만든다\"는 글이 이어졌습니다."
+      ],
+      [
+       "매출 영향(추정)",
+       "구글 매출 1위(11.29)에서 4위(12.14)로 내려왔습니다. 장비를 팔아 버는 이용자가 빠지면 거래소 수요와 재료·강화 결제도 함께 줄 수 있습니다. 매출액은 공개되지 않아 순위로만 본 추정입니다."
+      ],
+      [
+       "내가 PM이라면",
+       "유니크 재료 공급량과 작업장 계정을 먼저 손보고 결과를 공지합니다. 다음으로 장비 가치를 지키는 장치(개조 단계 보상 등)를 넣고, 수동 플레이 보상을 늘려 \"린라라 아쉽다\"는 이용자를 붙잡습니다."
+      ]
+     ],
+     "s": [
+      [
+       "인벤 12.01 성적 기사",
+       "https://www.inven.co.kr/webzine/news/?news=324019"
+      ],
+      [
+       "디시 11.30 작업장 글",
+       "https://gall.dcinside.com/mgallery/board/view/?id=satisfy&no=8324&page=1"
+      ],
+      [
+       "디시 12.09 유니크 무기 글",
+       "https://gall.dcinside.com/mgallery/board/view/?id=satisfy&no=10354&page=1"
+      ],
+      [
+       "디시 12.09 3주면 또",
+       "https://gall.dcinside.com/mgallery/board/view/?id=satisfy&no=10337&page=1"
+      ]
+     ]
+    },
+    "compare": [
+     {
+      "game": "템빨: 오버기어드",
+      "id": "tembbal",
+      "beforeLabel": "출시 첫 주 (11.30 디시 저장본)",
+      "before": [
+       [
+        "매출 1위 소식에 \"매출1등 ㅊㅋㅊㅋ\"",
+        "https://gall.dcinside.com/mgallery/board/view/?id=satisfy&no=8357&page=1"
+       ],
+       [
+        "\"차원 시스템 ㅈㄴ신박하고 재밌네\"",
+        "https://gall.dcinside.com/mgallery/board/view/?id=satisfy&no=8321&page=1"
+       ],
+       [
+        "\"차원 제노니아z 따라한거자나\"",
+        "https://gall.dcinside.com/mgallery/board/view/?id=satisfy&no=8333&page=1"
+       ],
+       [
+        "\"작업장이 얼마나 많으면 거래소 템들이 하루만에 다 씹창나냐\"",
+        "https://gall.dcinside.com/mgallery/board/view/?id=satisfy&no=8324&page=1"
+       ]
+      ],
+      "afterLabel": "출시 3주차 (12.09–12.10 디시 저장본)",
+      "after": [
+       [
+        "\"63렙인데 하면할수록 괜찮은거같은데\"",
+        "https://gall.dcinside.com/mgallery/board/view/?id=satisfy&no=10328&page=1"
+       ],
+       [
+        "\"템빨이 린라로 나온 게 아쉬운듯\" (추천 3)",
+        "https://gall.dcinside.com/mgallery/board/view/?id=satisfy&no=10331&page=1"
+       ],
+       [
+        "\"6유니크무기 2만이면 팔린다\"",
+        "https://gall.dcinside.com/mgallery/board/view/?id=satisfy&no=10354&page=1"
+       ],
+       [
+        "\"일반필드 PK 너무심한데 겜 진행이 안됨\"",
+        "https://gall.dcinside.com/mgallery/board/view/?id=satisfy&no=10366&page=1"
+       ]
+      ],
+      "change": "출시 첫 주에는 차원 시스템이 재밌는지를 두고 갈렸고, 3주차에는 장비 값과 자동 사냥 구조로 불만이 옮겨 갔습니다. 작업장 문제는 두 주 모두 나왔습니다."
+     }
+    ],
+    "bm": [
+     [
+      "승리의 여신: 니케",
+      "12.03–12.24",
+      "한정 모집",
+      "브래디 : 산타 슈톨렌, 디젤·브리드 재합류",
+      "https://www.inven.co.kr/webzine/news/?news=324125"
+     ],
+     [
+      "승리의 여신: 니케",
+      "12.10–12.31",
+      "한정 모집",
+      "키리 : 블라인드 루돌프",
+      "https://www.inven.co.kr/webzine/news/?news=324125"
+     ],
+     [
+      "승리의 여신: 니케",
+      "12.03~, 12.08~",
+      "출석",
+      "21일 누적 로그인 2종(고급 모집 티켓, 육성 재료)",
+      "https://www.inven.co.kr/webzine/news/?news=324125"
+     ],
+     [
+      "에픽세븐",
+      "11.26–12.17",
+      "픽업",
+      "신규 성약 5성 바니걸 메이드 세실리아(갤러리 공지 배너)",
+      "https://gall.dcinside.com/mgallery/board/lists/?id=epicseven"
+     ],
+     [
+      "에픽세븐",
+      "12.10–2027.01.07",
+      "확률 업",
+      "신규 5성 프시케",
+      "https://www.inven.co.kr/webzine/news/?news=324512"
+     ],
+     [
+      "제우스: 오만의 신",
+      "~12.31",
+      "협업",
+      "피자헛 세트 2종에 인게임 쿠폰 1장(쿠폰은 2027.01.13까지)",
+      "https://www.gamemeca.com/view.php?gid=1784615"
+     ],
+     [
+      "제우스: 오만의 신",
+      "~12.23",
+      "이벤트",
+      "피자 재료를 모아 만든 피자를 강화해 다이아로 판매",
+      "https://www.gamemeca.com/view.php?gid=1784615"
+     ],
+     [
+      "제우스: 오만의 신",
+      "12.02~",
+      "출석",
+      "100일 기념 7일·14일 출석, 미션, 축제 코인 교환",
+      "https://www.gamemeca.com/view.php?gid=1784615"
+     ],
+     [
+      "패스 오브 엑자일 2",
+      "12.12",
+      "가격 정책",
+      "정식 출시와 함께 별도 패키지 구매 없이 무료",
+      "https://news.bizwatch.co.kr/article/mobile/2026/12/11/0013"
+     ],
+     [
+      "리니지 클래식",
+      "12.09",
+      "상품",
+      "신규 상품·상시 외형 판매, 네이버페이 결제 즉시할인 이벤트(공지 제목)",
+      "https://www.inven.co.kr/board/lineageclassic/6482/18593"
+     ],
+     [
+      "천상비M2",
+      "12.08~",
+      "출시 이벤트",
+      "출석·접속 이벤트(소환권·강화 재료), 서버 랭킹 보상, 공개 쿠폰",
+      "https://www.inven.co.kr/webzine/news/?news=324366"
+     ]
+    ],
+    "rankNotes": {
+     "mobileAsof": "2026.12.14 01:33",
+     "pcAsof": "2026.12.12",
+     "mobile": {
+      "템빨: 오버기어드": [
+       "11.26 출시, 11.29 구글 매출 1위",
+       "https://www.inven.co.kr/webzine/news/?news=324019"
+      ],
+      "일랜시아 모바일": [
+       "12.01 정식 출시",
+       "https://www.inven.co.kr/webzine/news/?news=324017"
+      ],
+      "리니지M": [
+       "12.02 기사·마법사 리부트 뒤 12월 1주 주간 매출 1위",
+       "https://www.gamevu.co.kr/news/articleView.html?idxno=63015"
+      ],
+      "승리의 여신: 니케": [
+       "12.03·12.10 겨울 한정 SSR 2종",
+       "https://www.inven.co.kr/webzine/news/?news=324125"
+      ],
+      "에픽세븐": [
+       "12.10 신규 속성 에테르·영웅 프시케",
+       "https://www.inven.co.kr/webzine/news/?news=324512"
+      ],
+      "도깨비의세계": [
+       "11.19 양대 마켓 매출 1위",
+       "https://www.inven.co.kr/webzine/news/?news=323563"
+      ],
+      "제우스: 오만의 신": [
+       "12.02 출시 100일 협업·출석 이벤트",
+       "https://www.gamemeca.com/view.php?gid=1784615"
+      ]
+     },
+     "pc": {
+      "리니지 클래식": [
+       "12.02 시즌2 트리아·도적 추가",
+       "https://www.inven.co.kr/webzine/news/?news=324064"
+      ]
+     }
+    },
+    "calendar": [
+     [
+      "2026-12-10",
+      "gacha",
+      "에픽세븐 '재의 묵시'·프시케 업데이트",
+      "https://www.inven.co.kr/webzine/news/?news=324512"
+     ],
+     [
+      "2026-12-10",
+      "gacha",
+      "니케 '키리 : 블라인드 루돌프' 한정 모집(~12.31)",
+      "https://www.inven.co.kr/webzine/news/?news=324125"
+     ],
+     [
+      "2026-12-11",
+      "pc",
+      "할로우 나이트: 실크송 첫 DLC '슬픔의 바다'",
+      "https://www.inven.co.kr/webzine/news/?news=323956"
+     ],
+     [
+      "2026-12-16",
+      "mmo",
+      "리니지M 마스터 던전 '에오딘의 알현실'",
+      "https://www.gamevu.co.kr/news/articleView.html?idxno=63015"
+     ],
+     [
+      "2026-12-24",
+      "mmo",
+      "도깨비의세계 쇼케이스",
+      "https://www.nbntv.co.kr/news/articleView.html?idxno=4028647"
+     ],
+     [
+      "2027-01-06",
+      "pc",
+      "LoL 시즌3 종료",
+      "https://bbs.ruliweb.com/family/1476/board/300007/read/2360754"
+     ]
+    ],
+    "lens": {
+     "intro": "안녕하세요, 나쵸입니다! 이번 주 이슈 다섯 개를 사업·마케팅·운영 눈으로 한 줄씩 짚어 드리겠습니다. 이슈 내용은 읽은 기사와 글에서 가져왔고, 말풍선은 제 해석입니다.",
+     "issues": [
+      {
+       "game": "도깨비의세계",
+       "gid": "dokkaebi",
+       "title": "**신규 서버 보상**이 공평하지 않다는 불만이 공식 라이브 방송까지 번졌습니다",
+       "sum": "12월 8일 라이브 방송 채팅에 이세·유이 서버 보상 형평성 비판이 몰렸습니다. 운영사는 방송에서 누락 보상과 요혼석을 추가 지급하기로 했고, 12월 24일 쇼케이스에서 1월 계획을 발표합니다.",
+       "s": [
+        [
+         "엔비엔 12.08 라이브 방송 기사",
+         "https://www.nbntv.co.kr/news/articleView.html?idxno=4028647"
+        ],
+        [
+         "게임뷰 12월 1주 매출 기사",
+         "https://www.gamevu.co.kr/news/articleView.html?idxno=63015"
+        ]
+       ],
+       "biz": "새 서버 보상은 신규 이용자를 모으는 대신 기존 서버와의 형평성이 깨지기 쉽습니다. 매출 1위를 되찾은 때라 기존에 결제하던 이용자가 떠나지 않게 하는 게 먼저입니다.",
+       "mkt": "12월 24일 쇼케이스가 분위기를 바꿀 기회입니다. 불만이 큰 성장 구조와 할 거리 계획을 쇼케이스 앞부분에 두는지 볼 만합니다.",
+       "ops": "라이브 방송에서 바로 추가 지급을 약속한 건 빠른 대응입니다. 약속한 보상이 언제 들어갔는지 공지로 다시 알려 주는지가 다음에 볼 점입니다.",
+       "terms": [
+        [
+         "NRU",
+         "New Registered Users",
+         "새로 가입한 이용자 수입니다.",
+         "이세·유이 같은 신규 서버와 신규 서버 보상은 NRU를 늘리려는 장치입니다."
+        ],
+        [
+         "리텐션",
+         "Retention",
+         "처음 들어온 이용자가 며칠·몇 주 뒤에도 남아 있는 비율입니다. 보통 1일·7일·30일 뒤로 나눠 봅니다.",
+         "신규 서버 보상이 기존 서버보다 좋다고 느끼면, 기존 서버에서 결제하던 이용자의 리텐션이 흔들릴 수 있습니다."
+        ]
+       ],
+       "date": "2026-12-08"
+      },
+      {
+       "game": "리니지M",
+       "gid": "lineagem",
+       "title": "기사·마법사 손질 직후 **'3차 케어'**를 요구하는 글이 게시판을 덮었습니다",
+       "sum": "12월 2일 기사·마법사 리부트로 12월 1주 주간 매출이 9위에서 1위로 올랐습니다. 12월 9일 후속 손질 뒤에도 인벤 추천글 상위는 '3차 케어' 요구였고, 마법사 투표 글이 추천 26을 받았습니다.",
+       "s": [
+        [
+         "게임뷰 12월 1주 매출 기사",
+         "https://www.gamevu.co.kr/news/articleView.html?idxno=63015"
+        ],
+        [
+         "플레이포럼 12.09 후속 손질 기사",
+         "https://www.playforum.net/news/articleView.html?idxno=636073"
+        ],
+        [
+         "인벤 리니지M 추천글",
+         "https://www.inven.co.kr/board/lineagem/5019?my=chu"
+        ]
+       ],
+       "biz": "업데이트 한 번으로 주간 매출이 9위에서 1위가 됐습니다. 오래된 게임도 직업 손질이 큰 결제 계기가 된다는 사례입니다.",
+       "mkt": "'되살아난 직업'을 내세운 업데이트였는데, 직업을 바꾼 사람이 적다는 분석 글이 나왔습니다. 알린 내용과 실제 체감이 어긋나면 반발이 커집니다.",
+       "ops": "요구가 '3차 케어' 하나로 모일 때는 다음 손질 일정만 먼저 알려도 불만이 줄 수 있습니다. 12월 9일 기사에는 그 계획이 없었습니다.",
+       "terms": [
+        [
+         "ARPPU",
+         "Average Revenue Per Paying User",
+         "결제한 이용자 한 명이 평균으로 낸 금액입니다. 매출 = 결제 이용자 수 × ARPPU로 나눠 봅니다.",
+         "오래된 게임은 결제 이용자 수보다 한 명당 결제액이 매출을 크게 움직입니다. 직업 리부트 한 번에 주간 매출이 9위에서 1위가 된 것도 기존 결제 이용자가 다시 지갑을 연 쪽으로 볼 수 있습니다(공개 매출액은 없어 순위로 본 추정입니다)."
+        ],
+        [
+         "업데이트 효과 지속 기간",
+         "Update decay",
+         "큰 업데이트 직후 오른 매출·접속이 몇 주 만에 원래대로 돌아가는지 보는 것입니다.",
+         "12월 2일 리부트, 9일 후속 손질, 16일 새 던전까지 매주 수요일 업데이트가 이어집니다. 다음 주 순위가 1위를 지키는지가 효과가 이어지는지 보는 첫 신호입니다."
+        ]
+       ],
+       "date": "2026-12-09"
+      },
+      {
+       "game": "템빨: 오버기어드",
+       "gid": "tembbal",
+       "title": "출시 3주 만에 **유니크 장비 값**이 빠르게 떨어지고 있습니다",
+       "sum": "출시 3일 차에 구글플레이 매출 1위였고, 12월 14일 모바일인덱스 집계에서는 4위입니다. 3주차 갤러리에는 \"6유니크 무기 2만이면 팔린다\", \"3주면 또 만든다\" 같은 글이 이어졌습니다.",
+       "s": [
+        [
+         "인벤 12.01 성적 기사",
+         "https://www.inven.co.kr/webzine/news/?news=324019"
+        ],
+        [
+         "디시 12.09 유니크 무기 글",
+         "https://gall.dcinside.com/mgallery/board/view/?id=satisfy&no=10354&page=1"
+        ],
+        [
+         "디시 11.30 작업장 글",
+         "https://gall.dcinside.com/mgallery/board/view/?id=satisfy&no=8324&page=1"
+        ]
+       ],
+       "biz": "장비를 만들어 파는 게임에서는 장비 값이 곧 경제의 체온입니다. 값이 계속 떨어지면 재료·강화 결제도 줄 수 있습니다(순위로만 본 추정입니다).",
+       "mkt": "출시 첫 주에는 '매출 1위' 소식으로 관심을 모았습니다. 이제는 \"하면 할수록 괜찮다\"는 이용자 글처럼 오래 하는 재미를 알리는 쪽으로 바꿀 때입니다.",
+       "ops": "작업장 이야기가 첫 주부터 3주차까지 계속 나왔습니다. 재료 공급과 작업장 정리 결과를 공지하는지가 볼 점입니다.",
+       "terms": [
+        [
+         "재화 소스와 싱크",
+         "Source / Sink",
+         "소스는 게임 안에 재화·아이템이 새로 들어오는 곳(사냥, 제작), 싱크는 빠져나가는 곳(강화 실패, 거래 수수료, 소모)입니다.",
+         "6유니크 무기가 2만에 팔린다는 글은 장비 소스가 싱크보다 크다는 신호입니다. 장비 값이 계속 떨어지면 장비를 만들어 파는 재미도 줄어듭니다."
+        ],
+        [
+         "작업장·RMT",
+         "Real Money Trading",
+         "현금 거래를 노리고 여러 계정으로 재화를 모으는 것입니다. 작업장 계정은 공급을 늘려 시세를 떨어뜨립니다.",
+         "작업장 이야기가 출시 첫 주부터 3주차까지 이어졌습니다."
+        ]
+       ],
+       "date": "2026-12-09"
+      },
+      {
+       "game": "제우스: 오만의 신",
+       "gid": "zeus",
+       "title": "끝 콘텐츠 보상은 귀속 다이아뿐이고, **성장 재료는 패키지로** 판다는 불만이 나왔습니다",
+       "sum": "공성·요새전 보상이 귀속 다이아뿐이고 실타래·영혼석 같은 성장 재료는 패키지로 판다는 글이 댓글 7개를 받았습니다. 같은 시기 출시 100일 피자헛 협업과 출석 이벤트를 진행하고 있습니다.",
+       "s": [
+        [
+         "디시 귀속 다이아 불만 글",
+         "https://gall.dcinside.com/mgallery/board/view/?id=zeusthegodofpride&no=119894&page=1"
+        ],
+        [
+         "게임메카 100일 이벤트 기사",
+         "https://www.gamemeca.com/view.php?gid=1784615"
+        ],
+        [
+         "디시 신규 이용자 질문 글",
+         "https://gall.dcinside.com/mgallery/board/view/?id=zeusthegodofpride&no=119888&page=1"
+        ]
+       ],
+       "biz": "성장 재료를 패키지로만 팔면 당장 매출은 나오지만, 끝 콘텐츠를 할 이유가 약해집니다. 무료 보상과 유료 상품의 선을 어디에 긋는지 보는 사례입니다.",
+       "mkt": "피자헛 세트에 게임 쿠폰을 넣는 협업은 게임 밖 사람에게 이름을 알리는 방법입니다. 쿠폰을 협업이 끝난 뒤인 1월 13일까지 쓸 수 있게 한 점도 눈여겨볼 만합니다.",
+       "ops": "신규 서버에 들어온 이용자가 적정 전투력과 상점 구매를 묻는 글이 많았습니다. 이런 질문을 공식 가이드로 묶어 주면 초반 이탈을 줄일 수 있습니다.",
+       "terms": [
+        [
+         "유료·무료 재화 분리",
+         "Paid / free currency",
+         "현금으로 산 재화와 플레이로 얻은(귀속) 재화를 나눠, 쓸 수 있는 곳을 다르게 하는 설계입니다.",
+         "끝 콘텐츠 보상이 귀속 다이아뿐이고 성장 재료는 패키지로만 판다는 불만은, 무료 재화로 살 수 있는 것이 너무 적다는 뜻입니다."
+        ],
+        [
+         "PUR",
+         "Paying User Rate",
+         "전체 이용자 중 결제한 사람의 비율입니다.",
+         "성장 재료를 패키지로만 팔면 결제할 이유는 생기지만, 결제하지 않는 이용자는 끝 콘텐츠를 할 이유가 약해집니다."
+        ],
+        [
+         "UA",
+         "User Acquisition",
+         "광고·협업 등으로 새 이용자를 데려오는 일입니다.",
+         "피자헛 세트에 게임 쿠폰을 넣은 100일 협업은 게임 밖 사람에게 알리는 UA 방법입니다."
+        ]
+       ]
+      },
+      {
+       "game": "패스 오브 엑자일 2",
+       "gid": "poe2",
+       "title": "정식 출시와 **무료 전환** 첫날, 튕김과 '예전에 산 것' 문의가 먼저 올라왔습니다",
+       "sum": "12월 12일 정식 출시와 함께 무료로 바뀌었습니다. 첫날 인벤 게시판에는 포탈을 열면 튕긴다는 글, 얼리 액세스 때 산 상인 탭을 다시 사야 하는지 묻는 글, \"글이 왤케 없나요?\"라는 글이 올라왔습니다.",
+       "s": [
+        [
+         "비즈워치 정식 출시 기사",
+         "https://news.bizwatch.co.kr/article/mobile/2026/12/11/0013"
+        ],
+        [
+         "인벤 포탈 튕김 글",
+         "https://www.inven.co.kr/board/poe/6317/40486"
+        ],
+        [
+         "인벤 상인 탭 질문 글",
+         "https://www.inven.co.kr/board/poe/6317/40490"
+        ],
+        [
+         "인벤 조용하다는 글",
+         "https://www.inven.co.kr/board/poe/6317/40505"
+        ]
+       ],
+       "biz": "유료에서 무료로 바뀌면 먼저 산 사람이 손해를 봤다고 느끼기 쉽습니다. 얼리 액세스 구매자에게 무엇을 남겨 주는지가 신뢰를 가릅니다.",
+       "mkt": "정식 출시인데 글이 왜 이렇게 없냐는 글이 나왔습니다. 국내에서 출시 당일 화제를 만드는 장치가 약했다는 신호로 볼 수 있습니다.",
+       "ops": "튕김과 스킬 초기화 질문은 공지 한 장으로 많이 줄일 수 있는 문의입니다. 알려진 문제와 초기화 이유를 첫날 공지에 넣었는지가 볼 점입니다.",
+       "terms": [
+        [
+         "F2P 전환",
+         "Free-to-Play",
+         "게임은 무료로 열고, 아이템·편의 기능으로 수익을 내는 방식으로 바꾸는 것입니다.",
+         "12월 12일 정식 출시와 함께 무료가 되면서, 얼리 액세스 때 돈을 낸 사람에게 무엇을 남기는지가 질문으로 나왔습니다."
+        ],
+        [
+         "DAU · CCU",
+         "Daily Active Users / Concurrent Users",
+         "DAU는 하루에 한 번 이상 접속한 이용자 수, CCU는 같은 시각에 접속해 있는 이용자 수입니다. PC 게임은 스팀 동시 접속자로 많이 봅니다.",
+         "인벤 게시판이 조용하다는 글이 나왔지만, 게시판 글 수는 DAU와 같지 않습니다. 출시 성과는 동시 접속자 같은 숫자로 따로 확인해야 합니다."
+        ]
+       ],
+       "date": "2026-12-12"
+      }
+     ]
+    },
+    "launches": [
+     {
+      "k": "launch",
+      "g": "일랜시아 모바일",
+      "plat": "모바일·PC",
+      "co": "게임듀오(넥슨 원작)",
+      "start": "2026-12-01",
+      "note": "1999년 PC MMORPG를 모바일로 옮긴 게임입니다. 사전예약 30만 명을 넘겼습니다.",
+      "s": [
+       [
+        "인벤 12월 기대작",
+        "https://www.inven.co.kr/webzine/news/?news=323982"
+       ],
+       [
+        "게임와이 12월 출시작",
+        "http://www.gamey.kr/news/articleView.html?idxno=3020047"
+       ]
+      ]
+     },
+     {
+      "k": "launch",
+      "g": "프리스타일 풋볼 2",
+      "plat": "PC·PS5·Xbox",
+      "co": "조이시티",
+      "start": "2026-12-03",
+      "note": "5대5 팀 축구 게임입니다. 상위 에디션 구매자는 11월 30일부터 먼저 접속했습니다.",
+      "s": [
+       [
+        "게임뷰 12월 신작 5종",
+        "https://www.gamevu.co.kr/news/articleView.html?idxno=62638"
+       ]
+      ]
+     },
+     {
+      "k": "launch",
+      "g": "쁘띠플래닛",
+      "plat": "PC·모바일",
+      "co": "호요버스",
+      "start": "2026-12-04",
+      "note": "씨앗으로 작은 행성을 가꾸는 생활 시뮬레이션입니다. 스위치 2 버전은 내년에 나옵니다.",
+      "s": [
+       [
+        "게임뷰 12월 신작 5종",
+        "https://www.gamevu.co.kr/news/articleView.html?idxno=62638"
+       ]
+      ]
+     },
+     {
+      "k": "launch",
+      "g": "천상비M2",
+      "plat": "모바일",
+      "co": "세시소프트",
+      "start": "2026-12-08",
+      "note": "무협 MMORPG입니다. 출석·접속 이벤트와 서버 랭킹 보상으로 시작했습니다.",
+      "s": [
+       [
+        "루리웹 12월 출시 목록",
+        "https://m.ruliweb.com/news/read/232580"
+       ],
+       [
+        "인벤 출시 이벤트",
+        "https://www.inven.co.kr/webzine/news/?news=324366"
+       ]
+      ]
+     },
+     {
+      "k": "launch",
+      "g": "스페셜포스2 S.K.I.L.L.",
+      "plat": "PC",
+      "co": "버티고우 게임즈(파파야플레이)",
+      "start": "2026-12-08",
+      "note": "11월 17일부터 사전예약을 받았고, 인벤 사전예약 페이지에 12월 8일 출시 완료로 올라 있습니다.",
+      "s": [
+       [
+        "인벤 사전예약 기사",
+        "https://www.inven.co.kr/webzine/news/?news=323742"
+       ],
+       [
+        "인벤 사전예약 Pick",
+        "https://pick.inven.co.kr/"
+       ]
+      ]
+     },
+     {
+      "k": "launch",
+      "g": "다크에덴R",
+      "plat": "",
+      "co": "플레이웍스",
+      "start": "2026-12-10",
+      "note": "다크에덴을 다시 만든 MMORPG입니다. 인벤 사전예약 페이지에 12월 10일 출시 완료로 올라 있습니다.",
+      "s": [
+       [
+        "인벤 사전예약 Pick",
+        "https://pick.inven.co.kr/campaign/999/DarkdednR"
+       ]
+      ]
+     },
+     {
+      "k": "launch",
+      "g": "진격의 거인 3",
+      "plat": "PC·PS5·Xbox·스위치 2",
+      "co": "코에이테크모",
+      "start": "2026-12-10",
+      "note": "원작 전체 이야기를 담은 액션 게임입니다.",
+      "s": [
+       [
+        "인벤 12월 기대작",
+        "https://www.inven.co.kr/webzine/news/?news=323982"
+       ]
+      ]
+     },
+     {
+      "k": "launch",
+      "g": "패스 오브 엑자일 2",
+      "plat": "PC·PS5·Xbox",
+      "co": "카카오게임즈(국내 서비스)",
+      "start": "2026-12-12",
+      "note": "1.0 정식 출시와 함께 무료로 바뀌었습니다. 첫날 반응은 커뮤니티 반응 탭에 있습니다.",
+      "s": [
+       [
+        "인벤 12월 기대작",
+        "https://www.inven.co.kr/webzine/news/?news=323982"
+       ]
+      ]
+     },
+     {
+      "k": "launch",
+      "g": "실버 팰리스",
+      "plat": "PC·PS5·모바일",
+      "co": "엘리멘타",
+      "start": "2026-12-14",
+      "note": "빅토리아풍 도시가 배경인 오픈월드 추리 액션 RPG입니다. 글로벌 사전예약 2,500만 명을 넘겼습니다.",
+      "s": [
+       [
+        "게임와이 12월 출시작",
+        "http://www.gamey.kr/news/articleView.html?idxno=3020047"
+       ],
+       [
+        "게임뷰 12월 신작 5종",
+        "https://www.gamevu.co.kr/news/articleView.html?idxno=62638"
+       ]
+      ]
+     },
+     {
+      "k": "launch",
+      "g": "마법사의 밤",
+      "plat": "PC",
+      "co": "타입문",
+      "start": "2026-12-24",
+      "note": "루리웹 12월 출시 목록에 PC 게임으로 올라 있습니다.",
+      "s": [
+       [
+        "루리웹 12월 출시 목록",
+        "https://m.ruliweb.com/news/read/232580"
+       ]
+      ]
+     },
+     {
+      "k": "prereg",
+      "g": "프리즈본 키우기 : 방치형 얼음땡 RPG",
+      "plat": "",
+      "co": "",
+      "start": null,
+      "end": "2026-12-16",
+      "note": "인벤 사전예약 페이지에 12월 16일 출시 예정으로 올라 있습니다. 회사와 플랫폼은 그 페이지에 없습니다.",
+      "s": [
+       [
+        "인벤 사전예약 Pick",
+        "https://pick.inven.co.kr/"
+       ]
+      ]
+     },
+     {
+      "k": "prereg",
+      "g": "에이카 온라인 클래식 서버",
+      "plat": "PC",
+      "co": "한빛소프트",
+      "start": "2026-12-10",
+      "end": "2027-01-05",
+      "note": "오래된 PC MMORPG의 클래식 서버입니다. 1월 5일에 문을 엽니다.",
+      "s": [
+       [
+        "인벤 12.11 기사",
+        "https://www.inven.co.kr/webzine/news/?news=324448"
+       ]
+      ]
+     },
+     {
+      "k": "prereg",
+      "g": "네버엔딩 가디언",
+      "plat": "",
+      "co": "",
+      "start": null,
+      "end": "2027-01-06",
+      "note": "인벤 사전예약 페이지에 1월 6일 출시 예정으로 올라 있습니다. 회사와 플랫폼은 그 페이지에 없습니다.",
+      "s": [
+       [
+        "인벤 사전예약 Pick",
+        "https://pick.inven.co.kr/"
+       ]
+      ]
+     },
+     {
+      "k": "prereg",
+      "g": "오딘Q: 발키리스콜",
+      "plat": "모바일·PC",
+      "co": "카카오게임즈",
+      "start": "2026-12-29",
+      "end": "2027-01-26",
+      "note": "한국·대만·일본에 같은 날 나오는 MMORPG입니다. 사전예약은 12월 29일 오전 11시에 시작합니다.",
+      "s": [
+       [
+        "인벤 11.24 기사",
+        "https://www.inven.co.kr/webzine/news/?news=323745"
+       ]
+      ]
+     },
+     {
+      "k": "test",
+      "g": "신더시티",
+      "plat": "PC(스팀)",
+      "co": "빅파이어게임즈 / 엔씨",
+      "start": "2026-12-04",
+      "end": "2026-12-06",
+      "when": "12.04–12.06 알파 테스트",
+      "note": "무너진 서울이 배경인 오픈월드 슈터입니다. 정식 출시일은 아직 없습니다.",
+      "s": [
+       [
+        "인벤 12월 기대작",
+        "https://www.inven.co.kr/webzine/news/?news=323982"
+       ]
+      ]
+     },
+     {
+      "k": "test",
+      "g": "게이트 오브 게이츠",
+      "plat": "모바일·PC",
+      "co": "웹젠",
+      "start": null,
+      "end": null,
+      "when": "12월 중 CBT, 날짜 미정",
+      "note": "전략 디펜스 게임입니다. 11월 19일부터 참가 신청을 받았고 추첨으로 뽑습니다. 2027년 출시 예정입니다.",
+      "s": [
+       [
+        "인벤 11.17 기사",
+        "https://www.inven.co.kr/webzine/news/?news=323454"
+       ]
+      ]
+     },
+     {
+      "k": "test",
+      "g": "디펜스 게임의 폭군이 되었다: LAST STAGE",
+      "plat": "모바일",
+      "co": "웹젠",
+      "start": null,
+      "end": null,
+      "when": "CBT 신청 중, 테스트 날짜 미정",
+      "note": "지휘 전략 RPG입니다. 테스트 일정은 따로 알린다고 했습니다. 2027년 출시 예정입니다.",
+      "s": [
+       [
+        "인벤 11.17 기사",
+        "https://www.inven.co.kr/webzine/news/?news=323454"
+       ]
+      ]
+     },
+     {
+      "k": "test",
+      "g": "미래시: 보이지 않는 미래",
+      "plat": "",
+      "co": "스마일게이트",
+      "start": null,
+      "end": null,
+      "when": "1차 글로벌 CBT 신청 중, 테스트 날짜 미정",
+      "note": "실시간 턴제 수집형 RPG입니다. 12월 4일 신청 페이지를 열었고, 일정은 공식 디스코드와 X에 알린다고 했습니다.",
+      "s": [
+       [
+        "인벤 12.04 기사",
+        "https://www.inven.co.kr/webzine/news/?news=324230"
+       ]
+      ]
+     }
+    ],
+    "versus": [
+     {
+      "title": "모바일 MMORPG 3종",
+      "lead": "셋 다 매출 상위권 MMORPG지만, 이번 주에 매출을 만든 방법이 서로 달랐습니다.",
+      "ids": [
+       "lineagem",
+       "zeus",
+       "tembbal"
+      ],
+      "rows": [
+       [
+        "이번 주 매출 계기",
+        [
+         [
+          "12월 2일 기사·마법사 리부트와 클래스 체인지로 12월 1주 주간 매출이 9위에서 1위가 됐습니다.",
+          "https://www.gamevu.co.kr/news/articleView.html?idxno=63015"
+         ],
+         [
+          "출시 100일 피자헛 협업과 출석·미션 이벤트를 하고, 성장 재료는 패키지로 팝니다.",
+          "https://www.gamemeca.com/view.php?gid=1784615"
+         ],
+         [
+          "장비를 직접 만들어 거래소에 파는 구조입니다. 11월 29일 구글 매출 1위였습니다.",
+          "https://www.inven.co.kr/webzine/news/?news=324019"
+         ]
+        ]
+       ],
+       [
+        "업데이트·이벤트 주기",
+        [
+         [
+          "12.02 리부트 → 12.09 후속 손질 → 12.16 새 던전. 매주 수요일에 이어집니다.",
+          "https://www.playforum.net/news/articleView.html?idxno=636073"
+         ],
+         [
+          "12.02부터 100일 출석, 12.23까지 피자 이벤트, 12.31까지 협업입니다.",
+          "https://www.gamemeca.com/view.php?gid=1784615"
+         ],
+         [
+          "11.26 출시 3주차입니다. 이번 주에는 새벽 점검 시간에 대한 항의 글이 나왔습니다.",
+          "https://gall.dcinside.com/mgallery/board/view/?id=satisfy&no=10363&page=1"
+         ]
+        ]
+       ]
+      ],
+      "nacho": "리니지M은 기존 결제 이용자를 다시 부르는 업데이트, 제우스는 100일 이벤트와 협업으로 넓히기, 템빨은 거래 경제 자체가 콘텐츠입니다. 같은 장르라도 '무엇으로 매출을 만드나'가 다르면 불만도 다르게 나옵니다."
+     },
+     {
+      "title": "수집형 RPG 2종",
+      "lead": "둘 다 새 캐릭터가 이번 주 매출 계기였고, 내놓는 방식이 달랐습니다.",
+      "ids": [
+       "nikke",
+       "epic7"
+      ],
+      "rows": [
+       [
+        "이번 주 매출 계기",
+        [
+         [
+          "겨울 한정 SSR을 12월 3일과 10일 한 주 간격으로 두 명 냈습니다(키리는 12.31까지).",
+          "https://www.inven.co.kr/webzine/news/?news=324125"
+         ],
+         [
+          "새 속성 '에테르'와 신규 5성 프시케를 12월 10일에 내고 확률 업을 1월 7일까지 합니다.",
+          "https://www.inven.co.kr/webzine/news/?news=324512"
+         ]
+        ]
+       ],
+       [
+        "업데이트·이벤트 주기",
+        [
+         [
+          "한정 모집 2개가 겹쳐 돌고, 21일 누적 출석 2종을 함께 엽니다.",
+          "https://www.inven.co.kr/webzine/news/?news=324125"
+         ],
+         [
+          "11.26–12.17 픽업(세실리아)이 끝나기 전에 12.10 프시케 확률 업이 시작됐습니다.",
+          "https://www.inven.co.kr/webzine/news/?news=324512"
+         ]
+        ]
+       ]
+      ],
+      "nacho": "니케는 시즌 한정 캐릭터로 '지금 아니면 못 뽑는다'를 만들고, 에픽세븐은 새 속성으로 대전 메타를 바꿔 '써야 이긴다'를 만듭니다. 그래서 니케 글은 확률 불만, 에픽세븐 글은 상대법 이야기가 많았습니다."
+     }
+    ],
+    "oneLine": "**리니지M**은 직업 손질 한 번으로 주간 매출 **9위에서 1위**가 됐고, 도깨비의세계·템빨·제우스에서는 **보상과 게임 속 경제**를 두고 불만이 나온 한 주였습니다."
+   }
+  }
+ ],
+ "companies": {
+  "asof": "2026-12-13",
+  "how": "게임잡·각 회사 채용 사이트에서 진행 중 공고 수를 읽고, 공고가 많은 순서로 놓았습니다. 사업·마케팅·운영 공고만 골랐고, 경력 조건은 공고에 적힌 그대로입니다. 공고는 금방 닫히니 지원 전에 원문을 다시 확인해 주세요.",
+  "list": [
+   {
+    "name": "크래프톤",
+    "aliases": [
+     "크래프톤",
+     "KRAFTON"
+    ],
+    "pc": [
+     "배틀그라운드"
+    ],
+    "open": [
+     "진행 82건",
+     "게임잡 12.12",
+     "https://www.gamejob.co.kr/Company/Detail?M=22302337"
+    ],
+    "jobs": [
+     [
+      "2027 채용연계형 인턴십 (사업 직군 포함, 100명 이상)",
+      "신입 · 10.13–10.23 접수, 마감",
+      "https://www.newsworks.co.kr/news/articleView.html?idxno=856331"
+     ]
+    ],
+    "note": "게임잡 첫 화면에는 사업·마케팅·운영 공고가 없었습니다. 신입은 10월 인턴 공채로 뽑았습니다."
+   },
+   {
+    "name": "컴투스",
+    "aliases": [
+     "컴투스"
+    ],
+    "pc": [],
+    "open": [
+     "진행 71건",
+     "컴투스 채용 사이트",
+     "https://career.com2us.com/ko/apply"
+    ],
+    "jobs": [
+     [
+      "[서머너즈워:천공의아레나] 사업개발 및 법인관리",
+      "신입/3년 이상",
+      "https://career.com2us.com/ko/o/245964",
+      ""
+     ],
+     [
+      "서머너즈워 차기 RPG 개발PM",
+      "신입/3년 이하",
+      "https://career.com2us.com/ko/o/245508",
+      ""
+     ],
+     [
+      "[서머너즈워 IP] 글로벌 게임 마케터",
+      "4년 이상",
+      "https://career.com2us.com/ko/o/243914"
+     ]
+    ],
+    "note": "이번에 읽은 회사 중 신입이 지원할 수 있는 사업 쪽 공고가 가장 많았습니다."
+   },
+   {
+    "name": "스마일게이트",
+    "aliases": [
+     "스마일게이트"
+    ],
+    "pc": [
+     "로스트아크"
+    ],
+    "open": [
+     "진행 53건",
+     "게임잡",
+     "https://gamejob.co.kr/Company/Detail?M=18140850"
+    ],
+    "jobs": [
+     [
+      "[LOST ARK Mobile] 사업PM 담당 (12.09 등록)",
+      "경력 10년 이상",
+      "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287743"
+     ],
+     [
+      "[LOST ARK Mobile] 운영기획(GM) 담당",
+      "경력 2년 이상",
+      "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287090"
+     ],
+     [
+      "[LOST ARK Mobile] Community Manager 담당",
+      "경력 2년 이상",
+      "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287089"
+     ]
+    ],
+    "note": "로스트아크 모바일 사업·운영 자리를 한꺼번에 뽑고 있습니다. 첫 화면에 신입 공고는 없었습니다."
+   },
+   {
+    "name": "넥슨",
+    "aliases": [
+     "넥슨",
+     "넥슨게임즈",
+     "넥슨코리아"
+    ],
+    "pc": [
+     "FC온라인",
+     "서든어택",
+     "메이플스토리"
+    ],
+    "open": [
+     "진행 39건",
+     "게임잡",
+     "https://www.gamejob.co.kr/Company/Detail?M=11527672"
+    ],
+    "jobs": [
+     [
+      "[넥슨] 사업·해외사업 전 분야 모집",
+      "경력 · 상시",
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50444350"
+     ],
+     [
+      "[해외전략본부] 해외라이브OPS실 서브컬쳐 로컬라이제이션(영어)",
+      "신입·경력 · 상시",
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50412972",
+      ""
+     ],
+     [
+      "[미디어커넥티드본부] 라이브 방송 스튜디오 어시스턴트 (인턴)",
+      "경력무관 · 상시",
+      "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287650"
+     ]
+    ],
+    "note": "사업 쪽은 경력 상시 채용이 많고, 신입은 라이브 운영·인턴 자리에서 보입니다(잡코리아 12.03 저장본·게임잡)."
+   },
+   {
+    "name": "엔씨",
+    "aliases": [
+     "엔씨",
+     "NC",
+     "엔씨소프트"
+    ],
+    "pc": [
+     "리니지 클래식"
+    ],
+    "open": [
+     "진행 27건",
+     "게임잡 12.13",
+     "https://www.gamejob.co.kr/Company/Detail?M=11525247"
+    ],
+    "jobs": [
+     [
+      "[NC] 글로벌 신규시장 발굴 및 사업PM",
+      "경력 3년 이상 · ~02.07",
+      "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287717"
+     ],
+     [
+      "[NC][AION2] 빌드 관리 PM",
+      "경력 2년 이상 · ~12.16",
+      "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287453"
+     ]
+    ],
+    "note": "첫 화면에 인턴 공고는 없었습니다."
+   },
+   {
+    "name": "웹젠",
+    "aliases": [
+     "웹젠"
+    ],
+    "pc": [],
+    "open": [
+     "진행 12건",
+     "게임잡",
+     "https://www.gamejob.co.kr/Company/Detail?M=11525476"
+    ],
+    "jobs": [
+     [
+      "AI 마케팅 디자이너(기획)",
+      "신입/경력",
+      "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=282333",
+      ""
+     ]
+    ],
+    "note": "신작 두 개(게이트 오브 게이츠, 디겜폭)의 CBT를 준비하고 있습니다."
+   },
+   {
+    "name": "카카오게임즈",
+    "aliases": [
+     "카카오게임즈"
+    ],
+    "pc": [],
+    "open": [
+     "진행 5건",
+     "카카오게임즈 채용 사이트",
+     "https://recruit.kakaogames.com/ko/joinjuskr"
+    ],
+    "jobs": [],
+    "note": "지금 열린 사업·마케팅 공고는 없습니다. 최근 '수집형/방치형 RPG 마케팅PM(신입/경력)'과 언론PR·SNS 홍보 체험형 인턴이 있었고 모두 마감됐습니다."
+   },
+   {
+    "name": "넷마블",
+    "aliases": [
+     "넷마블"
+    ],
+    "pc": [],
+    "open": [
+     "진행 2건",
+     "게임잡",
+     "https://www.gamejob.co.kr/Company/Detail?M=11931475"
+    ],
+    "jobs": [
+     [
+      "2027 채용전환형 인턴십 (사업PM·보안)",
+      "신입 · 12.17 오후 5시 마감",
+      "https://www.job-post.co.kr/news/articleView.html?idxno=243988",
+      "2026-12-17"
+     ]
+    ],
+    "note": "공고 수는 적지만 지금 신입이 바로 지원할 수 있는 사업PM 인턴입니다. 2027년 2월 16일부터 10주 근무입니다."
+   }
+  ]
+ },
+ "termCards": {
+  "NRU": {
+   "tip": "N은 New(새로). 새로 들어온 사람 수입니다.",
+   "formula": "NRU = 기간 안에 새로 가입한 이용자 수"
+  },
+  "리텐션": {
+   "tip": "Retain은 '붙잡아 두다'. 며칠 뒤에도 남아 있나를 봅니다.",
+   "formula": "D7 리텐션 = 7일 뒤 다시 들어온 사람 ÷ 처음 들어온 사람"
+  },
+  "ARPPU": {
+   "tip": "PPU는 Paying User. 돈 낸 사람 1명당 평균입니다. ARPU는 안 낸 사람까지 다 넣어 나눕니다.",
+   "formula": "ARPPU = 매출 ÷ 결제한 사람 수"
+  },
+  "업데이트 효과 지속 기간": {
+   "tip": "업데이트 '약발'이 몇 주 가나를 봅니다.",
+   "formula": "업데이트 전 수준으로 돌아오기까지 걸린 주 수"
+  },
+  "재화 소스와 싱크": {
+   "tip": "소스는 수도꼭지, 싱크는 배수구. 들어오는 물이 더 많으면 값이 떨어집니다.",
+   "formula": "들어오는 양 > 빠지는 양 → 시세 하락"
+  },
+  "작업장·RMT": {
+   "tip": "RMT는 Real Money Trading. 게임 재화를 현금으로 사고팝니다.",
+   "formula": ""
+  },
+  "유료·무료 재화 분리": {
+   "tip": "돈 주고 산 다이아와 놀아서 번 다이아는 쓸 수 있는 곳이 다릅니다.",
+   "formula": ""
+  },
+  "PUR": {
+   "tip": "PU는 Paying User, R은 Rate. 전체 중 돈 낸 사람의 비율입니다.",
+   "formula": "PUR = 결제한 사람 ÷ 전체 이용자, 매출 = 이용자 수 × PUR × ARPPU"
+  },
+  "UA": {
+   "tip": "User를 Acquire(데려오다). 광고·협업으로 새 사람을 데려오는 일입니다.",
+   "formula": "CPI(설치 1건당 비용) = 광고비 ÷ 설치 수"
+  },
+  "F2P 전환": {
+   "tip": "Free to Play. 들어오는 건 공짜, 돈은 아이템·편의 기능으로 법니다.",
+   "formula": ""
+  },
+  "DAU · CCU": {
+   "tip": "D는 Daily(하루), CC는 Concurrent(같은 순간). 하루 들어온 사람과 같은 시각에 접속한 사람입니다.",
+   "formula": "하루 DAU ≥ 그날 가장 높은 CCU"
+  }
+ }
+}
+</script>
+
 <!-- 매주 업데이트 시 아래 JSON만 수정합니다 -->
 <script type="application/json" id="briefing-data">
 {
@@ -2774,11 +5067,20 @@ footer{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padd
 
 <div class="wrap">
   <header>
-    <span class="kicker">게임 장르 과제 · 매주 월요일 업데이트</span>
-    <h1>주간 게임 브리핑</h1>
-    <p class="lede">모바일 MMORPG와 수집형 RPG를 중심으로, 다른 장르와 PC·콘솔 신작, 업계 소식까지 한 주의 게임 기사를 요약합니다.</p>
+    <span class="kicker">주간 브리핑 · 커뮤니티 반응 · 주간 분석 · 채용 · 지표 노트</span>
+    <h1>게임 분석</h1>
+    <p class="lede">모바일 MMORPG와 수집형 RPG를 중심으로 한 주의 게임 기사와 순위를 요약하고, 순위 상위 게임의 커뮤니티 반응과 이번 주 분석, 채용공고와 지표 노트를 함께 봅니다.</p>
   </header>
 
+  <div class="views" role="tablist" aria-label="보기 선택">
+    <button type="button" role="tab" id="tab-brief" aria-controls="v-brief" aria-selected="true">주간 브리핑</button>
+    <button type="button" role="tab" id="tab-react" aria-controls="v-react" aria-selected="false" tabindex="-1">커뮤니티 반응</button>
+    <button type="button" role="tab" id="tab-anal" aria-controls="v-anal" aria-selected="false" tabindex="-1">주간 분석</button>
+    <button type="button" role="tab" id="tab-jobs" aria-controls="v-jobs" aria-selected="false" tabindex="-1">채용</button>
+    <button type="button" role="tab" id="tab-terms" aria-controls="v-terms" aria-selected="false" tabindex="-1">지표 노트</button>
+  </div>
+
+  <div class="view" id="v-brief" role="tabpanel" aria-labelledby="tab-brief">
   <nav class="links" aria-label="사이트 바로가기">
     <a href="https://game.mobileindex.com/chart/real?tag=tc1061&amp;mkt=all&amp;ct=kr&amp;rc=gross" target="_blank" rel="noopener"><span class="ln">모바일인덱스<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2h6v6M10 2L3 9"/></svg></span><span class="ld">실시간 매출 순위</span></a>
     <a href="https://www.gametrics.com" target="_blank" rel="noopener"><span class="ln">게임트릭스<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2h6v6M10 2L3 9"/></svg></span><span class="ld">PC방 점유율 순위</span></a>
@@ -2788,13 +5090,15 @@ footer{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padd
   </nav>
 
   <section class="ranks" aria-labelledby="rk">
-    <div class="sh"><h2 id="rk">최신 순위</h2><span class="r">과제 대상(MMORPG · 수집형)은 굵게 표시</span></div>
+    <div class="sh"><h2 id="rk">최신 순위</h2><span class="r">MMORPG · 수집형은 굵게 표시</span></div>
     <div class="rgrid">
       <div class="rcard" id="rank-mobile">
         <h3><span class="mh">모바일 매출 <span class="seg" role="group" aria-label="마켓 선택"><button type="button" data-mkt="mobile" aria-pressed="true">구글플레이</button><button type="button" data-mkt="ios" aria-pressed="false">앱스토어</button></span></span> <small id="mAsof"></small></h3>
+        <div class="rfil" id="mFil" role="group" aria-label="장르로 거르기"></div>
         <ol class="rl cols" id="mList"></ol>
+        <button type="button" class="rmore" id="mMore"></button>
         <div class="pubs" id="mPubs"></div>
-        <p class="note">출처 <a id="mSrc" href="#" target="_blank" rel="noopener">모바일인덱스 GAME</a>. 장르는 기사·스토어 정보를 바탕으로 정리했습니다. 게임 이름을 누르면 플레이 노트를 쓸 수 있습니다.</p>
+        <p class="note">출처 <a id="mSrc" href="#" target="_blank" rel="noopener">모바일인덱스 GAME</a>. 장르는 기사·스토어 정보를 바탕으로 정리했습니다.</p>
       </div>
       <div class="rcard" id="rank-pc">
         <h3>PC방 점유율 <small id="pAsof"></small></h3>
@@ -2804,75 +5108,121 @@ footer{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padd
     </div>
   </section>
 
-  <section class="up" id="upcoming" aria-labelledby="upt">
-    <div class="sh"><h2 id="upt">다가올 일정</h2><span class="r">기사에 나온 출시·업데이트·행사 일정 · 지난 일정은 자동으로 숨김</span></div>
-    <ul class="ul" id="upList"></ul>
-  </section>
-
-  <section class="notes" id="notes" aria-labelledby="nt">
-    <div class="sh"><h2 id="nt">플레이 노트</h2><span class="r">이 기기의 브라우저에 자동 저장됩니다</span></div>
-    <div class="nwrap">
-      <aside class="nside">
-        <label class="fl" for="gameInput">게임 선택</label>
-        <div class="pick">
-          <input id="gameInput" list="gameOpts" placeholder="게임 이름 검색 또는 직접 입력" autocomplete="off">
-          <button type="button" class="btn" id="openNote">열기</button>
-        </div>
-        <datalist id="gameOpts"></datalist>
-        <p class="hint">순위표에서 게임 이름을 눌러도 바로 열립니다.</p>
-        <div class="fl" style="margin-top:6px">내 노트 <span id="noteCount"></span></div>
-        <ul class="nlist" id="noteList"></ul>
-        <div class="bk" id="backupRow">
-          <button type="button" class="lnk" id="exportAll">전체 노트 저장(.md)</button>
-          <button type="button" class="lnk" id="backupJson">백업 파일 저장</button>
-          <label class="lnk" for="importJson">백업 불러오기</label>
-          <input type="file" id="importJson" accept="application/json,.json" hidden>
-        </div>
-      </aside>
-      <div class="ned" id="editor">
-        <div class="empty" id="emptyState">
-          <b>아직 열린 노트가 없습니다</b>
-          <span>왼쪽에서 게임을 고르거나, 순위표에서 게임 이름을 눌러 플레이 후기를 적어 보세요.</span>
-        </div>
-        <form id="noteForm" hidden autocomplete="off">
-          <div class="nh">
-            <div><h3 id="nGame"></h3><span class="sm" id="nMeta"></span></div>
-            <div class="stars" id="stars" role="radiogroup" aria-label="별점"></div>
-          </div>
-          <div class="g2">
-            <label class="f"><span>플레이 날짜</span><input type="date" id="f_date"></label>
-            <label class="f"><span>플레이 시간</span><input id="f_time" placeholder="예: 2시간, 레벨 30까지"></label>
-          </div>
-          <label class="f"><span>한 줄 평</span><input id="f_one" placeholder="이 게임을 한 문장으로 소개한다면?"></label>
-          <label class="f"><span>장르 특징</span><textarea id="f_genre" rows="3" placeholder="성장 방식, 전투, 자동사냥, 길드·PvP 등 이 장르다운 점"></textarea></label>
-          <div class="g2">
-            <label class="f"><span>좋았던 점</span><textarea id="f_good" rows="4"></textarea></label>
-            <label class="f"><span>아쉬운 점</span><textarea id="f_bad" rows="4"></textarea></label>
-          </div>
-          <label class="f"><span>과금 구조 · BM</span><textarea id="f_bm" rows="3" placeholder="패스, 뽑기, 패키지 가격, 무과금으로 할 만한지 등"></textarea></label>
-          <label class="f"><span>자유 메모</span><textarea id="f_memo" rows="4"></textarea></label>
-          <div class="nf">
-            <span class="sm" id="saved">자동 저장</span>
-            <div class="acts">
-              <button type="button" class="btn ghost" id="copyNote">복사</button>
-              <button type="button" class="btn ghost dl" id="dlNote">파일로 저장</button>
-              <button type="button" class="btn ghost danger" id="delNote">삭제</button>
-              <span class="confirm" id="delConfirm" hidden>정말 삭제할까요? <button type="button" class="lnk" id="delYes">삭제</button> <button type="button" class="lnk" id="delNo">취소</button></span>
-            </div>
-          </div>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <nav class="weeknav" id="weeknav" aria-label="주차 넘기기">
-    <button type="button" class="wbtn" id="wPrev" aria-label="지난주 기사"><span aria-hidden="true">←</span><span class="wl">지난주</span></button>
-    <div class="wmid"><b id="wNow"></b><div class="wdots" id="wDots"></div></div>
-    <button type="button" class="wbtn" id="wNext" aria-label="다음 주 기사"><span class="wl">다음 주</span><span aria-hidden="true">→</span></button>
-  </nav>
+  <nav class="weeknav" id="weeknav" aria-label="주차 목록"></nav>
   <div id="weeks" style="display:flex;flex-direction:column;gap:52px"></div>
 
   <footer>매주 월요일 아침에 지난주(월~일) 기사와 최신 순위로 업데이트됩니다. 요약은 각 웹진 기사를 바탕으로 직접 작성했으며, 자세한 내용은 기사 제목을 눌러 원문에서 확인하시기 바랍니다.</footer>
+  </div>
+
+  <div class="view" id="v-react" role="tabpanel" aria-labelledby="tab-react" hidden>
+    <section class="rx" aria-labelledby="rxh">
+      <div class="sh"><h2 id="rxh">커뮤니티 반응</h2><span class="r" id="rxRange"></span></div>
+      <form class="find" id="rxFindForm" role="search" autocomplete="off">
+        <label for="rxQ" class="sr">게임 이름으로 찾기</label>
+        <input type="search" id="rxQ" list="rxNames" placeholder="게임 이름으로 찾기 (예: 니케, 리니지, poe2)">
+        <datalist id="rxNames"></datalist>
+        <button type="submit">찾기</button>
+      </form>
+      <div id="rxFind" aria-live="polite"></div>
+      <div class="rx-top">
+        <div class="gwrap"><div class="gleg" id="gleg" aria-label="게임별 분위기 수"></div>
+        <div class="gtabs" id="gtabs" role="tablist" aria-label="게임 선택"></div></div>
+        <label class="rx-wk">주차 <select id="rxWk"></select></label>
+      </div>
+      <div id="rxView" aria-live="polite" style="display:flex;flex-direction:column;gap:18px"></div>
+    </section>
+    <section class="rx" aria-labelledby="axh">
+      <div class="sh"><h2 id="axh">어디서 읽었나</h2><span class="r">이번 주에 읽은 곳</span></div>
+      <div class="rcd"><ul class="acc" id="rxAccess"></ul><p class="mt" id="rxMethod"></p></div>
+    </section>
+  </div>
+
+  <div class="view" id="v-anal" role="tabpanel" aria-labelledby="tab-anal" hidden>
+    <section class="rx" aria-labelledby="an0">
+      <div class="sh"><h2 id="an0">이번 주 한 줄</h2><span class="r" id="anRange"></span></div>
+      <div class="kong-hi" id="anKongHi"></div>
+    </section>
+    <section class="rx" aria-labelledby="anCalH">
+      <div class="sh"><h2 id="anCalH">달력</h2><span class="r">날짜를 누르면 그날 항목이 아래에 나옵니다</span></div>
+      <div class="mcal rcd">
+        <div class="mc-top">
+          <button type="button" class="mc-nav" id="mcPrev" aria-label="지난달">◀</button>
+          <b id="mcTitle" aria-live="polite"></b>
+          <button type="button" class="mc-nav" id="mcNext" aria-label="다음달">▶</button>
+        </div>
+        <div class="mc-legend" id="mcLegend" role="group" aria-label="달력에 보일 항목"></div>
+        <div class="mc-grid" id="mcGrid" role="grid" aria-labelledby="mcTitle"></div>
+        <p class="mt mc-foot">옆으로 밀거나 ◀ ▶를 누르면 달이 바뀝니다. 날짜가 정해진 항목만 넣었습니다.</p>
+      </div>
+      <div class="rcd mc-day" id="mcDay" aria-live="polite"></div>
+    </section>
+    <section class="rx" aria-labelledby="an15">
+      <div class="sh"><h2 id="an15">이번 주 이슈 3개</h2><span class="r">나쵸의 한 줄 해설</span></div>
+      <div id="anLens" style="display:flex;flex-direction:column;gap:12px"></div>
+    </section>
+    <section class="rx" aria-labelledby="anMore">
+      <div class="sh"><h2 id="anMore">더 보기</h2><span class="r">누르면 펼쳐집니다</span></div>
+      <div class="folds">
+        <details class="fold"><summary><b>나머지 이슈</b><span id="anMoreN"></span></summary><div class="fbody" id="anLensMore"></div></details>
+        <details class="fold"><summary><b>이번 주 내 시각</b><span id="anInsN"></span></summary><div class="fbody"><div class="rcd verdict" id="anInsight"></div></div></details>
+        <details class="fold"><summary><b>신작·사전예약·테스트</b><span id="anLaunchNote"></span></summary><div class="fbody">
+          <div class="rx-grid" id="anLaunch"></div>
+          <div class="rcd"><details class="past"><summary id="anLaunchPastSum">이번 달 나온 게임</summary><ol class="lch" id="anLaunchPast"></ol></details></div></div></details>
+        <details class="fold"><summary><b>비슷한 게임 비교</b><span id="anVsN"></span></summary><div class="fbody" id="anVs"></div></details>
+        <details class="fold"><summary><b>순위 변동 해설</b><span id="anRankAsof"></span></summary><div class="fbody">
+          <div class="rx-grid"><div class="rcd"><h3 class="sec">모바일 매출 · 상위 20위</h3><ol class="mv" id="anMob"></ol></div>
+          <div class="rcd"><h3 class="sec">PC방 점유율 · 상위 10위</h3><ol class="mv" id="anPc"></ol></div></div>
+          <p class="mt">변동은 브리핑에 실린 이전 순위와 비교한 것입니다. 이유는 같은 기간 기사에서 찾은 것만 적었고, 찾지 못한 게임은 비워 두었습니다.</p></div></details>
+        <details class="fold"><summary><b>BM·이벤트 기록</b><span id="anBmN"></span></summary><div class="fbody">
+          <div class="rcd tblwrap"><table class="bm"><thead><tr><th>게임</th><th>기간</th><th>종류</th><th>내용</th></tr></thead><tbody id="anBm"></tbody></table></div></div></details>
+        <details class="fold"><summary><b>출시·업데이트 전후 반응 비교</b><span id="anCmpN"></span></summary><div class="fbody" id="anCmp"></div></details>
+      </div>
+    </section>
+  </div>
+  <div class="view" id="v-jobs" role="tabpanel" aria-labelledby="tab-jobs" hidden>
+    <section class="rx" aria-labelledby="jb1">
+      <div class="sh"><h2 id="jb1">지금 신입이 지원할 수 있는 공고</h2><span class="r" id="anCoAsof"></span></div>
+      <div class="rcd" id="anCoNow"></div>
+    </section>
+    <section class="rx" aria-labelledby="jb2">
+      <div class="sh"><h2 id="jb2">관심 회사 따라보기</h2><span class="r">채용공고 많은 순</span></div>
+      <div class="cos" id="anCo"></div>
+      <p class="mt" id="anCoHow"></p>
+    </section>
+  </div>
+  <div class="view" id="v-terms" role="tabpanel" aria-labelledby="tab-terms" hidden>
+    <section class="rx" aria-labelledby="tm1">
+      <div class="sh"><h2 id="tm1">지표 노트</h2><span class="r" id="tmCount"></span></div>
+      <p class="mt">주간 분석의 이슈에서 나온 용어가 주마다 쌓입니다. 용어마다 어느 주, 어느 이슈에서 나왔는지 함께 적었습니다.</p>
+      <div class="tmode" role="group" aria-label="지표 노트 보기 방식"><button type="button" data-m="list" aria-pressed="true">용어 보기</button><button type="button" data-m="cards" aria-pressed="false">카드로 외우기</button><button type="button" data-m="quiz" aria-pressed="false">퀴즈로 확인</button></div>
+      <div id="tmListWrap" style="display:flex;flex-direction:column;gap:14px">
+        <form class="find" id="tmFindForm" role="search" autocomplete="off" onsubmit="return false">
+          <label for="tmQ" class="sr">용어 찾기</label>
+          <input type="search" id="tmQ" placeholder="용어 찾기 (예: ARPPU, 리텐션)">
+        </form>
+        <div class="terms-all" id="tmIdx"></div>
+        <div id="tmList" style="display:flex;flex-direction:column;gap:14px"></div>
+        <p class="mt" id="tmEmpty" hidden>찾는 용어가 아직 없습니다.</p>
+      </div>
+      <div id="tmCards" hidden style="display:flex;flex-direction:column;gap:14px">
+        <div class="rcd qzset">
+          <div class="fcnum" id="fcNum"></div>
+          <div class="qzsc" role="group" aria-label="카드 범위" id="fcScope"></div>
+          <div class="qzgo"><button type="button" id="fcStart" class="pri">카드 넘기기 시작</button></div>
+          <p class="mt" style="margin:0">헷갈린 카드는 곧 다시 나오고, 아는 카드는 1일 → 3일 → 7일 → 14일 → 30일 뒤로 점점 늦게 나옵니다. 기록은 이 기기의 브라우저에만 남습니다.</p>
+        </div>
+        <div class="rcd fc" id="fcCard" hidden></div>
+      </div>
+      <div id="tmQuiz" hidden style="display:flex;flex-direction:column;gap:14px">
+        <div class="rcd qzset">
+          <div class="qzsc" role="group" aria-label="문제 범위" id="qzScope"></div>
+          <div class="qzgo"><button type="button" id="qzStart">문제 풀기</button><span class="mt" id="qzStat"></span></div>
+          <p class="mt" style="margin:0">점수와 틀린 문제 기록은 이 기기의 브라우저에만 남습니다.</p>
+        </div>
+        <div class="rcd qz" id="qzCard" hidden aria-live="polite"></div>
+      </div>
+    </section>
+  </div>
 </div>
 
 <script>
@@ -2887,165 +5237,669 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const bold = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 const SUMCAT = {'MMORPG':'c-mmo','수집형 RPG':'c-gacha','모바일 · 기타':'c-mobile','PC · 콘솔':'c-pc','업계 · 행사':'c-biz','순위':'c-rank'};
 function sumRow(t){ const k = t.indexOf(':'); if (k > 0 && k < 14) { const lab = t.slice(0,k).trim(); return `<div class="row ${SUMCAT[lab]||''}"><dt>${esc(lab)}</dt><dd>${bold(t.slice(k+1).trim())}</dd></div>`; } return `<div class="row"><dt></dt><dd>${bold(t)}</dd></div>`; }
+let mGen = '전체', mAll = false;
+const M_TOP = 12;
 let MKT = 'mobile';
 try { if (localStorage.getItem('gb-mkt') === 'ios' && D.ranks.ios) MKT = 'ios'; } catch(e) {}
+if (!D.ranks.ios) document.querySelectorAll('[data-mkt]').forEach(b => b.hidden = true);
 function renderMobile(){
-  const m = D.ranks[MKT];
-  document.querySelectorAll('[data-mkt]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mkt === MKT));
+  const m = D.ranks[MKT] || D.ranks.mobile;
+  document.querySelectorAll('[data-mkt]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mkt === MKT)));
   $('#mAsof').textContent = m.asof + ' 기준' + (m.note ? ' · ' + m.note : '');
   $('#mSrc').href = m.url || 'https://www.mobileindex.com';
-  $('#mList').innerHTML = m.list.map(r =>
+  const cnt = {}; m.list.forEach(r => { cnt[r[2]] = (cnt[r[2]] || 0) + 1; });
+  const gens = Object.keys(cnt).filter(g => HL[g] || cnt[g] >= 5).sort((a, b) => (HL[b] ? 1 : 0) - (HL[a] ? 1 : 0) || cnt[b] - cnt[a]);
+  if (mGen !== '전체' && !cnt[mGen]) mGen = '전체';
+  $('#mFil').innerHTML = ['전체'].concat(gens).map(g => `<button type="button" class="${HL[g] || ''}" aria-pressed="${g === mGen}" data-g="${esc(g)}">${esc(g)}<span>${g === '전체' ? m.list.length : cnt[g]}</span></button>`).join('');
+  const rows = mGen === '전체' ? m.list : m.list.filter(r => r[2] === mGen);
+  const shown = (mGen === '전체' && !mAll) ? rows.slice(0, M_TOP) : rows;
+  $('#mList').innerHTML = shown.map(r =>
     `<li class="${HL[r[2]] ? 'hl ' + HL[r[2]] : ''}" title="${esc(r[3] || '')}"><span class="n">${r[0]}</span>${chg(m, r)}<span class="g">${esc(r[1])}</span><span class="k">${esc(r[2])}</span></li>`).join('');
-  const c = {};
-  m.list.forEach(r => { if (r[3]) c[r[3]] = (c[r[3]] || 0) + 1; });
-  const top = Object.entries(c).filter(x => x[1] > 1).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ko'));
+  const pc = {}; m.list.forEach(r => { if (r[3]) pc[r[3]] = (pc[r[3]] || 0) + 1; });
+  const top = Object.entries(pc).filter(x => x[1] > 1).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ko'));
   $('#mPubs').innerHTML = top.length ? `<b>퍼블리셔별 ${m.list.length}위 내 게임 수</b>` + top.map(([n, k]) => `<span>${esc(n)}<em>${k}</em></span>`).join('') : '';
-  document.dispatchEvent(new Event('ranks:render'));
+  const more = $('#mMore');
+  more.hidden = !(mGen === '전체' && rows.length > M_TOP);
+  more.textContent = mAll ? `상위 ${M_TOP}위만 보기` : `${M_TOP + 1}~${rows.length}위 더 보기`;
+  more.setAttribute('aria-expanded', String(mAll));
 }
-document.querySelectorAll('[data-mkt]').forEach(b => b.addEventListener('click', () => { if (!D.ranks[b.dataset.mkt]) return; MKT = b.dataset.mkt; try { localStorage.setItem('gb-mkt', MKT); } catch(e) {} renderMobile(); }));
+$('#mFil').addEventListener('click', e => { const b = e.target.closest('button[data-g]'); if (!b) return; mGen = b.dataset.g; renderMobile(); });
+document.querySelectorAll('[data-mkt]').forEach(b => b.addEventListener('click', () => { if (!D.ranks[b.dataset.mkt] || MKT === b.dataset.mkt) return; MKT = b.dataset.mkt; mGen = '전체'; mAll = false; try { localStorage.setItem('gb-mkt', MKT); } catch(e) {} renderMobile(); }));
+$('#mMore').addEventListener('click', () => { mAll = !mAll; renderMobile(); if (!mAll) $('#rank-mobile').scrollIntoView({block: 'nearest'}); });
 const p = D.ranks.pc;
 $('#pAsof').textContent = p.asof + ' 기준';
 $('#pList').innerHTML = p.list.map(r => `<li><span class="n">${r[0]}</span>${chg(p, r)}<span class="g">${esc(r[1])}</span><span class="k">${esc(r[2])}</span></li>`).join('');
 renderMobile();
-(function(){
-  const t0 = new Date(); t0.setHours(0,0,0,0);
-  const up = (D.upcoming || []).map(u => ({...u, t: new Date(u.date + 'T00:00:00')})).filter(u => u.t >= t0).sort((a, b) => a.t - b.t).slice(0, 12);
-  $('#upcoming').hidden = !up.length;
-  $('#upList').innerHTML = up.map(u => { const d = Math.round((u.t - t0) / 864e5); return `<li class="c-${esc(u.cat)}"><span class="d">${u.t.getMonth()+1}.${String(u.t.getDate()).padStart(2,'0')}</span><span class="dd">${d === 0 ? 'D-DAY' : 'D-' + d}</span><a href="${esc(u.url)}" target="_blank" rel="noopener"><span>${esc(u.title)}</span></a></li>`; }).join('');
-})();
 
+$('#weeknav').innerHTML = D.weeks.length > 1 ? '<span>주차</span>' + D.weeks.map(w => `<a href="#${esc(w.id)}">${esc(w.label)}</a>`).join('') : '';
+$('#weeknav').hidden = D.weeks.length < 2;
 
 $('#weeks').innerHTML = D.weeks.map(w => {
   const cats = CATS.map(([k, label]) => {
     const items = w.items.filter(i => i.cat === k);
     if (!items.length) return '';
-    return `<div class="cat c-${k}" id="${esc(w.id)}-${k}"><h3>${label} <span>${items.length}</span></h3><ul class="items">` + items.map(i => `
+    const KEEP = 2, main = items.slice(0, KEEP), rest = items.slice(KEEP);
+    return `<div class="cat c-${k}" id="${esc(w.id)}-${k}"><h3>${label} <span>${items.length}</span></h3><ul class="items">` + main.map(i => `
       <li><div class="meta"><b>${esc(i.src)}</b>${esc(i.date)}</div>
       <div><a class="ti" href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a>${i.tag ? `<span class="tag">${esc(i.tag)}</span>` : ''}
-      <p class="sum">${esc(i.sum)}</p></div></li>`).join('') + '</ul></div>';
+      <p class="sum">${esc(i.sum)}</p></div></li>`).join('') + '</ul>' +
+      (rest.length ? `<div class="etc"><b class="eh">그 외 소식</b><ul>` + rest.map(i => `
+      <li><details><summary><span class="em">${esc(i.date)}</span><span class="et">${esc(i.title)}</span></summary>
+      <p class="sum">${esc(i.sum)} <a class="ti2" href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.src)} 원문</a></p></details></li>`).join('') + '</ul></div>' : '') + '</div>';
   }).join('');
   return `<section class="week" id="${esc(w.id)}">
     <div class="sh"><h2>${esc(w.label)}</h2><span class="r">${esc(w.range)} · 기사 ${w.items.length}건</span></div>
     ${(w.summary||[]).length ? `<div class="digest" id="${esc(w.id)}-sum"><b class="dh">이번 주 요약</b><dl>${w.summary.map(sumRow).join('')}</dl></div>` : ''}
-    ${(w.insight||[]).length ? `<div class="point"><b>사업 시사점</b>${w.insight.map(t => `<p>${bold(t)}</p>`).join('')}</div>` : ''}
+    ${(w.insight||[]).length ? `<div class="points" id="${esc(w.id)}-insight">${w.insight.map(t => { const h = /^\*\*(.+?)\*\*\s*/.exec(t); return `<div class="point">${h ? `<b>${esc(h[1].replace(/:\s*$/,''))}</b>${bold(t.slice(h[0].length))}` : bold(t)}</div>`; }).join('')}</div>` : ''}
     ${cats}</section>`;
 }).join('');
-
-// 주차 넘기기: D.weeks는 최신 주차가 0번, 왼쪽(←)이 지난주
-const secs = [...document.querySelectorAll('#weeks > section.week')];
-let wi = Math.max(0, D.weeks.findIndex(w => location.hash.slice(1).startsWith(w.id)));
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-function showWeek(i, dx, scroll){
-  if (i < 0 || i >= secs.length) return;
-  wi = i;
-  secs.forEach((s, k) => { s.hidden = k !== i; s.classList.remove('slide'); });
-  if (dx) { const s = secs[i]; s.style.setProperty('--dx', dx + 'px'); void s.offsetWidth; s.classList.add('slide'); }
-  const w = D.weeks[i];
-  $('#wNow').textContent = w.label + ' · ' + w.range;
-  $('#wPrev').disabled = i >= secs.length - 1;
-  $('#wNext').disabled = i <= 0;
-  $('#wDots').innerHTML = secs.length > 1 ? D.weeks.map((x, k) => `<button type="button" data-week="${k}" aria-label="${esc(x.label)}" aria-current="${k === i}"></button>`).join('') : '';
-  const old = $('#weeks .wnext'); if (old) old.remove();
-  if (i < secs.length - 1) secs[i].insertAdjacentHTML('beforeend', `<div class="wnext"><button type="button" class="wbtn" data-week="${i + 1}">← ${esc(D.weeks[i + 1].label)} 기사 보기</button></div>`);
-  if (dx || scroll) history.replaceState(null, '', '#' + w.id);
-  if (scroll) $('#weeknav').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'});
-}
-$('#wPrev').addEventListener('click', () => showWeek(wi + 1, -40));
-$('#wNext').addEventListener('click', () => showWeek(wi - 1, 40));
-document.addEventListener('click', e => { const b = e.target.closest('[data-week]'); if (!b) return; const k = +b.dataset.week; showWeek(k, k > wi ? -40 : 40, !!b.closest('.wnext')); });
-let tx = null, ty = 0;
-$('#weeks').addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, {passive: true});
-$('#weeks').addEventListener('touchend', e => {
-  if (tx == null) return; const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = null;
-  if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-  if (dx > 0) showWeek(wi + 1, -40); else showWeek(wi - 1, 40);
-}, {passive: true});
-document.addEventListener('keydown', e => {
-  if (e.target.closest('input,textarea,select,[contenteditable]') || e.altKey || e.ctrlKey || e.metaKey) return;
-  const r = $('#weeks').getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
-  if (e.key === 'ArrowLeft') showWeek(wi + 1, -40); else if (e.key === 'ArrowRight') showWeek(wi - 1, 40);
-});
-showWeek(wi);
 })();
 </script>
-<div class="ntoast" id="ntoast" role="status" aria-live="polite"></div>
+
 <script>
 (function(){
-const D = JSON.parse(document.getElementById('briefing-data').textContent);
-const $ = s => document.querySelector(s);
+const R = JSON.parse(document.getElementById('reaction-data').textContent);
+let D = {};
+try { D = JSON.parse(document.getElementById('briefing-data').textContent); } catch(_) {}
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KEY = 'game-briefing-notes-v1';
-const FIELDS = ['date','time','one','genre','good','bad','bm','memo'];
-const LABEL = {date:'플레이 날짜',time:'플레이 시간',one:'한 줄 평',genre:'장르 특징',good:'좋았던 점',bad:'아쉬운 점',bm:'과금 구조 · BM',memo:'자유 메모'};
-const CAN_DL = !/claude\.ai|claudeusercontent|anthropic/.test(location.hostname);
-let N = {}; try { N = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e) { N = {}; }
-const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(N)); return true; } catch(e) { return false; } };
-let cur = null, timer = null;
+const $ = s => document.querySelector(s);
+const TAG = {pos:'긍정', neg:'부정', mix:'엇갈림'};
+const plain = t => String(t ?? '').replace(/\*\*/g, '');
+const hl = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<strong class="hl">$1</strong>').replace(/\*\*/g, '');
+const TABS = [['brief', $('#tab-brief'), $('#v-brief')], ['react', $('#tab-react'), $('#v-react')], ['anal', $('#tab-anal'), $('#v-anal')], ['jobs', $('#tab-jobs'), $('#v-jobs')], ['terms', $('#tab-terms'), $('#v-terms')]];
+let wi = 0, gid = null, cur = 'brief';
+const link = (u, t, cls) => `<a${cls ? ` class="${cls}"` : ''} href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
+const srcs = a => (a||[]).map(([l,u]) => link(u, l)).join(' · ');
+$('#rxWk').innerHTML = R.weeks.map((w,i) => `<option value="${i}">${esc(w.label)}</option>`).join('');
+$('#rxAccess').innerHTML = R.access.map(([n,c,s,t]) => `<li><b>${esc(n)}</b><span class="st ${esc(c)}">${esc(s)}</span><span>${esc(t)}</span></li>`).join('');
+$('#rxMethod').textContent = R.method || '';
 
-const info = {};
-D.ranks.mobile.list.forEach(r => info[r[1]] = {rank:'구글 매출 ' + r[0] + '위', genre:r[2]});
-(D.ranks.ios ? D.ranks.ios.list : []).forEach(r => { if (info[r[1]]) info[r[1]].rank += ' · 앱스토어 ' + r[0] + '위'; else info[r[1]] = {rank:'앱스토어 매출 ' + r[0] + '위', genre:r[2]}; });
-D.ranks.pc.list.forEach(r => { if (!info[r[1]]) info[r[1]] = {rank:'PC방 ' + r[0] + '위', genre:''}; });
-$('#gameOpts').innerHTML = Object.keys(info).map(n => `<option value="${esc(n)}"></option>`).join('');
-if (!CAN_DL) { document.querySelectorAll('.dl,#exportAll,#backupJson,label[for="importJson"]').forEach(e => e.hidden = true); $('#backupRow').hidden = true; }
-
-const STAR = '<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>';
-function stars(n){ $('#stars').innerHTML = [1,2,3,4,5].map(i => `<button type="button" role="radio" aria-checked="${i===n}" aria-label="별 ${i}개" data-star="${i}" class="${i<=n?'on':''}">${STAR}</button>`).join(''); }
-const fmt = t => { if (!t) return ''; const d = new Date(t); return (d.getMonth()+1) + '.' + String(d.getDate()).padStart(2,'0') + ' ' + String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0'); };
-
-function renderList(){
-  const names = Object.keys(N).sort((a,b) => (N[b].updated||0) - (N[a].updated||0));
-  $('#noteCount').textContent = names.length ? names.length + '개' : '';
-  $('#noteList').innerHTML = names.length ? names.map(n => `<li><button type="button" data-note="${esc(n)}" aria-current="${n===cur}"><span class="nn">${esc(n)}</span><span class="ns">${'★'.repeat(N[n].rating||0)}</span><span class="nd">${esc(N[n].one || '한 줄 평 없음')} · ${fmt(N[n].updated)}</span></button></li>`).join('') : '<li class="none">아직 쓴 노트가 없습니다.</li>';
-  document.querySelectorAll('#mList li, #pList li').forEach(li => { const g = li.querySelector('.g'); if (!g) return; const n = g.textContent; li.classList.add('gm'); li.dataset.game = n; li.title = '플레이 노트 열기'; li.classList.toggle('has', !!N[n]); });
+/* ---------- 커뮤니티 반응 ---------- */
+function render(){
+  const w = R.weeks[wi];
+  const g = w.games.find(x => x.id === gid) || w.games[0]; gid = g.id;
+  $('#rxRange').textContent = w.label;
+  $('#rxNames').innerHTML = w.games.map(x => `<option value="${esc(x.name)}"></option>`).join('');
+  const md = n => n >= 4 ? 'bad' : n === 3 ? 'mix' : 'calm';
+  $('#gtabs').innerHTML = w.games.map(x => `<button type="button" role="tab" id="g-${esc(x.id)}" aria-selected="${x.id === gid}" tabindex="${x.id === gid ? 0 : -1}" title="분위기: ${esc(x.moodText)}"><i class="md ${md(x.mood)}" aria-hidden="true"></i>${esc(x.name)}<small>${esc(x.rank)}</small><span class="sr">, 분위기 ${esc(x.moodText)}</span></button>`).join('');
+  $('#gleg').innerHTML = `<span><i class="md bad"></i>불만 쪽 ${w.games.filter(x => x.mood >= 4).length}</span><span><i class="md mix"></i>엇갈림 ${w.games.filter(x => x.mood === 3).length}</span><span><i class="md calm"></i>조용함 ${w.games.filter(x => x.mood <= 2).length}</span>`;
+  const scale = [1,2,3,4,5].map(n => `<span class="${n === g.mood ? 'on' + (g.mood <= 2 ? ' calm' : '') : ''}"></span>`).join('');
+  $('#rxView').innerHTML = `
+    <div class="rcd verdict">
+      <p class="mt">${esc(g.genre)} · ${esc(w.label)}</p>
+      <h3>${esc(g.verdict)}</h3>
+      <p class="mt">${esc(g.why)}</p>
+      <div class="mood"><div class="scalelab"><span>조용함</span><span>엇갈림</span><span>불만 우세</span></div>
+      <div class="scale" aria-hidden="true">${scale}</div><div class="moodtxt">분위기: ${esc(g.moodText)}</div></div>
+    </div>
+    <div class="rcd"><h3 class="sec">많이 나온 이슈 ${g.issues.length}가지</h3><div class="issues">${g.issues.map((x,i) => `
+      <div class="issue"><div class="num">${i+1}</div><div><h4>${esc(x.t)}</h4><p>${esc(x.d)}</p><div class="src">출처: ${srcs(x.s)}</div></div></div>`).join('')}</div></div>
+    <div class="rx-grid">
+      <div class="rcd"><h3 class="sec">대표 글</h3><ul class="posts">${g.posts.map(([t,m,k,u]) => `<li>${link(u, t)}<span class="pt ${esc(k)}">${TAG[k] || ''}</span><p class="mt">${esc(m)}</p></li>`).join('')}</ul></div>
+      ${(g.ops||[]).length ? `<div class="rcd"><h3 class="sec">운영사 대응</h3><ol class="tl">${g.ops.map(([d,t,plan,u]) => `<li><span class="d${plan ? ' plan' : ''}">${esc(d)}</span><p>${esc(t)} ${link(u, '출처', 'src')}</p></li>`).join('')}</ol></div>` : ''}
+    </div>`;
 }
-function open(name){
-  name = String(name || '').trim(); if (!name) return;
-  cur = name;
-  const n = N[name] || {};
-  $('#emptyState').hidden = true; $('#noteForm').hidden = false; $('#delConfirm').hidden = true;
-  $('#nGame').textContent = name;
-  const i = info[name]; $('#nMeta').textContent = i ? [i.genre, i.rank].filter(Boolean).join(' · ') : '직접 추가한 게임';
-  FIELDS.forEach(f => $('#f_' + f).value = n[f] || '');
-  if (!n.date && !N[name]) $('#f_date').value = new Date().toISOString().slice(0,10);
-  stars(n.rating || 0);
-  $('#saved').textContent = N[name] ? '마지막 저장 ' + fmt(n.updated) : '입력하면 자동 저장됩니다';
-  renderList();
-  $('#notes').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'});
-}
-function save(){
-  if (!cur) return;
-  const n = N[cur] || {}; FIELDS.forEach(f => n[f] = $('#f_' + f).value);
-  n.updated = Date.now(); N[cur] = n;
-  $('#saved').textContent = persist() ? '저장됨 ' + fmt(n.updated) : '이 브라우저에서는 저장할 수 없습니다';
-  renderList();
-}
-const asText = name => { const n = N[name] || {}; return `# ${name}\n` + (n.rating ? `별점: ${'★'.repeat(n.rating)}${'☆'.repeat(5-n.rating)}\n` : '') + FIELDS.filter(f => n[f]).map(f => `\n## ${LABEL[f]}\n${n[f]}`).join('\n') + '\n'; };
-function download(name, text, type){ const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], {type})); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
-let tt; function toast(m){ const t = $('#ntoast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 1800); }
 
-$('#noteForm').addEventListener('input', () => { $('#saved').textContent = '저장 중…'; clearTimeout(timer); timer = setTimeout(save, 400); });
-$('#noteForm').addEventListener('submit', e => e.preventDefault());
-$('#openNote').addEventListener('click', () => open($('#gameInput').value));
-$('#gameInput').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); open(e.target.value); } });
-document.addEventListener('click', e => {
-  const st = e.target.closest('[data-star]'); if (st && cur) { const v = +st.dataset.star; const n = N[cur] || {}; n.rating = n.rating === v ? 0 : v; N[cur] = n; stars(n.rating); save(); return; }
-  const nb = e.target.closest('[data-note]'); if (nb) { open(nb.dataset.note); return; }
-  const row = e.target.closest('li.gm'); if (row) { open(row.dataset.game); return; }
-});
-$('#copyNote').addEventListener('click', () => { const t = asText(cur); const done = () => toast('노트를 복사했습니다'); try { navigator.clipboard.writeText(t).then(done, () => fallback(t)); } catch(e) { fallback(t); } });
-function fallback(t){ const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toast('노트를 복사했습니다'); } catch(e) { toast('복사할 수 없습니다'); } ta.remove(); }
-$('#dlNote').addEventListener('click', () => download(cur.replace(/[\\/:*?"<>|]/g,'') + ' 플레이 노트.md', asText(cur), 'text/markdown'));
-$('#exportAll').addEventListener('click', () => { const ks = Object.keys(N); if (!ks.length) { toast('저장할 노트가 없습니다'); return; } download('플레이 노트 전체.md', ks.map(asText).join('\n---\n\n'), 'text/markdown'); });
-$('#backupJson').addEventListener('click', () => download('플레이노트-백업.json', JSON.stringify(N, null, 1), 'application/json'));
-$('#importJson').addEventListener('change', e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { const d = JSON.parse(r.result); if (!d || typeof d !== 'object') throw 0; Object.keys(d).forEach(k => { if (!N[k] || (d[k].updated||0) > (N[k].updated||0)) N[k] = d[k]; }); persist(); renderList(); toast('백업을 불러왔습니다'); } catch(err) { toast('백업 파일을 읽을 수 없습니다'); } e.target.value = ''; }; r.readAsText(f); });
-$('#delNote').addEventListener('click', () => { $('#delConfirm').hidden = false; });
-$('#delNo').addEventListener('click', () => { $('#delConfirm').hidden = true; });
-$('#delYes').addEventListener('click', () => { delete N[cur]; persist(); cur = null; $('#noteForm').hidden = true; $('#emptyState').hidden = false; renderList(); toast('노트를 삭제했습니다'); });
+/* ---------- 검색 ---------- */
+const norm = s => String(s || '').toLowerCase().replace(/[\s:·.,'"!?()\[\]\-_~]/g, '');
+const allItems = (D.weeks || []).flatMap(w => (w.items || []).map(i => Object.assign({wk: w.label}, i)));
+function find(q){
+  const box = $('#rxFind'), n = norm(q);
+  if (!n) { box.innerHTML = ''; return; }
+  const w = R.weeks[wi];
+  const hits = w.games.filter(g => [g.name, ...(g.aliases || [])].some(a => { const m = norm(a); return m && (m.includes(n) || n.includes(m)); }));
+  if (hits.length === 1) { gid = hits[0].id; setHash('reaction-' + gid); render(); box.innerHTML = ''; $('#g-' + gid).focus(); return; }
+  if (hits.length > 1) {
+    box.innerHTML = `<div class="found"><h3>'${esc(q)}'와 맞는 게임이 ${hits.length}개 있습니다</h3><div class="lk">${hits.map(g => `<button type="button" data-g="${esc(g.id)}">${esc(g.name)}</button>`).join('')}</div></div>`;
+    return;
+  }
+  const arts = allItems.filter(i => norm(i.title).includes(n)).slice(0, 5);
+  const e = encodeURIComponent(q.trim());
+  box.innerHTML = `<div class="found"><h3>'${esc(q)}'는 아직 정리하지 않은 게임입니다</h3>
+    <p class="mt">${esc(w.label)}에는 위의 ${w.games.length}개 게임만 정리했습니다. 커뮤니티 검색 결과에서 바로 볼 수 있습니다.</p>
+    <div class="lk">${link('https://www.inven.co.kr/search/webzine/top/' + e, '인벤에서 검색')}${link('https://search.dcinside.com/combine/q/' + e, '디시에서 검색')}</div>
+    ${arts.length ? `<p class="mt">브리핑에 실린 관련 기사</p><ul>${arts.map(i => `<li><small>${esc(i.date)}</small>${link(i.url, i.title)}</li>`).join('')}</ul>` : ''}</div>`;
+}
+$('#rxFindForm').addEventListener('submit', e => { e.preventDefault(); find($('#rxQ').value); });
+$('#rxFind').addEventListener('click', e => { const b = e.target.closest('button[data-g]'); if (!b) return; gid = b.dataset.g; $('#rxFind').innerHTML = ''; setHash('reaction-' + gid); render(); });
 
-renderList();
-document.addEventListener('ranks:render', renderList);
+
+/* ---------- 나쵸 (혜린님 캐릭터) ---------- */
+const NF = '#141414';
+const ACC = {
+  hi: `<path d="M745 115l22-22M760 150h28M745 185l22 18" stroke="#ffb020" stroke-width="12" stroke-linecap="round"/>`,
+  biz: `<circle cx="725" cy="150" r="42" fill="#ffc93c" class="nk" stroke-width="14"/><circle cx="725" cy="150" r="20" fill="none" stroke="#c98a00" stroke-width="9"/>`,
+  mkt: `<g class="nk" stroke-width="14" stroke-linejoin="round"><path d="M700 150l70-45v110l-70-45z" fill="#ff8fab"/><rect x="672" y="128" width="34" height="44" rx="8" fill="#ff8fab"/></g><path d="M792 105l18-14M800 160h22M792 215l18 14" stroke="#ff8fab" stroke-width="12" stroke-linecap="round"/>`,
+  ops: `<path d="M250 96C255 20 560 10 570 92" fill="none" class="nk" stroke-width="16" stroke-linecap="round"/><rect x="222" y="70" width="52" height="66" rx="18" fill="#8fb0ff" class="nk" stroke-width="12"/><rect x="545" y="66" width="52" height="66" rx="18" fill="#8fb0ff" class="nk" stroke-width="12"/><path d="M262 136q20 110 140 118" fill="none" stroke="${NF}" stroke-width="10" stroke-linecap="round"/><circle cx="404" cy="254" r="13" fill="${NF}"/>`
+};
+const kong = acc => `<svg class="kong" viewBox="100 20 740 430" aria-hidden="true">
+<g fill="none" class="nk" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><path d="M380 368l-42 56M520 362l50 36"/><path d="M288 244c-40 10-62 40-48 66 10 20 60 22 116 12"/><path d="M578 198l122-32"/></g>
+<path d="M138 104C300 92 470 86 632 88L462 404z" fill="#fdc184" class="nk" stroke-width="24" stroke-linejoin="round"/>
+<path d="M134 104l20 2" class="nk" stroke-width="30" stroke-linecap="round"/>
+<g fill="none" stroke="${NF}" stroke-width="20" stroke-linecap="round"><path d="M348 214q14-30 38-38"/><path d="M490 172q24 6 36 28"/></g>
+${acc === 'hi' ? `<path d="M422 250q24 16 46 0" fill="none" stroke="${NF}" stroke-width="20" stroke-linecap="round"/>` : `<ellipse cx="447" cy="262" rx="25" ry="27" fill="${NF}"/>`}
+${ACC[acc] || ''}</svg>`;
+const LENSES = [['biz', '사업으로 보면'], ['mkt', '마케팅으로 보면'], ['ops', '운영으로 보면']];
+const first = t => { const m = String(t || '').match(/^.*?[.!?](?=\s|$)/); return m ? m[0] : String(t || ''); };
+function lensCard(x, compact){
+  const tags = (x.terms || []).length ? `<div class="ttags"><span>지표 노트</span>${x.terms.map(t => `<a href="#term-${encodeURIComponent(t[0])}">${esc(t[0])}</a>`).join('')}</div>` : '';
+  const gl = x.gid ? `<a class="gl" href="#reaction-${esc(x.gid)}">이 게임 커뮤니티 반응 보기 →</a>` : '';
+  const says = full => `<div class="says">${LENSES.map(([k, lb]) => x[k] ? `<div class="say">${kong(k)}<div class="bub"><span class="lb ${k}">${lb}</span>${esc(full ? x[k] : first(x[k]))}</div></div>` : '').join('')}</div>`;
+  const ik = `<p class="ik">이슈<span>${x.date ? esc(dd(x.date)) + ' · ' : ''}${esc(x.game)}</span></p>`;
+  if (!compact) return `<article class="rcd lens k-iss" id="lens-${esc(x.gid)}">${ik}<h3>${hl(x.title)}</h3><p class="sum">${esc(x.sum)}</p>
+    <div class="src">출처: ${srcs(x.s)}</div>${says(true)}${tags}${gl}</article>`;
+  const short = `<div class="say">${kong('biz')}<div class="bub">${LENSES.map(([k, lb]) => x[k] ? `<span class="row"><span class="lb ${k}">${lb.replace('으로 보면', '')}</span>${esc(first(x[k]))}</span>` : '').join('')}</div></div>`;
+  return `<article class="rcd lens c3 k-iss" id="lens-${esc(x.gid)}">${ik}<h3>${hl(x.title)}</h3>
+    ${short}${tags}
+    <details class="more"><summary>자세히 보기</summary><p class="sum">${esc(x.sum)}</p><div class="src">출처: ${srcs(x.s)}</div>${says(true)}${gl}</details></article>`;
+}
+function renderLens(L, one){
+  if (!L) { $('#anKongHi').innerHTML = ''; $('#anLens').innerHTML = ''; $('#anLensMore').innerHTML = ''; return; }
+  $('#anKongHi').innerHTML = kong('hi') + `<div class="bub"><p class="oneline">${hl(one || L.intro)}</p></div>`;
+  const top = (L.top && L.top.length ? L.top : L.issues.slice(0, 3).map(x => x.gid));
+  const A = L.issues.filter(x => top.includes(x.gid)).sort((a, b) => top.indexOf(a.gid) - top.indexOf(b.gid)), B = L.issues.filter(x => !top.includes(x.gid));
+  $('#anLens').innerHTML = A.map(x => lensCard(x, true)).join('');
+  $('#anLensMore').innerHTML = B.map(x => lensCard(x, false)).join('') || '<p class="mt">이번 주 이슈는 위 3개가 전부입니다.</p>';
+  $('#anMoreN').textContent = B.length ? `${B.map(x => x.game).join(', ')}` : '없음';
+}
+
+/* ---------- 주간 분석 ---------- */
+const CC = {mmo:'c-mmo', gacha:'c-gacha', mobile:'c-mobile', pc:'c-pc', biz:'c-biz'};
+function moves(rk, notes, limit, showDrop){
+  if (!rk || !rk.list) return '';
+  const prev = new Map((rk.prev || []).map(([r, nm]) => [nm, r]));
+  const now = new Set(rk.list.map(x => x[1]));
+  const useNotes = notes && notes.asof === rk.asof ? notes.map : {};
+  let rows = rk.list.slice(0, limit).map(x => {
+    const r = x[0], nm = x[1], p = prev.get(nm);
+    let c = '<span class="c nw">새로</span>';
+    if (p !== undefined) c = p === r ? '<span class="c">–</span>' : p > r ? `<span class="c up">▲${p - r}</span>` : `<span class="c dn">▼${r - p}</span>`;
+    const why = useNotes[nm];
+    return `<li><span class="n">${r}</span>${c}<b>${esc(nm)}</b>${why ? `<p>${esc(why[0])} ${link(why[1], '근거')}</p>` : ''}</li>`;
+  });
+  if (showDrop) {
+    const gone = (rk.prev || []).filter(([r, nm]) => r <= limit && !now.has(nm));
+    if (gone.length) rows.push(`<li><span class="n">–</span><span class="c">밖으로</span><b>${gone.map(([r, nm]) => `${esc(nm)} (이전 ${r}위)`).join(', ')}</b></li>`);
+  }
+  return rows.join('');
+}
+function renderAnal(){
+  const w = R.weeks[wi], A = w.analysis;
+  $('#anRange').textContent = w.label;
+  if (!A) { $('#anInsight').innerHTML = '<p class="mt">이 주차 분석은 아직 없습니다.</p>'; return; }
+  const I = A.insight;
+  $('#anInsight').innerHTML = `<p class="mt">이번 주 이슈 하나</p><h3>${esc(I.title)}</h3>
+    <dl class="ins">${I.rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+    <div class="src">출처: ${srcs(I.s)}</div>`;
+  renderLens(A.lens, A.oneLine);
+  $('#anInsN').textContent = first(I.title);
+  $('#anVsN').textContent = (A.versus || []).map(v => v.title).join(' · ');
+  $('#anBmN').textContent = `${(A.bm || []).length}건`;
+  $('#anCmpN').textContent = (A.compare || []).map(c => c.game).join(', ');
+  renderLaunch(A.launches);
+  renderVs(A.versus, w.games);
+  const rk = D.ranks || {}, N = A.rankNotes || {};
+  $('#anRankAsof').textContent = rk.mobile ? `모바일 ${rk.mobile.prevAsof || ''} → ${rk.mobile.asof} · PC방 ${(rk.pc || {}).prevAsof || ''} → ${(rk.pc || {}).asof || ''}` : '';
+  $('#anMob').innerHTML = moves(rk.mobile, {asof: N.mobileAsof, map: N.mobile || {}}, 20, true);
+  $('#anPc').innerHTML = moves(rk.pc, {asof: N.pcAsof, map: N.pc || {}}, 10, true);
+  $('#anBm').innerHTML = (A.bm || []).map(([g, p, k, t, u]) => `<tr><td>${esc(g)}</td><td>${esc(p)}</td><td>${esc(k)}</td><td>${esc(t)}${link(u, '출처')}</td></tr>`).join('');
+  $('#anCmp').innerHTML = (A.compare || []).map(c => `<div class="rcd"><p class="mt">${esc(c.game)}</p><h3 class="sec">${esc(c.change)}</h3>
+    <div class="cmp"><div><h4>${esc(c.beforeLabel)}</h4><ul>${c.before.map(([t, u]) => `<li>${link(u, t)}</li>`).join('')}</ul></div>
+    <div><h4>${esc(c.afterLabel)}</h4><ul>${c.after.map(([t, u]) => `<li>${link(u, t)}</li>`).join('')}</ul></div></div></div>`).join('');
+  renderCal();
+}
+
+
+/* ---------- 주간 분석 달력 ---------- */
+const KIND = [['new', '신작·사전예약·테스트'], ['upd', '업데이트·이벤트'], ['iss', '이슈'], ['job', '신입 공고 마감']];
+const KN = Object.fromEntries(KIND);
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const isISO = d => /^\d{4}-\d{2}-\d{2}$/.test(d || '');
+function mdToISO(tok, baseY, baseM){
+  const m = String(tok).match(/(?:(\d{4})\.)?(\d{1,2})\.(\d{1,2})/); if (!m) return '';
+  let y = m[1] ? +m[1] : baseY; const mo = +m[2];
+  if (!m[1] && mo < baseM - 6) y += 1;
+  if (!m[1] && mo > baseM + 6) y -= 1;
+  return `${y}-${String(mo).padStart(2, '0')}-${String(+m[3]).padStart(2, '0')}`;
+}
+let CALEV = null;
+function calEvents(){
+  if (CALEV) return CALEV;
+  const out = [], seen = new Set();
+  const add = e => { if (!isISO(e.d)) return; const k = e.d + '|' + e.k + '|' + (e.u || e.t); if (seen.has(k)) return; seen.add(k); out.push(e); };
+  const isNew = t => /출시|사전예약|CBT|테스트|데모|얼리 액세스/.test(t) && !/업데이트|DLC|시즌/.test(t);
+  R.weeks.forEach((w, wn) => {
+    const A = w.analysis || {}, y = +String(w.id).slice(0, 4) || new Date().getFullYear();
+    const lm = (String(w.label).match(/(\d{1,2})\.\d{1,2}[–-]/) || [])[1], bm = +lm || 12;
+    (A.launches || []).forEach(x => {
+      const s = x.s || [], u = (s[0] || [])[1];
+      const meta = [x.plat, x.co].filter(Boolean).join(' · ');
+      if (x.k === 'launch') add({d: x.start, k: 'new', t: `${x.g} 출시`, sub: meta, x: x.note, s, u});
+      else if (x.k === 'prereg') { add({d: x.start, k: 'new', t: `${x.g} 사전예약 시작`, sub: meta, x: x.note, s, u}); add({d: x.end, k: 'new', t: `${x.g} 출시 예정`, sub: meta, x: x.note, s, u}); }
+      else if (x.k === 'test') add({d: x.start, k: 'new', t: `${x.g} 테스트 시작`, sub: x.when || meta, x: x.note, s, u});
+    });
+    ((A.lens || {}).issues || []).forEach(x => add({d: x.date, k: 'iss', t: plain(x.title), lb: `${x.game} 이슈`, sub: x.game, x: first(x.sum), s: x.s, u: '#issue-' + wn + '-' + x.gid, inPage: true}));
+    (A.calendar || []).forEach(([d, c, t, u]) => add({d, k: isNew(t) ? 'new' : 'upd', t, s: [['원문', u]], u}));
+    (A.bm || []).forEach(([g, per, kind, t, u]) => {
+      const p = String(per).trim(), endOnly = p.startsWith('~');
+      const d = mdToISO(p, y, bm); if (!d) return;
+      add({d, k: 'upd', t: `${g} ${kind}${endOnly ? ' 끝' : ''}`, sub: p, x: t, s: [['출처', u]], u});
+    });
+  });
+  (D.upcoming || []).forEach(e => add({d: e.date, k: isNew(e.title) ? 'new' : 'upd', t: e.title, s: [['원문', e.url]], u: e.url}));
+  ((R.companies || {}).list || []).forEach(c => (c.jobs || []).forEach(j => { if (j.length > 3 && isISO(j[3])) add({d: j[3], k: 'job', t: `${c.name} 마감`, sub: j[1], x: j[0], s: [['공고', j[2]]], u: j[2]}); }));
+  const order = {iss: 0, new: 1, job: 2, upd: 3};
+  out.sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : order[a.k] - order[b.k]);
+  return CALEV = out;
+}
+const CALOFF = new Set();
+let calYM = null, calSel = null;
+const WD = ['일', '월', '화', '수', '목', '금', '토'];
+function weekRange(){
+  const w = R.weeks[wi] || {}, y = +String(w.id).slice(0, 4), m = String(w.label).match(/(\d{1,2})\.(\d{1,2})[–-](\d{1,2})\.(\d{1,2})/);
+  if (!m || !y) return ['', ''];
+  const a = mdToISO(`${m[1]}.${m[2]}`, y, +m[1]), b = mdToISO(`${m[3]}.${m[4]}`, y, +m[1]);
+  return [a, b];
+}
+function calBounds(){
+  const ev = calEvents(), T = todayStr();
+  const ym = d => d.slice(0, 7);
+  const all = ev.map(e => ym(e.d)).concat([ym(T)]).sort();
+  return [all[0], all[all.length - 1]];
+}
+function shiftYM(ym, n){ let [y, m] = ym.split('-').map(Number); m += n; while (m < 1) { m += 12; y--; } while (m > 12) { m -= 12; y++; } return `${y}-${String(m).padStart(2, '0')}`; }
+function renderCal(){
+  const ev = calEvents(), T = todayStr(), [lo, hi] = calBounds();
+  if (!calYM) { const wr = weekRange()[1]; calYM = (T.slice(0, 7) >= lo && T.slice(0, 7) <= hi) ? T.slice(0, 7) : (wr || T).slice(0, 7); }
+  if (calSel === null) calSel = T;
+  const [y, m] = calYM.split('-').map(Number);
+  $('#mcTitle').textContent = `${y}년 ${m}월`;
+  $('#mcPrev').disabled = calYM <= lo; $('#mcNext').disabled = calYM >= hi;
+  const vis = ev.filter(e => !CALOFF.has(e.k));
+  const inMonth = vis.filter(e => e.d.startsWith(calYM));
+  $('#mcLegend').innerHTML = KIND.map(([k, n]) => `<button type="button" class="k-${k}" data-k="${k}" aria-pressed="${!CALOFF.has(k)}">${n} <small>${ev.filter(e => e.k === k && e.d.startsWith(calYM)).length}</small></button>`).join('');
+  const by = {}; inMonth.forEach(e => (by[e.d] = by[e.d] || []).push(e));
+  const [wa, wb] = weekRange();
+  const first1 = new Date(y, m - 1, 1).getDay(), days = new Date(y, m, 0).getDate();
+  let h = WD.map((d, i) => `<span class="wd${i === 0 ? ' su' : ''}" role="columnheader">${d}</span>`).join('');
+  for (let i = 0; i < first1; i++) h += '<span class="mc-cell out" aria-hidden="true"></span>';
+  for (let d = 1; d <= days; d++) {
+    const ds = `${calYM}-${String(d).padStart(2, '0')}`, list = by[ds] || [], dow = (first1 + d - 1) % 7;
+    const cls = ['mc-cell', dow === 0 ? 'su' : '', ds === T ? 'today' : '', wa && ds >= wa && ds <= wb ? 'wk' : ''].filter(Boolean).join(' ');
+    const cnt = KIND.map(([k, n]) => [n, list.filter(e => e.k === k).length]).filter(x => x[1]).map(x => `${x[0]} ${x[1]}`).join(', ');
+    h += `<button type="button" class="${cls}" data-d="${ds}" aria-pressed="${ds === calSel}" aria-label="${m}월 ${d}일${ds === T ? ' 오늘' : ''}${cnt ? ', ' + cnt : ', 항목 없음'}"><span class="n">${d}</span>`
+      + list.slice(0, 2).map(e => `<span class="lbl k-${e.k}">${esc(e.lb || e.t)}</span>`).join('')
+      + (list.length > 2 ? `<span class="more">+${list.length - 2}</span>` : '')
+      + (list.length ? `<span class="dots">${list.slice(0, 4).map(e => `<i class="k-${e.k}"></i>`).join('')}</span>` : '') + '</button>';
+  }
+  $('#mcGrid').innerHTML = h;
+  renderDay();
+}
+function dayLabel(ds){ const [y, m, d] = ds.split('-').map(Number); return `${m}월 ${d}일 (${WD[new Date(y, m - 1, d).getDay()]})`; }
+function evLi(e, withDate){
+  const links = e.inPage ? `<a href="${esc(e.u)}">해설 보기</a>${(e.s || []).slice(0, 1).map(([l, u]) => link(u, l)).join('')}` : (e.s || []).filter(x => x[1]).slice(0, 2).map(([l, u]) => link(u, l)).join('');
+  return `<li class="k-${e.k}"><span class="kb">${withDate ? esc(dd(e.d)) : esc(KN[e.k])}</span><span class="t">${esc(e.t)}${e.sub ? `<small>${esc(e.sub)}</small>` : ''}</span><span class="x">${e.x ? esc(e.x) + ' ' : ''}${links}</span></li>`;
+}
+function renderDay(){
+  const ev = calEvents().filter(e => !CALOFF.has(e.k)), T = todayStr(), ds = calSel || T;
+  const list = ev.filter(e => e.d === ds);
+  let h = `<h3>${dayLabel(ds)}${ds === T ? '<small>오늘</small>' : ''}</h3>`;
+  h += list.length ? `<ul class="mcl">${list.map(e => evLi(e, false)).join('')}</ul>` : `<p class="mt" style="margin:0">이날 표시된 항목이 없습니다.</p>`;
+  const next = ev.filter(e => e.d > ds).slice(0, 3);
+  if (next.length) h += `<p class="up">다음 일정</p><ul class="mcl">${next.map(e => evLi(e, true)).join('')}</ul>`;
+  $('#mcDay').innerHTML = h;
+}
+$('#mcPrev').addEventListener('click', () => { calYM = shiftYM(calYM, -1); renderCal(); });
+$('#mcNext').addEventListener('click', () => { calYM = shiftYM(calYM, 1); renderCal(); });
+$('#mcLegend').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (!b) return; const k = b.dataset.k; if (CALOFF.has(k)) CALOFF.delete(k); else CALOFF.add(k); renderCal(); });
+$('#mcGrid').addEventListener('click', e => { const b = e.target.closest('button[data-d]'); if (!b) return; calSel = b.dataset.d; document.querySelectorAll('#mcGrid button[data-d]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); renderDay(); });
+(() => {
+  let sx = null, sy = 0;
+  const g = $('#mcGrid');
+  g.addEventListener('touchstart', e => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; }, {passive: true});
+  g.addEventListener('touchend', e => {
+    if (sx === null) return; const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy; sx = null;
+    if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    const b = dx < 0 ? $('#mcNext') : $('#mcPrev'); if (!b.disabled) b.click();
+  }, {passive: true});
 })();
+
+/* ---------- 신작·사전예약·테스트 ---------- */
+const dd = d => d ? d.slice(5).replace('-', '.') : '';
+const todayStr = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+function renderLaunch(list){
+  const T = todayStr(), L = list || [];
+  const row = (x, when, badge) => `<li><div class="top"><span class="d">${esc(when)}</span><b>${esc(x.g)}</b>${badge || ''}</div>
+    ${x.plat || x.co ? `<span class="meta">${esc([x.plat, x.co].filter(Boolean).join(' · '))}</span>` : ''}<p>${esc(x.note)}</p><span class="src">${srcs(x.s)}</span></li>`;
+  const pre = L.filter(x => x.k === 'prereg' && !(x.end && x.end < T)).sort((a, b) => (a.end || a.start || '9') < (b.end || b.start || '9') ? -1 : 1);
+  const test = L.filter(x => x.k === 'test' && !(x.end && x.end < T));
+  const soon = L.filter(x => x.k === 'launch' && x.start >= T).sort((a, b) => a.start < b.start ? -1 : 1);
+  const past = L.filter(x => (x.k === 'launch' && x.start < T) || (x.k !== 'launch' && x.end && x.end < T))
+    .sort((a, b) => ((a.k === 'launch' ? a.start : a.end) < (b.k === 'launch' ? b.start : b.end) ? 1 : -1));
+  const col = (h, items) => `<div class="rcd"><h3 class="sec">${h} ${items.length}</h3>${items.length ? `<ol class="lch">${items.join('')}</ol>` : '<p class="mt">지금은 없습니다.</p>'}</div>`;
+  $('#anLaunch').innerHTML =
+    col('곧 출시', soon.map(x => row(x, dd(x.start), x.start === T ? '<span class="bd on">오늘</span>' : ''))) +
+    col('사전예약', pre.map(x => row(x, x.end ? `${dd(x.end)} 출시` : '출시일 미정', x.start && x.start > T ? `<span class="bd">${dd(x.start)} 시작</span>` : '<span class="bd on">진행 중</span>'))) +
+    col('테스트(CBT)', test.map(x => row(x, x.when || '', x.start && x.start <= T ? '<span class="bd on">진행 중</span>' : '')));
+  $('#anLaunchPast').innerHTML = past.map(x => row(x, x.k === 'launch' ? `${dd(x.start)} 출시` : (x.when || dd(x.end)), x.k === 'test' ? '<span class="bd">테스트 끝</span>' : '')).join('');
+  $('#anLaunchPastSum').textContent = `지나간 출시·테스트 ${past.length}`;
+  $('#anLaunchNote').textContent = `곧 출시 ${soon.length} · 사전예약 ${pre.length} · 테스트 ${test.length}`;
+}
+
+/* ---------- 비슷한 게임 비교 ---------- */
+function renderVs(list, games){
+  const G = id => games.find(g => g.id === id) || {name: id};
+  $('#anVs').innerHTML = (list || []).map(v => {
+    const gs = v.ids.map(G);
+    const cell = c => `<td>${esc(c[0])}${c[1] ? link(c[1], '출처') : ''}</td>`;
+    return `<article class="rcd"><p class="mt">${esc(v.title)}</p><h3 class="sec">${esc(v.lead)}</h3>
+    <div class="vs"><table class="vst"><thead><tr><th></th>${gs.map(g => `<th>${esc(g.name)}<small>${esc(g.rank || '')}</small></th>`).join('')}</tr></thead><tbody>
+    ${v.rows.map(([lab, cells]) => `<tr><th>${esc(lab)}</th>${cells.map(cell).join('')}</tr>`).join('')}
+    <tr><th>이번 주 유저 반응</th>${gs.map(g => `<td>${g.moodText ? `<b>${esc(g.moodText)}</b> · ` : ''}${esc(g.verdict || '')}<br><a class="gl" href="#reaction-${esc(g.id)}">반응 보기 →</a></td>`).join('')}</tr>
+    </tbody></table></div>
+    ${v.nacho ? `<div class="say">${kong('biz')}<div class="bub"><span class="lb biz">나쵸의 비교</span>${esc(v.nacho)}</div></div>` : ''}</article>`;
+  }).join('');
+}
+
+/* ---------- 관심 회사 ---------- */
+function renderCo(C, w){
+  if (!C) return;
+  const has = (txt, al) => al.some(a => a && String(txt || '').includes(a));
+  const bw = (D.weeks || [])[0] || {items: []};
+  $('#anCoAsof').textContent = `공고는 ${C.asof.slice(5).replace('-', '.')}에 읽은 것`;
+  $('#anCoHow').textContent = C.how || '';
+  const T = todayStr();
+  const now = C.list.flatMap(c => c.jobs.filter(j => j.length > 3 && (!j[3] || j[3] >= T)).map(j => [c.name, j])).sort((a, b) => (a[1][3] || '9') < (b[1][3] || '9') ? -1 : 1);
+  const left = d => Math.round((new Date(d + 'T00:00:00') - new Date(T + 'T00:00:00')) / 864e5);
+  const due = j => j[3] ? `<span class="due${left(j[3]) <= 7 ? ' soon' : ''}">${dd(j[3])} 마감<br>${left(j[3]) === 0 ? '오늘' : 'D-' + left(j[3])}</span>` : `<span class="due">${/상시/.test(j[1]) ? '상시' : '마감일<br>공고 확인'}</span>`;
+  $('#anCoNow').innerHTML = now.length ? `<p class="mt" style="margin:0 0 10px">${now.length}건 · 마감 가까운 순, 마감일이 적히지 않은 공고는 뒤에 둡니다.</p><ul class="jnow">${now.map(([n, j]) => `<li>${due(j)}<div>${link(j[2], `${n} · ${j[0]}`)}<small>${esc(j[1])}</small></div></li>`).join('')}</ul>` : '<p class="mt" style="margin:0">지금 열린 신입 공고가 없습니다. 아래 회사별 공고를 봐 주세요.</p>';
+  $('#anCo').innerHTML = C.list.map(c => {
+    const al = c.aliases || [c.name];
+    const mob = ((D.ranks || {}).mobile || {}).list || [];
+    const pc = ((D.ranks || {}).pc || {}).list || [];
+    const rk = [...mob.filter(x => has(x[3], al)).map(x => `모바일 ${x[0]}위 ${x[1]}`), ...pc.filter(x => (c.pc || []).includes(x[1])).map(x => `PC방 ${x[0]}위 ${x[1]}`)];
+    const rx = w.games.filter(g => has(g.genre, al));
+    const ln = (((w.analysis || {}).launches) || []).filter(x => has(x.co, al));
+    const ar = (bw.items || []).filter(i => has(i.title, al) || has(i.sum, al)).slice(0, 3);
+    return `<article class="rcd co"><div class="hd"><h3>${esc(c.name)}</h3><span class="cnt">${c.open ? `${esc(c.open[0])} · ${link(c.open[2], c.open[1])}` : ''}</span></div>
+      <h4>사업·마케팅·운영 공고</h4>${c.jobs.length ? `<ul>${c.jobs.map(j => `<li>${link(j[2], j[0])}<small>${esc(j[1])}</small></li>`).join('')}</ul>` : '<p class="none">지금 열린 공고가 없습니다.</p>'}
+      ${c.note ? `<p class="nt">${esc(c.note)}</p>` : ''}
+      <h4>이번 주 이 회사 게임</h4>
+      ${rk.length || rx.length || ln.length || ar.length ? `<ul>
+        ${rk.length ? `<li>순위: ${esc(rk.join(', '))}</li>` : ''}
+        ${rx.map(g => `<li><a href="#reaction-${esc(g.id)}">${esc(g.name)} 커뮤니티 반응</a><small>${esc(g.verdict)}</small></li>`).join('')}
+        ${ln.map(x => `<li>${link((x.s[0] || [])[1] || '#', x.g)}<small>${esc(x.k === 'launch' ? '출시' : x.k === 'prereg' ? '사전예약' : '테스트')} · ${esc(x.when || dd(x.k === 'launch' ? x.start : x.end) || '')}</small></li>`).join('')}
+        ${ar.map(i => `<li>${link(i.url, i.title)}<small>${esc(bw.label)} 브리핑 · ${esc(i.date)}</small></li>`).join('')}
+      </ul>` : '<p class="none">이번 주 브리핑·순위·반응 자료에는 없습니다.</p>'}</article>`;
+  }).join('');
+}
+
+/* ---------- 지표 노트 ---------- */
+function termIndex(){
+  const M = new Map();
+  R.weeks.forEach((w, i) => (((w.analysis || {}).lens || {}).issues || []).forEach(x => (x.terms || []).forEach(([t, en, d, here]) => {
+    if (!M.has(t)) M.set(t, {t, en, d, uses: []});
+    M.get(t).uses.push({wi: i, wk: w.label, game: x.game, gid: x.gid, title: plain(x.title), here});
+  })));
+  return [...M.values()].sort((a, b) => a.t.localeCompare(b.t, 'ko'));
+}
+function renderTerms(){
+  const T = termIndex(), q = ($('#tmQ').value || '').trim().toLowerCase();
+  const hit = T.filter(x => !q || (x.t + ' ' + x.en + ' ' + x.d).toLowerCase().includes(q));
+  $('#tmCount').textContent = `용어 ${T.length}개 · ${R.weeks.length}주 동안 모음`;
+  $('#tmIdx').innerHTML = hit.map(x => `<a href="#term-${encodeURIComponent(x.t)}">${esc(x.t)}</a>`).join('');
+  $('#tmList').innerHTML = hit.map(x => `<article class="rcd term" data-term="${esc(x.t)}"><h3>${esc(x.t)}<small>${esc(x.en)}</small></h3><p class="def">${esc(x.d)}</p>${(TC()[x.t] || {}).tip ? `<p class="tip">외우기 팁: ${esc(TC()[x.t].tip)}</p>` : ''}${(TC()[x.t] || {}).formula ? `<p class="fx">${esc(TC()[x.t].formula)}</p>` : ''}
+    <ul>${x.uses.map(u => `<li><span class="wh">${esc(u.wk)} · ${esc(u.game)} · ${esc(u.title)}<a href="#issue-${u.wi}-${encodeURIComponent(u.gid)}">이 이슈 보기 →</a></span>${esc(u.here)}</li>`).join('')}</ul></article>`).join('');
+  $('#tmEmpty').hidden = hit.length > 0;
+}
+function jumpTerm(t){
+  const el = [...document.querySelectorAll('#tmList article.term')].find(a => a.dataset.term === t);
+  if (!el) return;
+  document.querySelectorAll('#tmList .hit').forEach(a => a.classList.remove('hit'));
+  el.classList.add('hit'); el.scrollIntoView({block: 'start'});
+}
+
+/* ---------- 지표 노트 퀴즈 ---------- */
+const QK = 'game-analysis-quiz-v1';
+let QS = {wrong: [], answered: 0, correct: 0};
+try { QS = Object.assign(QS, JSON.parse(localStorage.getItem(QK) || '{}')); } catch(_) {}
+const qsave = () => { try { localStorage.setItem(QK, JSON.stringify(QS)); } catch(_) {} };
+const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const KEEP = ['업데이트', '효과', '지속', '기간', '재화', '전환', '분리'];
+function mask(t, txt){
+  const toks = [t, ...t.split(/[\s·/]+/).map(x => x.replace(/[와과]$/, '')).filter(x => x.length >= 2 && !KEEP.includes(x))];
+  return toks.sort((a, b) => b.length - a.length).reduce((s, x) => s.split(x).join('○○'), txt);
+}
+function quizItems(scope){
+  const T = termIndex(), out = [];
+  T.forEach(x => x.uses.forEach(u => {
+    if (scope === 'week' && u.wi !== 0) return;
+    const base = {t: x.t, en: x.en, d: x.d, u};
+    out.push({...base, k: `def|${x.t}`, type: 'def'});
+    out.push({...base, k: `name|${x.t}`, type: 'name'});
+    out.push({...base, k: `issue|${x.t}|${R.weeks[u.wi].id}|${u.gid}`, type: 'issue'});
+  }));
+  const seen = new Set();
+  return out.filter(q => !seen.has(q.k) && seen.add(q.k));
+}
+function makeQ(q){
+  const T = termIndex(), others = shuf(T.filter(x => x.t !== q.t)).slice(0, 3);
+  if (q.type === 'def') return {ask: `‘${q.t}’(${q.en})의 뜻으로 맞는 것은?`, ctx: '', opts: shuf([q.d, ...others.map(x => x.d)]), ans: q.d};
+  if (q.type === 'name') return {ask: '다음 설명에 맞는 용어는?', ctx: q.d, opts: shuf([q.t, ...others.map(x => x.t)]), ans: q.t};
+  const ctx = mask(q.t, q.u.here), blank = ctx !== q.u.here;
+  return {ask: `${q.u.wk} · ${q.u.game} 이슈: ${blank ? '○○에 들어갈 용어는?' : '이 해설과 가장 관련 있는 용어는?'}`, ctx, opts: shuf([q.t, ...others.map(x => x.t)]), ans: q.t};
+}
+let qScope = 'week', qRun = null;
+function quizScopes(){
+  const nWeek = quizItems('week').length, nAll = quizItems('all').length;
+  const valid = new Set(quizItems('all').map(q => q.k));
+  QS.wrong = QS.wrong.filter(k => valid.has(k));
+  const nWrong = QS.wrong.length;
+  if (qScope === 'wrong' && !nWrong) qScope = 'week';
+  const B = [['week', `이번 주 용어 (${nWeek}문제)`, !nWeek], ['all', `전체 용어 (${nAll}문제)`, !nAll], ['wrong', `틀린 문제만 (${nWrong})`, !nWrong]];
+  $('#qzScope').innerHTML = B.map(([k, l, off]) => `<button type="button" data-s="${k}" aria-pressed="${k === qScope}"${off ? ' disabled' : ''}>${esc(l)}</button>`).join('');
+  $('#qzStat').textContent = QS.answered ? `지금까지 ${QS.answered}문제 중 ${QS.correct}개 맞힘` : '';
+}
+function quizStart(){
+  const all = quizItems('all');
+  let pool = qScope === 'wrong' ? all.filter(q => QS.wrong.includes(q.k)) : quizItems(qScope);
+  pool = shuf(pool).slice(0, 10);
+  if (!pool.length || termIndex().length < 4) { $('#qzCard').hidden = false; $('#qzCard').innerHTML = '<p class="mt" style="margin:0">문제를 만들 용어가 아직 모자랍니다.</p>'; return; }
+  qRun = {list: pool, i: 0, ok: 0, miss: []};
+  quizShow();
+}
+function quizShow(){
+  const c = $('#qzCard'); c.hidden = false;
+  const q = qRun.list[qRun.i]; q.m = makeQ(q);
+  c.innerHTML = `<p class="qn">${qRun.i + 1} / ${qRun.list.length}</p><h3>${esc(q.m.ask)}</h3>${q.m.ctx ? `<p class="ctx">${esc(q.m.ctx)}</p>` : ''}
+    <ol>${q.m.opts.map((o, n) => `<li><button type="button" data-o="${n}">${esc(o)}</button></li>`).join('')}</ol><div class="fb" id="qzFb"></div>`;
+}
+function quizAnswer(n){
+  const q = qRun.list[qRun.i], pick = q.m.opts[n], ok = pick === q.m.ans;
+  document.querySelectorAll('#qzCard ol button').forEach((b, k) => { b.disabled = true; if (q.m.opts[k] === q.m.ans) b.classList.add('ok'); else if (k === n) b.classList.add('no'); });
+  QS.answered++; if (ok) { QS.correct++; qRun.ok++; QS.wrong = QS.wrong.filter(k => k !== q.k); } else { qRun.miss.push(q.t); if (!QS.wrong.includes(q.k)) QS.wrong.push(q.k); }
+  qsave();
+  const last = qRun.i === qRun.list.length - 1;
+  $('#qzFb').innerHTML = `<span class="res">${ok ? '맞았습니다' : `아쉽습니다. 정답은 ${esc(q.t)}입니다`}</span>
+    <span><b>${esc(q.t)}</b> (${esc(q.en)}): ${esc(q.d)}</span>
+    <span><b>${esc(q.u.wk)} · ${esc(q.u.game)}에서:</b> ${esc(q.u.here)}</span>
+    <span><a href="#issue-${q.u.wi}-${encodeURIComponent(q.u.gid)}">이 이슈 다시 보기 →</a> · <a href="#term-${encodeURIComponent(q.t)}">용어 노트 보기 →</a></span>
+    <div><button type="button" class="pri" id="qzNext">${last ? '결과 보기' : '다음 문제'}</button></div>`;
+  $('#qzNext').focus();
+}
+function quizEnd(){
+  const r = qRun, n = r.list.length;
+  quizScopes();
+  $('#qzCard').innerHTML = `<p class="end">${n}문제 중 ${r.ok}개 맞혔습니다.</p>
+    ${r.miss.length ? `<p class="mt" style="margin:0">틀린 용어: ${esc([...new Set(r.miss)].join(', '))}. ‘틀린 문제만’에서 다시 풀 수 있습니다.</p>` : '<p class="mt" style="margin:0">모두 맞혔습니다.</p>'}
+    <div class="qzgo"><button type="button" class="pri" id="qzAgain">다시 풀기</button></div>`;
+  qRun = null;
+}
+function setMode(m){
+  document.querySelectorAll('.tmode button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === m)));
+  $('#tmListWrap').hidden = m !== 'list'; $('#tmQuiz').hidden = m !== 'quiz'; $('#tmCards').hidden = m !== 'cards';
+  if (m === 'quiz') quizScopes();
+  if (m === 'cards') cardsHome();
+}
+document.querySelector('.tmode').addEventListener('click', e => { const b = e.target.closest('button[data-m]'); if (!b) return; setMode(b.dataset.m); setHash(b.dataset.m === 'list' ? 'terms' : b.dataset.m); });
+$('#qzScope').addEventListener('click', e => { const b = e.target.closest('button[data-s]'); if (!b || b.disabled) return; qScope = b.dataset.s; quizScopes(); });
+$('#qzStart').addEventListener('click', quizStart);
+$('#qzCard').addEventListener('click', e => {
+  const o = e.target.closest('button[data-o]'); if (o && !o.disabled) return quizAnswer(+o.dataset.o);
+  if (e.target.closest('#qzNext')) { if (qRun.i < qRun.list.length - 1) { qRun.i++; quizShow(); } else quizEnd(); return; }
+  if (e.target.closest('#qzAgain')) quizStart();
+});
+
+/* ---------- 외우기 카드 (간격 반복) ---------- */
+const FK = 'game-analysis-cards-v1', GAP = [0, 1, 3, 7, 14, 30];
+let FS = {};
+try { FS = JSON.parse(localStorage.getItem(FK) || '{}') || {}; } catch(_) {}
+const fsave = () => { try { localStorage.setItem(FK, JSON.stringify(FS)); } catch(_) {} };
+const addDays = n => { const d = new Date(); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const TC = () => R.termCards || {};
+let fScope = 'due', fRun = null;
+function cardPool(scope){
+  const T = termIndex(), today = todayStr();
+  if (scope === 'week') return T.filter(x => x.uses.some(u => u.wi === 0));
+  if (scope === 'all') return T;
+  return T.filter(x => !FS[x.t] || (FS[x.t].due || '') <= today);
+}
+function cardsHome(){
+  const T = termIndex(), today = todayStr();
+  const nNew = T.filter(x => !FS[x.t]).length, nDue = T.filter(x => FS[x.t] && FS[x.t].due <= today).length;
+  const nDone = T.filter(x => FS[x.t] && FS[x.t].box >= 3).length, due = nNew + nDue;
+  $('#fcNum').innerHTML = `<b>오늘 복습할 카드 ${due}장</b><span>처음 보는 카드 ${nNew} · 다시 볼 카드 ${nDue} · 일주일 넘게 기억한 카드 ${nDone} / 전체 ${T.length}</span>`;
+  if (fScope === 'due' && !due) fScope = 'week';
+  const B = [['due', `오늘 복습할 카드 (${due})`, !due], ['week', `이번 주 용어 (${cardPool('week').length})`, false], ['all', `전체 용어 (${T.length})`, false]];
+  $('#fcScope').innerHTML = B.map(([k, l, off]) => `<button type="button" data-s="${k}" aria-pressed="${k === fScope}"${off ? ' disabled' : ''}>${esc(l)}</button>`).join('');
+}
+function cardsStart(){
+  const pool = shuf(cardPool(fScope));
+  if (!pool.length) return;
+  fRun = {q: pool, flip: false, know: 0, again: 0, seen: 0};
+  cardShow();
+}
+function cardShow(){
+  const c = $('#fcCard'); c.hidden = false;
+  const x = fRun.q[0], tc = TC()[x.t] || {}, u = x.uses[0];
+  const head = `<p class="qn"><span>남은 카드 ${fRun.q.length}</span><span>알아요 ${fRun.know} · 헷갈려요 ${fRun.again}</span></p>`;
+  if (!fRun.flip) { c.innerHTML = head + `<button type="button" class="face" id="fcFlip"><span class="w">${esc(x.t)}</span><span class="en">${esc(x.en)}</span><span class="hint">뜻을 떠올려 본 뒤 눌러서 뒤집기 · Space</span></button>`; return; }
+  const st = FS[x.t], b = st ? st.box : 0, nx = GAP[Math.min(b + 1, GAP.length - 1)];
+  c.innerHTML = head + `<div class="face back"><h3>${esc(x.t)}<small>${esc(x.en)}</small></h3><dl>
+    <div><dt>뜻</dt><dd>${esc(x.d)}</dd></div>
+    ${tc.tip ? `<div><dt>외우기 팁</dt><dd class="tip">${esc(tc.tip)}</dd></div>` : ''}
+    ${tc.formula ? `<div><dt>공식</dt><dd class="fx">${esc(tc.formula)}</dd></div>` : ''}
+    <div><dt>${esc(u.wk)} · ${esc(u.game)} 예시</dt><dd>${esc(first(u.here))} <a href="#issue-${u.wi}-${encodeURIComponent(u.gid)}">이슈 보기 →</a></dd></div></dl></div>
+    <div class="rate"><button type="button" data-r="again">헷갈려요<small>곧 다시 · 1</small></button><button type="button" data-r="know" class="know">알아요<small>${nx}일 뒤 · 2</small></button></div>`;
+}
+function cardRate(k){
+  const x = fRun.q.shift(), st = FS[x.t] || {box: 0};
+  fRun.seen++;
+  if (k === 'know') { fRun.know++; st.box = Math.min((st.box || 0) + 1, GAP.length - 1); st.due = addDays(GAP[st.box]); }
+  else { fRun.again++; st.box = 0; st.due = todayStr(); fRun.q.splice(Math.min(3, fRun.q.length), 0, x); }
+  FS[x.t] = st; fsave();
+  fRun.flip = false;
+  if (fRun.q.length) cardShow(); else cardsEnd();
+}
+function cardsEnd(){
+  const r = fRun, tm = addDays(1), T = termIndex();
+  const nTm = T.filter(x => FS[x.t] && FS[x.t].due <= tm && FS[x.t].due > todayStr()).length;
+  fRun = null; cardsHome();
+  $('#fcCard').innerHTML = `<p class="end" style="margin:0;font-size:16px;font-weight:700">${r.seen}번 넘겼습니다. 알아요 ${r.know} · 헷갈려요 ${r.again}</p><p class="mt" style="margin:0">내일 다시 볼 카드는 ${nTm}장입니다.</p>`;
+}
+$('#fcScope').addEventListener('click', e => { const b = e.target.closest('button[data-s]'); if (!b || b.disabled) return; fScope = b.dataset.s; cardsHome(); });
+$('#fcStart').addEventListener('click', cardsStart);
+$('#fcCard').addEventListener('click', e => {
+  if (e.target.closest('#fcFlip')) { fRun.flip = true; cardShow(); return; }
+  const b = e.target.closest('button[data-r]'); if (b) cardRate(b.dataset.r);
+});
+document.addEventListener('keydown', e => {
+  if (!fRun || $('#tmCards').hidden || $('#v-terms').hidden || /INPUT|TEXTAREA|SELECT/.test((e.target || {}).tagName || '')) return;
+  if (!fRun.flip && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); fRun.flip = true; cardShow(); }
+  else if (fRun.flip && (e.key === '1' || e.key === '2')) { e.preventDefault(); cardRate(e.key === '1' ? 'again' : 'know'); }
+});
+
+/* ---------- 탭 ---------- */
+function show(k){
+  cur = k;
+  TABS.forEach(([n, t, v]) => { const on = n === k; v.hidden = !on; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
+  if (k === 'react') render();
+  if (k === 'anal') renderAnal();
+  if (k === 'jobs') renderCo(R.companies, R.weeks[0]);
+  if (k === 'terms') renderTerms();
+}
+
+/* ---------- 주간 브리핑: 한 주씩 넘겨 보기 ---------- */
+const WK = Array.from(document.querySelectorAll('#weeks > section.week'));
+let bw = 0;
+const pagerHTML = () => `<div class="wpager"><button type="button" class="newer" data-d="-1">◀ 최근 주차</button><span class="wpos" aria-live="polite"></span><button type="button" class="older" data-d="1">지난 주차 ▶</button></div>`;
+if (WK.length > 1) {
+  $('#weeks').insertAdjacentHTML('beforebegin', pagerHTML());
+  $('#weeks').insertAdjacentHTML('afterend', pagerHTML());
+}
+function showWeek(i){
+  if (!WK.length) return;
+  bw = Math.max(0, Math.min(WK.length - 1, i));
+  WK.forEach((sec, k) => { sec.hidden = k !== bw; });
+  const lab = (WK[bw].querySelector('h2') || {}).textContent || '';
+  document.querySelectorAll('.wpager').forEach(p => {
+    p.querySelector('.newer').disabled = bw === 0;
+    p.querySelector('.older').disabled = bw === WK.length - 1;
+    p.querySelector('.wpos').textContent = `${lab} · ${bw + 1} / ${WK.length}`;
+  });
+  document.querySelectorAll('#weeknav a').forEach((a, k) => { if (k === bw) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+}
+document.querySelectorAll('.wpager').forEach((p, n) => p.addEventListener('click', e => {
+  const b = e.target.closest('button[data-d]'); if (!b || b.disabled) return;
+  showWeek(bw + Number(b.dataset.d)); setHash(WK[bw].id);
+  if (n === 1) document.querySelector('.wpager').scrollIntoView({block: 'start'});
+}));
+showWeek(0);
+function setHash(h){ try { history.replaceState(null, '', '#' + h); } catch(_) { location.hash = h; } }
+function fromHash(){
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (h === 'reaction' || h.startsWith('reaction-')) {
+    const id = h.slice(9);
+    if (id && R.weeks[wi].games.some(g => g.id === id)) gid = id;
+    show('react');
+  } else if (h === 'analysis') show('anal');
+  else if (h === 'jobs') show('jobs');
+  else if (h === 'terms') { show('terms'); setMode('list'); }
+  else if (h === 'quiz') { show('terms'); setMode('quiz'); }
+  else if (h === 'cards') { show('terms'); setMode('cards'); }
+  else if (h.startsWith('term-')) { $('#tmQ').value = ''; show('terms'); setMode('list'); jumpTerm(h.slice(5)); }
+  else if (h.startsWith('issue-')) {
+    const m = h.match(/^issue-(\d+)-(.*)$/);
+    if (m && R.weeks[+m[1]]) { wi = +m[1]; $('#rxWk').value = String(wi); }
+    show('anal');
+    const el = m && document.getElementById('lens-' + m[2]); if (el) { const f = el.closest('details'); if (f) f.open = true; el.scrollIntoView({block: 'start'}); }
+  }
+  else {
+    const i = WK.findIndex(sec => h === sec.id || h.startsWith(sec.id + '-'));
+    show('brief');
+    if (i >= 0) { showWeek(i); const el = document.getElementById(h); if (el) el.scrollIntoView({block: 'start'}); }
+  }
+}
+const HASH = {brief: () => 'briefing', react: () => 'reaction' + (gid ? '-' + gid : ''), anal: () => 'analysis', jobs: () => 'jobs', terms: () => 'terms'};
+TABS.forEach(([n, t]) => t.addEventListener('click', () => { setHash(HASH[n]()); show(n); }));
+$('.views').addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  let i = TABS.findIndex(x => x[0] === cur); i = (i + (e.key === 'ArrowRight' ? 1 : -1) + TABS.length) % TABS.length;
+  TABS[i][1].click(); TABS[i][1].focus();
+});
+$('#gtabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; gid = b.id.slice(2); setHash('reaction-' + gid); render(); });
+$('#gtabs').addEventListener('keydown', e => { if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; e.stopPropagation(); const gs = R.weeks[wi].games; let i = gs.findIndex(g => g.id === gid); i = (i + (e.key === 'ArrowRight' ? 1 : -1) + gs.length) % gs.length; gid = gs[i].id; setHash('reaction-' + gid); render(); $('#g-' + gid).focus(); });
+$('#rxWk').addEventListener('change', e => { wi = +e.target.value; render(); });
+$('#v-anal').addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#an"], a[data-jump]'); if (!a) return;
+  const el = document.getElementById(a.getAttribute('href').slice(1)); if (!el) return;
+  e.preventDefault(); el.scrollIntoView({block: 'start', behavior: 'smooth'});
+});
+$('#tmQ').addEventListener('input', renderTerms);
+window.addEventListener('hashchange', fromHash);
+fromHash();
+})();
+
 </script>
 </body>
 </html>
