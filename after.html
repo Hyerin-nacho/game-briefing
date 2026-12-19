@@ -1094,6 +1094,10 @@ a.vault{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:v
 #vault li.jr{display:grid;grid-template-columns:58px minmax(0,1fr);gap:10px;align-items:start}
 #vault .dd{font-size:15px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;padding-top:2px}
 #vault .dd.hot{color:var(--c-iss,#e0473e)}
+#vault .jb{display:flex;flex-direction:column;gap:6px;min-width:0}
+#vault .jb .row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.scrap li .stc{border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);font-size:13.5px;font-weight:750;border-radius:999px;min-height:36px;padding:6px 12px}
+.scrap li .vt-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:14px;font-weight:700;border-radius:999px;min-height:36px;padding:6px 14px}
 /* 공고 단계 */
 .stp{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:2px}
 .stp i{height:5px;border-radius:999px;background:var(--soft)}
@@ -6880,6 +6884,7 @@ document.addEventListener('click', e => {
 // 3-2) 공고 한 줄 (단계 표시) · 보관함 화면 (#saved)
 const ST = ['관심', '지원 완료', '결과 대기', '마무리'];
 const ddayOf = d => { const n = Math.round((new Date(d + 'T00:00:00') - new Date(T() + 'T00:00:00')) / 864e5); return n < 0 ? '마감' : n === 0 ? 'D-day' : 'D-' + n; };
+window.gbSortJobs = L => { const t = T(), k = j => !j.due ? '2' : j.due < t ? '3' + j.due : '1' + j.due; return L.slice().sort((a, b) => k(a).localeCompare(k(b))); };
 window.gbJobRow = (j, tag) => { const s = +j.st || 0, dd = j.due ? ddayOf(j.due) : '–', hot = /^D-[0-3]$|D-day/.test(dd);
   return `<li class="jr"><span class="dd ${hot ? 'hot' : ''}">${dd}</span><span class="jb">${j.u ? `<a class="t" href="${esc(j.u)}" target="_blank" rel="noopener">${esc(j.t || j.u)}</a>` : `<b>${esc(j.t)}</b>`}
   <small class="m">${esc(j.co || '')}${j.due ? ' · ' + esc(j.due.slice(5).replace('-', '.')) + ' 마감' : ''}</small>
@@ -6889,7 +6894,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-st]'
 const vt0 = document.createElement('div'); vt0.id = 'vault'; vt0.hidden = true; vt0.setAttribute('role', 'dialog'); vt0.setAttribute('aria-label', '보관함'); document.body.appendChild(vt0);
 let seg = 'art';
 function drawVault(){
-  const s = saved(), js = jobs().slice().sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999')), cs = cardInfo().sort((a, b) => (!!b.f - !!a.f) || (b.ok - a.ok));
+  const s = saved(), js = window.gbSortJobs(jobs()), cs = cardInfo().sort((a, b) => (!!b.f - !!a.f) || (b.ok - a.ok));
   let R0 = {}; try { R0 = JSON.parse(document.getElementById('reaction-data').textContent).termCards || {}; } catch (_) {}
   const studied = cs.filter(c => c.f).length, okN = cs.filter(c => c.ok).length;
   const empty = (b, sp, href, lab) => `<div class="vt-empty"><b>${b}</b><span>${sp}</span><a class="vt-btn pri" href="${href}">${lab}</a></div>`;
@@ -6921,7 +6926,7 @@ if (vj && !document.getElementById('scrap')) {
   const dday = d => { const n = Math.round((new Date(d + 'T00:00:00') - new Date(T() + 'T00:00:00')) / 864e5); return n < 0 ? '마감' : n === 0 ? 'D-day' : 'D-' + n; };
   function drawScrap(){ box.innerHTML = scrapHTML(); }
   function scrapHTML(){
-    const js = jobs().slice().sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999'));
+    const js = window.gbSortJobs(jobs());
     return `<div class="sh"><h2>내 공고 스크랩</h2><span class="r">마감 전날 알림</span></div>
     <form id="scF" autocomplete="off"><input name="u" type="url" inputmode="url" placeholder="공고 링크 붙여 넣기 (게임잡·회사 채용 페이지)" aria-label="공고 링크">
     <input name="t" placeholder="공고 이름 (예: 2027 신입 사업PM)" aria-label="공고 이름">
