@@ -4,4 +4,5 @@
     <string name="title_activity_main">겜노트</string>
     <string name="package_name">io.github.hyerinnacho.gameanalysis</string>
     <string name="custom_url_scheme">io.github.hyerinnacho.gameanalysis</string>
+    <string name="widget_desc">이번 주 순위 · 오늘의 지표 · 다가오는 일정 · 오늘의 기사</string>
 </resources>

@@ -1,10 +1,13 @@
-name: 앱스토어 매출 순위 매일 갱신
+name: 앱스토어 순위 · 위젯 데이터 매일 갱신
 
 # 매일 아침 7시 30분(한국 시각)에 앱스토어 한국 게임 매출 순위 50위를 받아 data/appstore.json에 저장합니다.
 # 애플이 공개하는 순위 피드만 쓰고, 사이트 본문은 건드리지 않습니다. Claude 사용량은 들지 않습니다.
 on:
   schedule:
     - cron: '30 22 * * *'
+  push:
+    branches: [main]
+    paths: ['index.html']
   workflow_dispatch:
 
 permissions:
@@ -24,11 +27,13 @@ jobs:
         with:
           python-version: '3.12'
       - run: python tools/appstore_rank.py
+        continue-on-error: true
+      - run: python tools/widget_data.py
       - name: 바뀌었으면 저장
         run: |
           git config user.name Hyerin-nacho
           git config user.email Hyerin-nacho@users.noreply.github.com
-          git add data/appstore.json
+          git add data/appstore.json data/widget.json
           git diff --cached --quiet && echo "바뀐 것 없음" && exit 0
-          git commit -qm "앱스토어 매출 순위 $(TZ=Asia/Seoul date +%m.%d)"
+          git commit -qm "순위·위젯 데이터 $(TZ=Asia/Seoul date +%m.%d)"
           for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done; exit 1
