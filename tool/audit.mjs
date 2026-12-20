@@ -8,13 +8,13 @@ for (const [name, vw, app] of [['app360', 360, true], ['pc1280', 1280, false]]) 
   const ctx = await browser.newContext({serviceWorkers: 'block', viewport: {width: vw, height: 800}, deviceScaleFactor: 1, isMobile: app, hasTouch: app, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
   const page = await ctx.newPage();
   if (app) await page.addInitScript(() => { window.Capacitor = {isNativePlatform: () => true, Plugins: {LocalNotifications: {addListener() {}, checkPermissions: async () => ({display: 'granted'}), requestPermissions: async () => ({display: 'granted'}), createChannel: async () => {}, getPending: async () => ({notifications: []}), cancel: async () => {}, schedule: async () => {}}}}; });
-  if (SRC !== 'live') { const {readFileSync} = await import('node:fs'); const html = readFileSync(SRC, 'utf8'); await page.route('https://hyerin-nacho.github.io/game-briefing/', r => r.fulfill({contentType: 'text/html; charset=utf-8', body: html})); }
+  if (SRC !== 'live') { const {readFileSync} = await import('node:fs'); const html = readFileSync(SRC, 'utf8'); await page.route(u => u.pathname === '/game-briefing/', r => r.fulfill({contentType: 'text/html; charset=utf-8', body: html})); }
   const t0 = Date.now(); await page.goto('https://hyerin-nacho.github.io/game-briefing/' + (app ? '?app=1' : '?me=1'), {waitUntil: 'load'}); const tLoad = Date.now() - t0;
   const perf = await page.evaluate(() => { const n = performance.getEntriesByType('navigation')[0] || {}, p = performance.getEntriesByName('first-contentful-paint')[0]; return {dcl: Math.round(n.domContentLoadedEventEnd || 0), load: Math.round(n.loadEventEnd || 0), fcp: Math.round(p ? p.startTime : 0), bytes: n.transferSize || 0, html: document.documentElement.outerHTML.length, nodes: document.getElementsByTagName('*').length, styles: [...document.querySelectorAll('style')].reduce((a, s) => a + s.textContent.length, 0), scripts: [...document.querySelectorAll('script')].reduce((a, s) => a + s.textContent.length, 0), fonts: performance.getEntriesByType('resource').filter(r => /woff|font/.test(r.name)).map(r => r.name.split('/').pop() + ':' + Math.round(r.transferSize / 1024) + 'KB')}; });
   const tabs = app ? ['#home', '#briefing', '#reaction', '#analysis', '#terms', '#jobs'] : ['#briefing', '#reaction', '#analysis', '#jobs', '#terms'];
   const out = {tLoad, perf, tabs: {}};
   for (const h of tabs) {
-    await page.evaluate(h => { location.hash = h; }, h); await page.waitForTimeout(500);
+    await page.evaluate(h => { location.hash = h; }, h); await page.waitForTimeout(500); await page.evaluate(() => window.scrollTo(0, 0)); await page.screenshot({path: `out/${SRC === 'live' ? 'b' : 'a'}-${name}-${h.slice(1)}.png`});
     out.tabs[h] = await page.evaluate(() => {
       const vis = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && !e.closest('[hidden],details:not([open]) > :not(summary)'); };
       const rgb = c => { const m = c.match(/[\d.]+/g); return m ? m.map(Number) : [0, 0, 0, 0]; };

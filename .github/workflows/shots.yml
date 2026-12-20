@@ -14,7 +14,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: {node-version: 22}
       - run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
-      - run: node tool/audit.mjs
+      - run: node tool/audit.mjs && SRC=after.html node tool/audit.mjs
       - run: |
           rm -rf shots && mv out shots
           git config user.name Hyerin-nacho && git config user.email Hyerin-nacho@users.noreply.github.com
