@@ -1,6 +1,6 @@
 {
  "label": "앱스토어",
- "asof": "2026.12.20 03:24",
+ "asof": "2026.12.20 10:12",
  "note": "앱스토어 매출 순위 · 매일 갱신",
  "url": "https://apps.apple.com/kr/charts/iphone/top-grossing-games/6014",
  "source": "애플 공개 순위 피드",
@@ -37,15 +37,15 @@
   ],
   [
    6,
-   "FC 모바일",
-   "스포츠",
-   "NEXON Company"
-  ],
-  [
-   7,
    "리니지M",
    "MMORPG",
    "NC Corp."
+  ],
+  [
+   7,
+   "FC 모바일",
+   "스포츠",
+   "NEXON Company"
   ],
   [
    8,
@@ -55,15 +55,15 @@
   ],
   [
    9,
-   "리그 오브 레전드: 와일드 리프트",
-   "기타",
-   "Riot Games"
-  ],
-  [
-   10,
    "탑 로드",
    "전략",
    "GAME SPARK PTE. LTD."
+  ],
+  [
+   10,
+   "리그 오브 레전드: 와일드 리프트",
+   "기타",
+   "Riot Games"
   ],
   [
    11,
@@ -73,21 +73,21 @@
   ],
   [
    12,
-   "마비노기 모바일",
-   "MMORPG",
-   "NEXON Company"
-  ],
-  [
-   13,
    "컴투스프로야구V26",
    "스포츠",
    "Com2uS Corp."
   ],
   [
+   13,
+   "마비노기 모바일",
+   "MMORPG",
+   "NEXON Company"
+  ],
+  [
    14,
-   "Pokémon GO",
-   "AR",
-   "Scopely Explore, Inc."
+   "테이스티 트레블",
+   "머지",
+   "Century Games Pte. Ltd."
   ],
   [
    15,
@@ -103,9 +103,9 @@
   ],
   [
    17,
-   "테이스티 트레블",
-   "머지",
-   "Century Games Pte. Ltd."
+   "Gardenscapes",
+   "기타",
+   "Playrix"
   ],
   [
    18,
@@ -115,9 +115,9 @@
   ],
   [
    19,
-   "Gardenscapes",
-   "기타",
-   "Playrix"
+   "Pokémon GO",
+   "AR",
+   "Scopely Explore, Inc."
   ],
   [
    20,
@@ -133,39 +133,39 @@
   ],
   [
    22,
-   "할리우드 머지",
-   "머지",
-   "VoyagerOne"
-  ],
-  [
-   23,
    "Homescapes",
    "기타",
    "Playrix"
   ],
   [
-   24,
-   "eFootball™",
-   "스포츠",
-   "KONAMI"
+   23,
+   "할리우드 머지",
+   "머지",
+   "VoyagerOne"
   ],
   [
-   25,
+   24,
    "미르의 전설2: 레볼루션",
    "MMORPG",
    "KODA DUCK GAMES COMPANY LIMITED"
   ],
   [
-   26,
+   25,
    "실버 팰리스",
    "기타",
    "ELEMENTA GAMES PTE. LTD."
   ],
   [
+   26,
+   "FC 온라인 M",
+   "스포츠",
+   "NEXON Company"
+  ],
+  [
    27,
-   "냥코 대전쟁",
-   "기타",
-   "ponos corporation"
+   "eFootball™",
+   "스포츠",
+   "KONAMI"
   ],
   [
    28,
@@ -175,21 +175,21 @@
   ],
   [
    29,
-   "FC 온라인 M",
-   "스포츠",
-   "NEXON Company"
+   "냥코 대전쟁",
+   "기타",
+   "ponos corporation"
   ],
   [
    30,
-   "협타디",
-   "디펜스",
-   "SuperMagic"
+   "아쿠아랜드: 크레이지 서바이벌",
+   "전략",
+   "Hong Kong Just Game Technology Limited"
   ],
   [
    31,
-   "로얄 킹덤",
-   "퍼즐",
-   "Dream Games"
+   "협타디",
+   "디펜스",
+   "SuperMagic"
   ],
   [
    32,
@@ -199,27 +199,27 @@
   ],
   [
    33,
+   "로얄 킹덤",
+   "퍼즐",
+   "Dream Games"
+  ],
+  [
+   34,
+   "푸드스타（Foodstars）: 합쳐서 요리하기",
+   "기타",
+   "Happibits"
+  ],
+  [
+   35,
    "핫레스토랑",
    "머지",
    "Microfun Limited"
   ],
   [
-   34,
-   "아쿠아랜드: 크레이지 서바이벌",
-   "전략",
-   "Hong Kong Just Game Technology Limited"
-  ],
-  [
-   35,
+   36,
    "라스트 워: 서바이벌",
    "전략",
    "FUNFLY PTE. LTD."
-  ],
-  [
-   36,
-   "푸드스타（Foodstars）: 합쳐서 요리하기",
-   "기타",
-   "Happibits"
   ],
   [
    37,
@@ -235,27 +235,27 @@
   ],
   [
    39,
-   "브롤스타즈",
-   "대전",
-   "Supercell"
-  ],
-  [
-   40,
-   "쿠키런 키우기 - 쿠키런: 크럼블",
-   "방치형",
-   "Devsisters"
-  ],
-  [
-   41,
    "마이 시크 몰",
    "기타",
    "Luminora Interactive Group Limited"
   ],
   [
-   42,
-   "원신",
+   40,
+   "브롤스타즈",
+   "대전",
+   "Supercell"
+  ],
+  [
+   41,
+   "이 용병단 머지",
    "기타",
-   "COGNOSPHERE PTE. LTD."
+   "DREAM CASTLE LIMITED"
+  ],
+  [
+   42,
+   "쿠키런 키우기 - 쿠키런: 크럼블",
+   "방치형",
+   "Devsisters"
   ],
   [
    43,
@@ -265,39 +265,39 @@
   ],
   [
    44,
-   "리니지M(12)",
-   "MMORPG",
-   "NC Corp."
-  ],
-  [
-   45,
-   "한게임 포커",
-   "카드",
-   "NHN Corp."
-  ],
-  [
-   46,
    "미스터리 타운",
    "머지",
    "Cedar Games Studio"
   ],
   [
+   45,
+   "리니지M(12)",
+   "MMORPG",
+   "NC Corp."
+  ],
+  [
+   46,
+   "원신",
+   "기타",
+   "COGNOSPHERE PTE. LTD."
+  ],
+  [
    47,
-   "카트라이더 러쉬플러스",
-   "레이싱",
-   "NEXON Company"
+   "드래곤 나이트 키우기",
+   "방치형",
+   "Ryong Game Co., Ltd"
   ],
   [
    48,
-   "WPL : 홀덤, 토너먼트, 오마하, 올인폴드, 픽앤고",
+   "한게임 포커",
    "카드",
-   "Zempot Inc."
+   "NHN Corp."
   ],
   [
    49,
-   "Z 루트: 리뎀션",
-   "기타",
-   "BUILDING-BLOCKS NETWORK TECHNOLOGY CO.,LIMITED"
+   "WPL : 홀덤, 토너먼트, 오마하, 올인폴드, 픽앤고",
+   "카드",
+   "Zempot Inc."
   ],
   [
    50,
