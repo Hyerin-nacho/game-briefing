@@ -1,0 +1,188 @@
+{
+ "app360": {
+  "tLoad": 310,
+  "perf": {
+   "dcl": 306,
+   "load": 307,
+   "fcp": 168,
+   "bytes": 382386,
+   "html": 475311,
+   "nodes": 4237,
+   "styles": 78659,
+   "scripts": 226239,
+   "fonts": []
+  },
+  "tabs": {
+   "#home": {
+    "texts": 90,
+    "small": {},
+    "low": {},
+    "tiny": {
+     "button x34": 3,
+     "button x39": 3
+    },
+    "sw": 360,
+    "h": 2516
+   },
+   "#briefing": {
+    "texts": 144,
+    "small": {},
+    "low": {
+     ".newer 16.89": 1
+    },
+    "tiny": {
+     "a x40": 8,
+     ".svb x34": 5,
+     ".ti x21": 3
+    },
+    "sw": 360,
+    "h": 3841
+   },
+   "#reaction": {
+    "texts": 107,
+    "small": {},
+    "low": {},
+    "tiny": {
+     "a x16": 3,
+     "a x40": 1,
+     "a x17": 1
+    },
+    "sw": 360,
+    "h": 3151
+   },
+   "#analysis": {
+    "texts": 142,
+    "small": {},
+    "low": {},
+    "tiny": {
+     "a x17": 3,
+     "a x33": 6
+    },
+    "sw": 360,
+    "h": 3869
+   },
+   "#terms": {
+    "texts": 138,
+    "small": {},
+    "low": {},
+    "tiny": {
+     "input x22": 4,
+     ".r x25": 1,
+     "a x33": 11,
+     "a x17": 6
+    },
+    "sw": 360,
+    "h": 6472
+   },
+   "#jobs": {
+    "texts": 159,
+    "small": {},
+    "low": {},
+    "tiny": {
+     "a x18": 1,
+     "a x17": 8,
+     "a x38": 7,
+     "a x16": 29
+    },
+    "sw": 360,
+    "h": 5723
+   }
+  }
+ },
+ "pc1280": {
+  "tLoad": 201,
+  "perf": {
+   "dcl": 198,
+   "load": 199,
+   "fcp": 140,
+   "bytes": 382386,
+   "html": 469625,
+   "nodes": 4052,
+   "styles": 78659,
+   "scripts": 226239,
+   "fonts": []
+  },
+  "tabs": {
+   "#briefing": {
+    "texts": 287,
+    "small": {},
+    "low": {
+     ".ch 3.78": 6,
+     ".ch 3.86": 7,
+     ".newer 16.89": 2
+    },
+    "tiny": {
+     "button x27": 2,
+     "button x29": 3,
+     ".c-mmo x29": 1,
+     ".c-gacha x29": 1,
+     ".rmore x37": 1,
+     "a x31": 8,
+     ".newer x38": 2,
+     ".older x38": 2,
+     ".ti x19": 5,
+     ".svb x29": 5,
+     "summary x40": 16
+    },
+    "sw": 1280,
+    "h": 3550
+   },
+   "#reaction": {
+    "texts": 118,
+    "small": {},
+    "low": {},
+    "tiny": {
+     "button x36": 9,
+     "select x29": 1,
+     "a x15": 4,
+     "a x17": 4
+    },
+    "sw": 1280,
+    "h": 2256
+   },
+   "#analysis": {
+    "texts": 182,
+    "small": {},
+    "low": {},
+    "tiny": {
+     ".mc-nav x36": 2,
+     ".k-new x29": 1,
+     ".k-upd x29": 1,
+     ".k-iss x29": 1,
+     ".k-job x29": 1,
+     "a x15": 3,
+     "a x29": 6,
+     "summary x21": 3
+    },
+    "sw": 1280,
+    "h": 3090
+   },
+   "#jobs": {
+    "texts": 170,
+    "small": {},
+    "low": {},
+    "tiny": {
+     "a x18": 4,
+     "a x15": 8,
+     "a x16": 36
+    },
+    "sw": 1280,
+    "h": 3827
+   },
+   "#terms": {
+    "texts": 138,
+    "small": {},
+    "low": {},
+    "tiny": {
+     "a x23": 3,
+     ".r x21": 1,
+     "button x34": 3,
+     "a x29": 11,
+     "a x15": 11
+    },
+    "sw": 1280,
+    "h": 4048
+   }
+  }
+ }
+}
