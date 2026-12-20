@@ -1,6 +1,6 @@
 {
  "label": "앱스토어",
- "asof": "2026.12.20 12:54",
+ "asof": "2026.12.20 13:13",
  "note": "앱스토어 매출 순위 · 매일 갱신",
  "url": "https://apps.apple.com/kr/charts/iphone/top-grossing-games/6014",
  "source": "애플 공개 순위 피드",
@@ -49,81 +49,81 @@
   ],
   [
    8,
-   "배틀그라운드",
-   "배틀로얄",
-   "KRAFTON Inc"
-  ],
-  [
-   9,
    "탑 로드",
    "전략",
    "GAME SPARK PTE. LTD."
   ],
   [
-   10,
-   "리그 오브 레전드: 와일드 리프트",
-   "기타",
-   "Riot Games"
+   9,
+   "배틀그라운드",
+   "배틀로얄",
+   "KRAFTON Inc"
   ],
   [
-   11,
+   10,
    "WOS: 화이트아웃 서바이벌",
    "전략",
    "Century Games Pte. Ltd."
   ],
   [
-   12,
+   11,
    "컴투스프로야구V26",
    "스포츠",
    "Com2uS Corp."
   ],
   [
+   12,
+   "리그 오브 레전드: 와일드 리프트",
+   "기타",
+   "Riot Games"
+  ],
+  [
    13,
-   "마비노기 모바일",
-   "MMORPG",
-   "NEXON Company"
-  ],
-  [
-   14,
-   "테이스티 트레블",
-   "머지",
-   "Century Games Pte. Ltd."
-  ],
-  [
-   15,
    "전략적 팀 전투",
    "오토배틀러",
    "Riot Games"
   ],
   [
-   16,
+   14,
+   "마비노기 모바일",
+   "MMORPG",
+   "NEXON Company"
+  ],
+  [
+   15,
    "일랜시아 모바일",
    "MMORPG",
    "Game Duo Co.,Ltd."
   ],
   [
-   17,
-   "Gardenscapes",
-   "기타",
-   "Playrix"
+   16,
+   "테이스티 트레블",
+   "머지",
+   "Century Games Pte. Ltd."
   ],
   [
-   18,
+   17,
    "도깨비의세계",
    "MMORPG",
    "Kakao Games Corp."
   ],
   [
-   19,
-   "Pokémon GO",
-   "AR",
-   "Scopely Explore, Inc."
+   18,
+   "Gardenscapes",
+   "기타",
+   "Playrix"
   ],
   [
-   20,
+   19,
    "킹샷:Kingshot",
    "전략",
    "Century Games Pte. Ltd."
+  ],
+  [
+   20,
+   "Pokémon GO",
+   "AR",
+   "Scopely Explore, Inc."
   ],
   [
    21,
@@ -133,9 +133,9 @@
   ],
   [
    22,
-   "Homescapes",
-   "기타",
-   "Playrix"
+   "미르의 전설2: 레볼루션",
+   "MMORPG",
+   "KODA DUCK GAMES COMPANY LIMITED"
   ],
   [
    23,
@@ -145,9 +145,9 @@
   ],
   [
    24,
-   "미르의 전설2: 레볼루션",
-   "MMORPG",
-   "KODA DUCK GAMES COMPANY LIMITED"
+   "Homescapes",
+   "기타",
+   "Playrix"
   ],
   [
    25,
@@ -163,21 +163,21 @@
   ],
   [
    27,
+   "협타디",
+   "디펜스",
+   "SuperMagic"
+  ],
+  [
+   28,
    "eFootball™",
    "스포츠",
    "KONAMI"
   ],
   [
-   28,
+   29,
    "제우스: 오만의 신",
    "MMORPG",
    "Com2uS Corp."
-  ],
-  [
-   29,
-   "냥코 대전쟁",
-   "기타",
-   "ponos corporation"
   ],
   [
    30,
@@ -187,27 +187,27 @@
   ],
   [
    31,
-   "협타디",
-   "디펜스",
-   "SuperMagic"
+   "냥코 대전쟁",
+   "기타",
+   "ponos corporation"
   ],
   [
    32,
-   "꿈의 마을",
-   "시뮬레이션",
-   "Playrix"
-  ],
-  [
-   33,
    "로얄 킹덤",
    "퍼즐",
    "Dream Games"
   ],
   [
+   33,
+   "꿈의 마을",
+   "시뮬레이션",
+   "Playrix"
+  ],
+  [
    34,
-   "푸드스타（Foodstars）: 합쳐서 요리하기",
-   "기타",
-   "Happibits"
+   "소드 x 스태프: 코노스바 콜라보",
+   "방치형",
+   "Boltray Games"
   ],
   [
    35,
@@ -217,21 +217,21 @@
   ],
   [
    36,
+   "푸드스타（Foodstars）: 합쳐서 요리하기",
+   "기타",
+   "Happibits"
+  ],
+  [
+   37,
    "라스트 워: 서바이벌",
    "전략",
    "FUNFLY PTE. LTD."
   ],
   [
-   37,
-   "오딘: 발할라 라이징",
-   "MMORPG",
-   "Kakao Games Corp."
-  ],
-  [
    38,
-   "탕탕에이스",
+   "이 용병단 머지",
    "기타",
-   "Gorilla Games"
+   "DREAM CASTLE LIMITED"
   ],
   [
    39,
@@ -241,57 +241,57 @@
   ],
   [
    40,
-   "브롤스타즈",
-   "대전",
-   "Supercell"
+   "탕탕에이스",
+   "기타",
+   "Gorilla Games"
   ],
   [
    41,
-   "이 용병단 머지",
-   "기타",
-   "DREAM CASTLE LIMITED"
-  ],
-  [
-   42,
-   "쿠키런 키우기 - 쿠키런: 크럼블",
-   "방치형",
-   "Devsisters"
-  ],
-  [
-   43,
-   "소드 x 스태프: 코노스바 콜라보",
-   "방치형",
-   "Boltray Games"
-  ],
-  [
-   44,
-   "미스터리 타운",
-   "머지",
-   "Cedar Games Studio"
-  ],
-  [
-   45,
-   "리니지M(12)",
-   "MMORPG",
-   "NC Corp."
-  ],
-  [
-   46,
-   "원신",
-   "기타",
-   "COGNOSPHERE PTE. LTD."
-  ],
-  [
-   47,
    "드래곤 나이트 키우기",
    "방치형",
    "Ryong Game Co., Ltd"
   ],
   [
-   48,
+   42,
+   "브롤스타즈",
+   "대전",
+   "Supercell"
+  ],
+  [
+   43,
+   "오딘: 발할라 라이징",
+   "MMORPG",
+   "Kakao Games Corp."
+  ],
+  [
+   44,
+   "쿠키런 키우기 - 쿠키런: 크럼블",
+   "방치형",
+   "Devsisters"
+  ],
+  [
+   45,
+   "원신",
+   "기타",
+   "COGNOSPHERE PTE. LTD."
+  ],
+  [
+   46,
+   "미스터리 타운",
+   "머지",
+   "Cedar Games Studio"
+  ],
+  [
+   47,
    "한게임 포커",
    "카드",
    "NHN Corp."
+  ],
+  [
+   48,
+   "리니지M(12)",
+   "MMORPG",
+   "NC Corp."
   ],
   [
    49,
@@ -301,9 +301,9 @@
   ],
   [
    50,
-   "좀비고등학교",
-   "기타",
-   "AWESOMEPIECE"
+   "카트라이더 러쉬플러스",
+   "레이싱",
+   "NEXON Company"
   ]
  ]
 }
