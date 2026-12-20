@@ -1,20 +1,20 @@
 {
  "app360": {
-  "tLoad": 599,
+  "tLoad": 338,
   "perf": {
-   "dcl": 595,
-   "load": 596,
-   "fcp": 512,
-   "bytes": 96820,
-   "html": 471891,
-   "nodes": 4232,
-   "styles": 75702,
-   "scripts": 225920,
+   "dcl": 334,
+   "load": 335,
+   "fcp": 196,
+   "bytes": 382848,
+   "html": 475773,
+   "nodes": 4237,
+   "styles": 79121,
+   "scripts": 226239,
    "fonts": []
   },
   "tabs": {
    "#home": {
-    "texts": 86,
+    "texts": 90,
     "small": {},
     "low": {},
     "tiny": {
@@ -22,13 +22,13 @@
      "button x39": 3
     },
     "sw": 360,
-    "h": 2345
+    "h": 2534
    },
    "#briefing": {
     "texts": 144,
     "small": {},
     "low": {
-     ".newer 17.62": 1
+     ".newer 14.07": 1
     },
     "tiny": {
      "a x40": 8,
@@ -90,16 +90,16 @@
   }
  },
  "pc1280": {
-  "tLoad": 264,
+  "tLoad": 287,
   "perf": {
-   "dcl": 261,
-   "load": 262,
-   "fcp": 176,
-   "bytes": 96820,
-   "html": 466349,
+   "dcl": 284,
+   "load": 285,
+   "fcp": 180,
+   "bytes": 382848,
+   "html": 470087,
    "nodes": 4052,
-   "styles": 75702,
-   "scripts": 225920,
+   "styles": 79121,
+   "scripts": 226239,
    "fonts": []
   },
   "tabs": {
@@ -107,9 +107,9 @@
     "texts": 287,
     "small": {},
     "low": {
-     ".ch 3.91": 6,
-     ".ch 3.99": 7,
-     ".newer 17.62": 2
+     ".ch 3.89": 6,
+     ".ch 3.81": 7,
+     ".newer 14.07": 2
     },
     "tiny": {
      "button x27": 2,
