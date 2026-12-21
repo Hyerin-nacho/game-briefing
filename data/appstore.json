@@ -1,6 +1,6 @@
 {
  "label": "앱스토어",
- "asof": "2026.12.21 09:01",
+ "asof": "2026.12.21 10:24",
  "note": "앱스토어 매출 순위 · 매일 갱신",
  "url": "https://apps.apple.com/kr/charts/iphone/top-grossing-games/6014",
  "source": "애플 공개 순위 피드",
@@ -139,21 +139,21 @@
   ],
   [
    23,
+   "아쿠아랜드: 크레이지 서바이벌",
+   "전략",
+   "Hong Kong Just Game Technology Limited"
+  ],
+  [
+   24,
    "킹샷:Kingshot",
    "전략",
    "Century Games Pte. Ltd."
   ],
   [
-   24,
+   25,
    "실버 팰리스",
    "기타",
    "ELEMENTA GAMES PTE. LTD."
-  ],
-  [
-   25,
-   "아쿠아랜드: 크레이지 서바이벌",
-   "전략",
-   "Hong Kong Just Game Technology Limited"
   ],
   [
    26,
@@ -163,21 +163,21 @@
   ],
   [
    27,
+   "로얄 킹덤",
+   "퍼즐",
+   "Dream Games"
+  ],
+  [
+   28,
    "Pokémon GO",
    "AR",
    "Scopely Explore, Inc."
   ],
   [
-   28,
+   29,
    "꿈의 마을",
    "시뮬레이션",
    "Playrix"
-  ],
-  [
-   29,
-   "로얄 킹덤",
-   "퍼즐",
-   "Dream Games"
   ],
   [
    30,
@@ -229,15 +229,15 @@
   ],
   [
    38,
-   "브롤스타즈",
-   "대전",
-   "Supercell"
-  ],
-  [
-   39,
    "이 용병단 머지",
    "기타",
    "DREAM CASTLE LIMITED"
+  ],
+  [
+   39,
+   "브롤스타즈",
+   "대전",
+   "Supercell"
   ],
   [
    40,
@@ -247,15 +247,15 @@
   ],
   [
    41,
-   "미스터리 타운",
-   "머지",
-   "Cedar Games Studio"
-  ],
-  [
-   42,
    "드래곤 나이트 키우기",
    "방치형",
    "Ryong Game Co., Ltd"
+  ],
+  [
+   42,
+   "미스터리 타운",
+   "머지",
+   "Cedar Games Studio"
   ],
   [
    43,
@@ -283,27 +283,27 @@
   ],
   [
    47,
-   "마피아42",
-   "추리",
-   "TEAM42 CO., LTD."
-  ],
-  [
-   48,
-   "한게임 섯다&맞고",
-   "카드",
-   "NHN Corp."
-  ],
-  [
-   49,
    "명조:워더링 웨이브",
    "수집형",
    "KURO GAMES"
   ],
   [
+   48,
+   "마피아42",
+   "추리",
+   "TEAM42 CO., LTD."
+  ],
+  [
+   49,
+   "한게임 섯다&맞고",
+   "카드",
+   "NHN Corp."
+  ],
+  [
    50,
-   "오딘: 발할라 라이징",
+   "리니지M(12)",
    "MMORPG",
-   "Kakao Games Corp."
+   "NC Corp."
   ]
  ],
  "prev": [
