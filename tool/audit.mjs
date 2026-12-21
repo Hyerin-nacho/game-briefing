@@ -14,7 +14,7 @@ for (const [name, vw, app] of [['app360', 360, true], ['pc1280', 1280, false]]) 
   const tabs = app ? ['#home', '#briefing', '#reaction', '#analysis', '#terms', '#jobs'] : ['#briefing', '#reaction', '#analysis', '#jobs', '#terms'];
   const out = {tLoad, perf, tabs: {}};
   for (const h of tabs) {
-    await page.evaluate(h => { location.hash = h; }, h); await page.waitForTimeout(500); await page.evaluate(() => window.scrollTo(0, 0)); await page.screenshot({path: `out/${SRC === 'live' ? 'b' : 'a'}-${name}-${h.slice(1)}.png`});
+    await page.evaluate(h => { location.hash = h; }, h); await page.waitForTimeout(500); await page.evaluate(() => window.scrollTo(0, 0)); await page.screenshot({path: `out/${SRC === 'live' ? 'b' : 'a'}-${name}-${h.slice(1)}.png`}); if (h === '#briefing') await page.screenshot({path: `out/${SRC === 'live' ? 'b' : 'a'}-${name}-briefing-full.png`, fullPage: true});
     out.tabs[h] = await page.evaluate(() => {
       const vis = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && !e.closest('[hidden],details:not([open]) > :not(summary)'); };
       const rgb = c => { const m = c.match(/[\d.]+/g); return m ? m.map(Number) : [0, 0, 0, 0]; };
