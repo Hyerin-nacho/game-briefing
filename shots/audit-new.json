@@ -1,20 +1,20 @@
 {
  "app360": {
-  "tLoad": 407,
+  "tLoad": 340,
   "perf": {
-   "dcl": 402,
-   "load": 403,
-   "fcp": 300,
-   "bytes": 382412,
-   "html": 475337,
-   "nodes": 4237,
-   "styles": 78685,
-   "scripts": 226239,
+   "dcl": 336,
+   "load": 336,
+   "fcp": 152,
+   "bytes": 383143,
+   "html": 475954,
+   "nodes": 4233,
+   "styles": 76264,
+   "scripts": 229118,
    "fonts": []
   },
   "tabs": {
    "#home": {
-    "texts": 90,
+    "texts": 86,
     "small": {},
     "low": {},
     "tiny": {
@@ -22,21 +22,21 @@
      "button x39": 3
     },
     "sw": 360,
-    "h": 2516
+    "h": 2414
    },
    "#briefing": {
-    "texts": 144,
+    "texts": 163,
     "small": {},
     "low": {
-     ".newer 16.89": 1
+     ".newer 17.62": 1
     },
     "tiny": {
      "a x40": 8,
-     ".svb x34": 5,
-     ".ti x21": 3
+     ".ti x21": 2,
+     ".svb x34": 5
     },
     "sw": 360,
-    "h": 3841
+    "h": 4371
    },
    "#reaction": {
     "texts": 107,
@@ -72,17 +72,17 @@
      "a x17": 6
     },
     "sw": 360,
-    "h": 6472
+    "h": 6494
    },
    "#jobs": {
-    "texts": 159,
+    "texts": 151,
     "small": {},
     "low": {},
     "tiny": {
      "a x18": 1,
      "a x17": 8,
-     "a x38": 7,
-     "a x16": 29
+     "a x38": 8,
+     "a x16": 24
     },
     "sw": 360,
     "h": 5723
@@ -90,26 +90,26 @@
   }
  },
  "pc1280": {
-  "tLoad": 249,
+  "tLoad": 304,
   "perf": {
-   "dcl": 247,
-   "load": 247,
-   "fcp": 156,
-   "bytes": 382412,
-   "html": 469651,
-   "nodes": 4052,
-   "styles": 78685,
-   "scripts": 226239,
+   "dcl": 301,
+   "load": 302,
+   "fcp": 184,
+   "bytes": 383143,
+   "html": 469648,
+   "nodes": 4029,
+   "styles": 76264,
+   "scripts": 229118,
    "fonts": []
   },
   "tabs": {
    "#briefing": {
-    "texts": 287,
+    "texts": 285,
     "small": {},
     "low": {
-     ".ch 3.78": 6,
-     ".ch 3.86": 7,
-     ".newer 16.89": 2
+     ".ch 3.91": 6,
+     ".ch 3.99": 7,
+     ".newer 17.62": 2
     },
     "tiny": {
      "button x27": 2,
@@ -122,10 +122,10 @@
      ".older x38": 2,
      ".ti x19": 5,
      ".svb x29": 5,
-     "summary x40": 16
+     "summary x40": 15
     },
     "sw": 1280,
-    "h": 3549
+    "h": 3486
    },
    "#reaction": {
     "texts": 118,
@@ -158,16 +158,16 @@
     "h": 3089
    },
    "#jobs": {
-    "texts": 170,
+    "texts": 162,
     "small": {},
     "low": {},
     "tiny": {
      "a x18": 4,
      "a x15": 8,
-     "a x16": 36
+     "a x16": 32
     },
     "sw": 1280,
-    "h": 3826
+    "h": 3716
    },
    "#terms": {
     "texts": 138,
