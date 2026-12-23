@@ -37,5 +37,6 @@ for (const [name, vw, app] of [['app360', 360, true], ['pc1280', 1280, false]]) 
   }
   res[name] = out; await ctx.close();
 }
+if (SRC === 'live') { const c = await browser.newContext({serviceWorkers: 'block', viewport: {width: 360, height: 800}, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'}); const pg = await c.newPage(); await pg.addInitScript(() => { window.Capacitor = {isNativePlatform: () => true, Plugins: {LocalNotifications: {addListener() {}, checkPermissions: async () => ({display: 'granted'}), requestPermissions: async () => ({display: 'granted'}), createChannel: async () => {}, getPending: async () => ({notifications: []}), cancel: async () => {}, schedule: async () => {}}}}; }); await pg.goto('https://hyerin-nacho.github.io/game-briefing/?app=1#briefing', {waitUntil: 'networkidle'}); await pg.waitForTimeout(1500); res.check = await pg.evaluate(() => ({order: [...document.querySelector('#v-brief section.week').children].slice(0, 4).map(e => e.className).join('|'), m: (document.getElementById('mAsof') || {}).textContent, rk5: (document.querySelector('.rk5s') || {}).textContent, ios: window.gbRankLabel && window.gbIos ? window.gbRankLabel('ios', window.gbIos) : 'none'})); await c.close(); }
 writeFileSync('out/audit-' + (SRC === 'live' ? 'live' : 'new') + '.json', JSON.stringify(res, null, 1));
 await browser.close();
