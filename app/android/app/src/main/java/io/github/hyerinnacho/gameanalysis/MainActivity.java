@@ -15,6 +15,7 @@ public class MainActivity extends BridgeActivity {
         EdgeToEdge.enable(this);
         goHash(getIntent(), 2500);
         GemWidget.refresh(getApplicationContext());   // 앱을 열 때 위젯도 새 내용으로
+        GemDaily.schedule(getApplicationContext());   // 매일 앱스토어 순위 변동 알림 (한 시간쯤마다 확인)
     }
 
     @Override

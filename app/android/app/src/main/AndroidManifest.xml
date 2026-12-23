@@ -40,6 +40,7 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/gem_widget_info" />
         </receiver>
+        <receiver android:name=".GemDaily" android:exported="false" />
         <service android:name=".GemWidgetService" android:exported="false" android:permission="android.permission.BIND_REMOTEVIEWS" />
     </application>
 

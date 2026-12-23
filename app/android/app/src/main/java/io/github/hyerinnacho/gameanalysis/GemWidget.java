@@ -36,6 +36,7 @@ public class GemWidget extends AppWidgetProvider {
     public void onUpdate(Context ctx, AppWidgetManager mgr, int[] ids) {
         renderAll(ctx);
         fetch(ctx, goAsync());
+        GemDaily.schedule(ctx);
     }
 
     @Override
