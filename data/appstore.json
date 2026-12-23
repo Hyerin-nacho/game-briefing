@@ -1,6 +1,6 @@
 {
  "label": "앱스토어",
- "asof": "2026.12.23 11:39",
+ "asof": "2026.12.23 16:29",
  "note": "앱스토어 매출 순위 · 매일 갱신",
  "url": "https://apps.apple.com/kr/charts/iphone/top-grossing-games/6014",
  "source": "애플 공개 순위 피드",
@@ -13,69 +13,69 @@
   ],
   [
    2,
-   "명조:워더링 웨이브 · 영원을 밝힐 불씨",
-   "수집형",
-   "KURO GAMES"
-  ],
-  [
-   3,
-   "일랜시아 모바일",
-   "MMORPG",
-   "Game Duo Co.,Ltd."
-  ],
-  [
-   4,
-   "메이플 키우기",
-   "방치형",
-   "NEXON Company"
-  ],
-  [
-   5,
    "탑 로드",
    "전략",
    "GAME SPARK PTE. LTD."
   ],
   [
-   6,
-   "운빨존많겜",
-   "디펜스",
-   "111%"
+   3,
+   "메이플 키우기",
+   "방치형",
+   "NEXON Company"
   ],
   [
-   7,
-   "가십하버",
-   "머지",
-   "Microfun Limited"
-  ],
-  [
-   8,
-   "마피아42",
-   "추리",
-   "TEAM42 CO., LTD."
-  ],
-  [
-   9,
-   "킹샷:Kingshot",
-   "전략",
-   "Century Games Pte. Ltd."
-  ],
-  [
-   10,
+   4,
    "컴투스프로야구V26",
    "스포츠",
    "Com2uS Corp."
   ],
   [
+   5,
+   "일랜시아 모바일",
+   "MMORPG",
+   "Game Duo Co.,Ltd."
+  ],
+  [
+   6,
+   "가십하버",
+   "머지",
+   "Microfun Limited"
+  ],
+  [
+   7,
+   "협타디",
+   "디펜스",
+   "SuperMagic"
+  ],
+  [
+   8,
+   "킹샷:Kingshot",
+   "전략",
+   "Century Games Pte. Ltd."
+  ],
+  [
+   9,
+   "명조:워더링 웨이브 · 영원을 밝힐 불씨",
+   "수집형",
+   "KURO GAMES"
+  ],
+  [
+   10,
+   "운빨존많겜",
+   "디펜스",
+   "111%"
+  ],
+  [
    11,
-   "로블록스",
-   "샌드박스",
-   "Roblox Corporation"
+   "마피아42",
+   "추리",
+   "TEAM42 CO., LTD."
   ],
   [
    12,
-   "로얄 매치",
-   "퍼즐",
-   "Dream Games"
+   "도깨비의세계",
+   "MMORPG",
+   "Kakao Games Corp."
   ],
   [
    13,
@@ -85,225 +85,225 @@
   ],
   [
    14,
+   "로얄 매치",
+   "퍼즐",
+   "Dream Games"
+  ],
+  [
+   15,
+   "로블록스",
+   "샌드박스",
+   "Roblox Corporation"
+  ],
+  [
+   16,
    "Gardenscapes",
    "기타",
    "Playrix"
   ],
   [
-   15,
-   "도깨비의세계",
-   "MMORPG",
-   "Kakao Games Corp."
-  ],
-  [
-   16,
-   "테이스티 트레블",
-   "머지",
-   "Century Games Pte. Ltd."
-  ],
-  [
    17,
-   "FC 모바일",
-   "스포츠",
-   "NEXON Company"
-  ],
-  [
-   18,
-   "eFootball™",
-   "스포츠",
-   "KONAMI"
-  ],
-  [
-   19,
-   "씨사이드 익스케이프",
-   "머지",
-   "Microfun Limited"
-  ],
-  [
-   20,
-   "탕탕에이스",
-   "기타",
-   "Gorilla Games"
-  ],
-  [
-   21,
-   "배틀그라운드",
-   "배틀로얄",
-   "KRAFTON Inc"
-  ],
-  [
-   22,
-   "아쿠아랜드: 크레이지 서바이벌",
-   "전략",
-   "Hong Kong Just Game Technology Limited"
-  ],
-  [
-   23,
-   "마비노기 모바일",
-   "MMORPG",
-   "NEXON Company"
-  ],
-  [
-   24,
-   "미르의 전설2: 레볼루션",
-   "MMORPG",
-   "KODA DUCK GAMES COMPANY LIMITED"
-  ],
-  [
-   25,
-   "할리우드 머지",
-   "머지",
-   "VoyagerOne"
-  ],
-  [
-   26,
-   "라스트 어사일럼: 페스트",
-   "전략",
-   "WISENESS GAME ONLINE INTERNATIONAL LTD"
-  ],
-  [
-   27,
-   "Homescapes",
-   "기타",
-   "Playrix"
-  ],
-  [
-   28,
-   "전략적 팀 전투",
-   "오토배틀러",
-   "Riot Games"
-  ],
-  [
-   29,
-   "핫레스토랑",
-   "머지",
-   "Microfun Limited"
-  ],
-  [
-   30,
-   "소드 x 스태프: 코노스바 콜라보",
-   "방치형",
-   "Boltray Games"
-  ],
-  [
-   31,
    "제우스: 오만의 신",
    "MMORPG",
    "Com2uS Corp."
   ],
   [
-   32,
-   "푸드스타（Foodstars）: 합쳐서 요리하기",
+   18,
+   "SOL: enchant",
    "기타",
-   "Happibits"
+   "Netmarble Corporation"
   ],
   [
-   33,
-   "협타디",
-   "디펜스",
-   "SuperMagic"
-  ],
-  [
-   34,
-   "리니지M(12)",
+   19,
+   "마비노기 모바일",
    "MMORPG",
-   "NC Corp."
+   "NEXON Company"
   ],
   [
-   35,
-   "실버 팰리스",
+   20,
+   "씨사이드 익스케이프",
+   "머지",
+   "Microfun Limited"
+  ],
+  [
+   21,
+   "테이스티 트레블",
+   "머지",
+   "Century Games Pte. Ltd."
+  ],
+  [
+   22,
+   "핫레스토랑",
+   "머지",
+   "Microfun Limited"
+  ],
+  [
+   23,
+   "배틀그라운드",
+   "배틀로얄",
+   "KRAFTON Inc"
+  ],
+  [
+   24,
+   "eFootball™",
+   "스포츠",
+   "KONAMI"
+  ],
+  [
+   25,
+   "붕괴: 스타레일",
    "기타",
-   "ELEMENTA GAMES PTE. LTD."
+   "COGNOSPHERE PTE. LTD."
   ],
   [
-   36,
-   "리그 오브 레전드: 와일드 리프트",
+   26,
+   "탕탕에이스",
    "기타",
-   "Riot Games"
+   "Gorilla Games"
   ],
   [
-   37,
-   "로얄 킹덤",
-   "퍼즐",
-   "Dream Games"
-  ],
-  [
-   38,
-   "라스트 워: 서바이벌",
+   27,
+   "아쿠아랜드: 크레이지 서바이벌",
    "전략",
-   "FUNFLY PTE. LTD."
+   "Hong Kong Just Game Technology Limited"
   ],
   [
-   39,
-   "Top Force: 탑 포스",
+   28,
+   "라스트 어사일럼: 페스트",
    "전략",
-   "Century Games Innovation Pte. Ltd."
+   "WISENESS GAME ONLINE INTERNATIONAL LTD"
   ],
   [
-   40,
-   "꿈의 마을",
-   "시뮬레이션",
-   "Playrix"
+   29,
+   "미르의 전설2: 레볼루션",
+   "MMORPG",
+   "KODA DUCK GAMES COMPANY LIMITED"
   ],
   [
-   41,
-   "한게임 섯다&맞고",
-   "카드",
-   "NHN Corp."
-  ],
-  [
-   42,
-   "FC 온라인 M",
+   30,
+   "FC 모바일",
    "스포츠",
    "NEXON Company"
   ],
   [
-   43,
-   "이 용병단 머지",
+   31,
+   "할리우드 머지",
+   "머지",
+   "VoyagerOne"
+  ],
+  [
+   32,
+   "템빨: 오버기어드",
+   "MMORPG",
+   "NEXON Company"
+  ],
+  [
+   33,
+   "Homescapes",
    "기타",
-   "DREAM CASTLE LIMITED"
+   "Playrix"
   ],
   [
-   44,
-   "브롤스타즈",
-   "대전",
-   "Supercell"
-  ],
-  [
-   45,
-   "마이 시크 몰",
-   "기타",
-   "Luminora Interactive Group Limited"
-  ],
-  [
-   46,
-   "드래곤 나이트 키우기",
+   34,
+   "소드 x 스태프: 코노스바 콜라보",
    "방치형",
-   "Ryong Game Co., Ltd"
+   "Boltray Games"
   ],
   [
-   47,
+   35,
    "냥코 대전쟁",
    "기타",
    "ponos corporation"
   ],
   [
+   36,
+   "전략적 팀 전투",
+   "오토배틀러",
+   "Riot Games"
+  ],
+  [
+   37,
+   "오딘: 발할라 라이징",
+   "MMORPG",
+   "Kakao Games Corp."
+  ],
+  [
+   38,
+   "AION2",
+   "기타",
+   "NC Corp."
+  ],
+  [
+   39,
+   "푸드스타（Foodstars）: 합쳐서 요리하기",
+   "기타",
+   "Happibits"
+  ],
+  [
+   40,
+   "Top Force: 탑 포스",
+   "전략",
+   "Century Games Innovation Pte. Ltd."
+  ],
+  [
+   41,
+   "리니지M(12)",
+   "MMORPG",
+   "NC Corp."
+  ],
+  [
+   42,
+   "실버 팰리스",
+   "기타",
+   "ELEMENTA GAMES PTE. LTD."
+  ],
+  [
+   43,
+   "로얄 킹덤",
+   "퍼즐",
+   "Dream Games"
+  ],
+  [
+   44,
+   "이 용병단 머지",
+   "기타",
+   "DREAM CASTLE LIMITED"
+  ],
+  [
+   45,
+   "리그 오브 레전드: 와일드 리프트",
+   "기타",
+   "Riot Games"
+  ],
+  [
+   46,
+   "라스트 워: 서바이벌",
+   "전략",
+   "FUNFLY PTE. LTD."
+  ],
+  [
+   47,
+   "드래곤 나이트 키우기",
+   "방치형",
+   "Ryong Game Co., Ltd"
+  ],
+  [
    48,
-   "WPL : 홀덤, 토너먼트, 오마하, 올인폴드, 픽앤고",
-   "카드",
-   "Zempot Inc."
+   "FC 온라인 M",
+   "스포츠",
+   "NEXON Company"
   ],
   [
    49,
-   "미스터리 타운",
-   "머지",
-   "Cedar Games Studio"
+   "Pokémon GO",
+   "AR",
+   "Scopely Explore, Inc."
   ],
   [
    50,
-   "머지 쿠킹 테마 레스토랑（Merge Cooking）",
-   "머지",
-   "Happibits"
+   "한게임 섯다&맞고",
+   "카드",
+   "NHN Corp."
   ]
  ],
  "prev": [
