@@ -1,6 +1,6 @@
 {
  "label": "앱스토어",
- "asof": "2026.12.28 08:55",
+ "asof": "2026.12.28 11:15",
  "note": "앱스토어 매출 순위 · 매일 갱신",
  "url": "https://apps.apple.com/kr/charts/iphone/top-grossing-games/6014",
  "source": "애플 공개 순위 피드",
@@ -25,15 +25,15 @@
   ],
   [
    4,
-   "WOS: 화이트아웃 서바이벌",
-   "전략",
-   "Century Games Pte. Ltd."
-  ],
-  [
-   5,
    "메이플 키우기",
    "방치형",
    "NEXON Company"
+  ],
+  [
+   5,
+   "WOS: 화이트아웃 서바이벌",
+   "전략",
+   "Century Games Pte. Ltd."
   ],
   [
    6,
@@ -61,15 +61,15 @@
   ],
   [
    10,
-   "테이스티 트레블",
-   "머지",
-   "Century Games Pte. Ltd."
-  ],
-  [
-   11,
    "일랜시아 모바일",
    "MMORPG",
    "Game Duo Co.,Ltd."
+  ],
+  [
+   11,
+   "테이스티 트레블",
+   "머지",
+   "Century Games Pte. Ltd."
   ],
   [
    12,
@@ -115,21 +115,21 @@
   ],
   [
    19,
+   "아쿠아랜드: 크레이지 서바이벌",
+   "전략",
+   "Hong Kong Just Game Technology Limited"
+  ],
+  [
+   20,
    "전략적 팀 전투",
    "오토배틀러",
    "Riot Games"
   ],
   [
-   20,
+   21,
    "배틀그라운드",
    "배틀로얄",
    "KRAFTON Inc"
-  ],
-  [
-   21,
-   "아쿠아랜드: 크레이지 서바이벌",
-   "전략",
-   "Hong Kong Just Game Technology Limited"
   ],
   [
    22,
@@ -145,15 +145,15 @@
   ],
   [
    24,
-   "협타디",
-   "디펜스",
-   "SuperMagic"
-  ],
-  [
-   25,
    "마피아42",
    "추리",
    "TEAM42 CO., LTD."
+  ],
+  [
+   25,
+   "협타디",
+   "디펜스",
+   "SuperMagic"
   ],
   [
    26,
@@ -181,27 +181,27 @@
   ],
   [
    30,
-   "로얄 킹덤",
-   "퍼즐",
-   "Dream Games"
-  ],
-  [
-   31,
    "이 용병단 머지",
    "기타",
    "DREAM CASTLE LIMITED"
   ],
   [
-   32,
-   "탕탕에이스",
-   "기타",
-   "Gorilla Games"
-  ],
-  [
-   33,
+   31,
    "도깨비의세계",
    "MMORPG",
    "Kakao Games Corp."
+  ],
+  [
+   32,
+   "로얄 킹덤",
+   "퍼즐",
+   "Dream Games"
+  ],
+  [
+   33,
+   "탕탕에이스",
+   "기타",
+   "Gorilla Games"
   ],
   [
    34,
@@ -217,15 +217,15 @@
   ],
   [
    36,
-   "푸드스타（Foodstars）: 합쳐서 요리하기",
-   "기타",
-   "Happibits"
-  ],
-  [
-   37,
    "Disney Solitaire 디즈니 솔리테어",
    "카드",
    "SuperPlay"
+  ],
+  [
+   37,
+   "푸드스타（Foodstars）: 합쳐서 요리하기",
+   "기타",
+   "Happibits"
   ],
   [
    38,
@@ -247,15 +247,15 @@
   ],
   [
    41,
-   "마이 시크 몰",
-   "기타",
-   "Luminora Interactive Group Limited"
-  ],
-  [
-   42,
    "리그 오브 레전드: 와일드 리프트",
    "기타",
    "Riot Games"
+  ],
+  [
+   42,
+   "마이 시크 몰",
+   "기타",
+   "Luminora Interactive Group Limited"
   ],
   [
    43,
@@ -271,33 +271,33 @@
   ],
   [
    45,
-   "캔디크러쉬사가",
-   "퍼즐",
-   "King"
-  ],
-  [
-   46,
-   "좀비고등학교",
-   "기타",
-   "AWESOMEPIECE"
-  ],
-  [
-   47,
    "리니지M(12)",
    "MMORPG",
    "NC Corp."
   ],
   [
-   48,
-   "클래시 로얄",
-   "기타",
-   "Supercell"
+   46,
+   "캔디크러쉬사가",
+   "퍼즐",
+   "King"
   ],
   [
-   49,
+   47,
+   "좀비고등학교",
+   "기타",
+   "AWESOMEPIECE"
+  ],
+  [
+   48,
    "호텔 레거시",
    "기타",
    "Century Games Innovation Pte. Ltd."
+  ],
+  [
+   49,
+   "클래시 로얄",
+   "기타",
+   "Supercell"
   ],
   [
    50,
