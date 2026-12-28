@@ -7069,7 +7069,7 @@ function drawReader(){
   const isSaved = saved().some(s => s.u === a.u);
   rd.innerHTML = `<div class="rd-top"><button type="button" data-x>닫기</button><span class="rd-cnt">오늘 ${today}개 읽음 · 전체 ${nRead}/${total}</span></div>
   <div class="rd-prog" aria-hidden="true"><i style="width:${Math.round(nRead / Math.max(total, 1) * 100)}%"></i></div>
-  <article class="rd-card"><span class="rd-meta">${esc(a.wk)} · ${esc(CAT[a.c] || '')} · ${esc(a.s)} ${esc(a.d)}${r[a.u] ? ' · 읽음' : ''}</span><h2>${esc(a.t)}</h2><p>${esc(a.sum)}</p>
+  <article class="rd-card"><span class="rd-meta">${esc(a.wk)} · ${esc(CAT[a.c] || '')} · ${esc(a.s)} ${esc(a.d)}${r[a.u] ? ' · 읽음' : ''}</span><h2>${esc(a.t)}</h2><p>${esc(a.sum)}</p>${window.gbTermsFor ? window.gbTermsFor(a.t + ' ' + a.sum, a.wk) : ''}
   <div class="rd-acts"><a href="${esc(a.u)}" target="_blank" rel="noopener">원문 읽기</a><button type="button" data-save class="${isSaved ? 'on' : ''}">${isSaved ? '저장함' : '저장'}</button></div>${isSaved ? `<label class="memo"><span>내 생각 한 줄</span><textarea rows="2" maxlength="300" data-memo="${esc(a.u)}" placeholder="사업·운영 관점으로 얻은 것을 한 줄로">${esc((window.gbMemoOf && window.gbMemoOf(a.u)) || '')}</textarea></label>` : ''}</article>
   <div class="rd-nav"><button type="button" data-prev ${qi ? '' : 'disabled'}>← 이전</button><button type="button" class="next" data-next>${qi + 1 < Q.length ? '다음 기사 →' : '다 읽었어요'}</button></div>`;
 }
@@ -7327,6 +7327,111 @@ k3.after(box); box.after(det);
     b.textContent = ok ? '복사했습니다' : '복사하지 못했습니다';
   });
   window.gbMemoOf = u => (ld().find(x => x.u === u) || {}).m || '';
+})();
+</script>
+<style>
+.hfind{display:flex;align-items:center;gap:10px;max-width:520px;min-height:46px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--sub);font-size:15px;font-weight:600;text-decoration:none}.hfind:hover{border-color:var(--ink);color:var(--ink)}.hfind kbd{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:6px;padding:0 6px;margin-left:6px}
+[data-mode=app] header h1{flex:1}[data-mode=app] .hfind{order:3;max-width:none;width:44px;height:44px;min-height:44px;padding:0;justify-content:center;border-radius:50%}[data-mode=app] .hfind span{display:none}
+#finder{position:fixed;inset:0;z-index:60;background:rgba(20,20,18,.45);display:flex;justify-content:center;align-items:flex-start;padding:40px 16px}#finder[hidden]{display:none}
+.fd-box{width:100%;max-width:820px;max-height:calc(100vh - 80px);display:flex;flex-direction:column;background:var(--bg);border-radius:20px;overflow:hidden}
+[data-mode=app] #finder{padding:0;background:var(--bg)}[data-mode=app] .fd-box{max-width:none;max-height:none;height:100%;border-radius:0}
+.fd-top{display:flex;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line);padding-top:max(14px,env(safe-area-inset-top))}.fd-top input{flex:1;min-width:0;font:inherit;font-size:16px;min-height:46px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}.fd-top button{font:inherit;font-size:15px;font-weight:700;min-height:46px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink)}
+.fd-body{overflow:auto;padding:16px 16px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:18px}.fd-body section{display:flex;flex-direction:column;gap:10px}.fd-body h3{font-size:17px;margin:0}
+.fd-h{font-size:15px;font-weight:700;margin:0;color:var(--ink)}.fd-chips{display:flex;flex-wrap:wrap;gap:8px}.fd-chip{font:inherit;font-size:15px;font-weight:600;min-height:42px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink)}
+.fd-note,.fd-cnt{font-size:14px;color:var(--muted);margin:0;line-height:1.6}
+.fd-term,.fd-iss{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px}.fd-term summary,.fd-iss summary{cursor:pointer;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;min-height:28px}.fd-term summary b{font-size:16.5px}.fd-term summary span{font-size:14px;color:var(--muted)}.fd-term p,.fd-iss p{font-size:15px;line-height:1.65;margin:8px 0 0}.fd-term .f{font-weight:700}.fd-term .tp{color:var(--sub)}.fd-term .ex em,.fd-iss .role em{font-style:normal;font-weight:700;color:var(--sub);margin-right:8px}
+.fd-iss summary{flex-direction:column;align-items:flex-start}.fd-iss summary b{font-size:16px;line-height:1.5}.fd-term a,.fd-iss a,.fd-l a:not(.t){font-size:14.5px;font-weight:700;color:var(--accent)}.fd-more{display:inline-block;margin-top:8px}
+.fd-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}.fd-l li{display:flex;flex-direction:column;gap:4px;padding:12px 0;border-bottom:1px solid var(--line)}.fd-l .m{font-size:14px;color:var(--muted)}.fd-l .t{font-size:16px;font-weight:700;color:var(--ink);text-decoration:none;line-height:1.5}.fd-l .sm{font-size:14.5px;color:var(--sub);line-height:1.6}
+.fd-sv{align-self:flex-start;font:inherit;font-size:14px;font-weight:700;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink)}.fd-sv.on{border-color:var(--accent);color:var(--accent)}
+.m .s, .fd-l .m{white-space:normal}
+.rd-terms{display:flex;flex-direction:column;gap:8px;margin-top:2px}.rd-terms .lb{font-size:14px;font-weight:700;color:var(--muted)}.rd-terms .fd-term{background:var(--bg)}
+@media (min-width:561px){[data-mode=app] #finder{padding:40px 16px;background:rgba(20,20,18,.45)}[data-mode=app] .fd-box{max-width:820px;height:auto;max-height:calc(100vh - 80px);border-radius:20px}}
+</style>
+<script>
+/* ---------- 찾기: 기사(8주)·용어·이슈·게임 반응을 한 번에 / 기사 속 용어 풀이 ---------- */
+(function(){
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const plain = s => String(s || '').replace(/\*\*/g, '');
+const J = id => { try { return JSON.parse(document.getElementById(id).textContent); } catch (_) { return {}; } };
+const B = J('briefing-data'), R = J('reaction-data'), TC = R.termCards || {};
+const norm = s => plain(s).toLowerCase().replace(/[\s·・\-_'"‘’“”()\[\]]/g, '');
+const CAT = {mmo: 'MMORPG', gacha: '수집형', mobile: '모바일', pc: 'PC', biz: '사업', iss: '이슈'};
+// 기사
+const ARTS = []; (B.weeks || []).forEach((w, wi) => (w.items || []).forEach(i => ARTS.push({t: plain(i.title), u: i.url, s: i.src, d: i.date, c: i.cat, sum: plain(i.sum), wk: w.label, wi, n: norm(i.title + ' ' + i.sum + ' ' + i.src + ' ' + (CAT[i.cat] || '') + ' ' + (i.tag || ''))})));
+// 용어(주차별 이슈에 붙은 풀이를 이름별로 모음) · 이슈 · 게임 반응
+const TM = {}, ISS = [], GMS = [];
+(R.weeks || []).forEach((w, wi) => {
+  const L = (w.analysis || {}).lens || {};
+  (L.issues || []).forEach(x => {
+    ISS.push({wi, wk: w.label, gid: x.gid, game: x.game, t: plain(x.title), sum: x.sum, biz: x.biz, mkt: x.mkt, ops: x.ops, n: norm([x.game, x.title, x.sum, x.biz, x.mkt, x.ops, (x.terms || []).map(t => t[0] + ' ' + t[1]).join(' ')].join(' '))});
+    (x.terms || []).forEach(([k, en, d, ex]) => { const o = TM[k] || (TM[k] = {k, en, d, ex: []}); o.ex.push({wi, wk: w.label, gid: x.gid, game: x.game, it: plain(x.title), ex}); });
+  });
+  (w.games || []).forEach(g => GMS.push({wi, wk: w.label, id: g.id, name: g.name, al: g.aliases || [], rank: g.rank, v: g.verdict, mood: g.moodText, n: norm([g.name, (g.aliases || []).join(' '), g.genre, g.verdict, (g.issues || []).map(i => i.t + ' ' + i.d).join(' ')].join(' '))}));
+});
+const ALIAS = {}; GMS.forEach(g => (g.al || []).forEach(a => { ALIAS[norm(a)] = norm(g.name); }));
+const ME = document.documentElement.dataset.mode !== 'public';
+const JOBS = []; ((R.companies || {}).list || []).forEach(c => (c.jobs || []).forEach(j => JOBS.push({co: c.name, t: j[0], lv: j[1], u: j[2], due: j[3] || '', n: norm(c.name + ' ' + (c.aliases || []).join(' ') + ' ' + j[0] + ' ' + j[1])})));
+Object.keys(TC).forEach(k => { if (!TM[k]) TM[k] = {k, en: '', d: TC[k].tip || '', ex: []}; });
+const TERMS = Object.values(TM).map(o => Object.assign(o, {tip: (TC[o.k] || {}).tip, f: (TC[o.k] || {}).formula, n: norm(o.k + ' ' + o.en + ' ' + o.d)}));
+// 용어를 글에서 찾을 때 쓸 이름들: '다계정(배럭)' → 다계정, 배럭 / 'DAU · CCU' → DAU, CCU / 영문 이름
+const vars = o => { const s = new Set(); String(o.k).split(/[()·\/,]/).map(x => x.trim()).filter(Boolean).forEach(x => s.add(x)); (o.en || '').split(/[()\/]/).map(x => x.trim()).filter(x => x.length > 3 || /^[A-Z]{2,}$/.test(x)).forEach(x => s.add(x)); return [...s].filter(x => x.length >= 2); };
+TERMS.forEach(o => o.v = vars(o));
+const hasWord = (text, v) => /^[A-Za-z0-9 ]+$/.test(v) ? new RegExp('(^|[^A-Za-z])' + v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^A-Za-z]|$)', 'i').test(text) : text.includes(v);
+const canTerms = () => { const t = document.getElementById('tab-terms'); return !!(t && t.offsetParent !== null); };
+const termCard = (o, open) => `<details class="fd-term"${open ? ' open' : ''}><summary><b>${esc(o.k)}</b>${o.en ? `<span>${esc(o.en)}</span>` : ''}</summary><p>${esc(o.d)}</p>${o.f ? `<p class="f">${esc(o.f)}</p>` : ''}${o.tip && o.tip !== o.d ? `<p class="tp">외우기: ${esc(o.tip)}</p>` : ''}${o.ex.slice(0, 2).map(e => `<p class="ex"><em>${esc(e.wk.split(' (')[0])} · ${esc(e.game)}</em>${esc(e.ex)} <a href="#issue-${e.wi}-${encodeURIComponent(e.gid)}">이슈 보기</a></p>`).join('')}${canTerms() ? `<a class="fd-more" href="#term-${encodeURIComponent(o.k)}">지표 노트에서 보기</a>` : ''}</details>`;
+// 넘겨 읽기에서 쓰는 용어 풀이: 글에 나온 용어 + 같은 주 같은 게임 이슈의 용어
+window.gbTermsFor = (text, wk) => {
+  const T = plain(text); const hit = TERMS.filter(o => o.v.some(v => hasWord(T, v)));
+  if (hit.length < 2) { const wl = String(wk || ''); ISS.filter(i => i.game && T.includes(i.game) && (!wl || i.wk.startsWith(wl.split(' ')[0] + ' ' + (wl.split(' ')[1] || '')))).forEach(i => TERMS.forEach(o => { if (o.ex.some(e => e.wi === i.wi && e.gid === i.gid) && !hit.includes(o)) hit.push(o); })); }
+  if (!hit.length) return '';
+  return `<div class="rd-terms"><span class="lb">이 기사와 함께 알아 둘 말</span>${hit.slice(0, 3).map(o => termCard(o, false)).join('')}</div>`;
+};
+// 찾기 화면
+const fd = document.createElement('div'); fd.id = 'finder'; fd.hidden = true; fd.setAttribute('role', 'dialog'); fd.setAttribute('aria-label', '기사·용어·게임 찾기');
+fd.innerHTML = `<div class="fd-box"><div class="fd-top"><input type="search" id="fdQ" placeholder="게임·용어·회사 (예: 리텐션, 도깨비의세계)" autocomplete="off" enterkeyhint="search" aria-label="찾을 말"><button type="button" data-fx>닫기</button></div><div class="fd-body" id="fdB"></div></div>`;
+document.body.appendChild(fd);
+const Q = fd.querySelector('#fdQ'), BD = fd.querySelector('#fdB');
+let more = false;
+const savedL = () => { try { return JSON.parse(localStorage.getItem('gb-saved') || '[]') || []; } catch (_) { return []; } };
+function suggest(){
+  const cnt = TERMS.map(o => [o, o.ex.length]).sort((a, b) => b[1] - a[1]).slice(0, 8).map(x => x[0].k);
+  const gs = [...new Set(GMS.filter(g => g.wi === 0).map(g => g.name).concat(ISS.filter(i => i.wi === 0).map(i => i.game)))].filter(Boolean).slice(0, 6);
+  const chip = s => `<button type="button" class="fd-chip" data-q="${esc(s)}">${esc(s)}</button>`;
+  return `<p class="fd-h">여러 주에 자주 나온 용어</p><div class="fd-chips">${cnt.map(chip).join('')}</div><p class="fd-h">이번 주 이야기된 게임</p><div class="fd-chips">${gs.map(chip).join('')}</div><p class="fd-note">지난 ${(B.weeks || []).length}주 기사 ${ARTS.length}건, 용어 ${TERMS.length}개, 이슈 ${ISS.length}개에서 찾습니다. 게임 이름을 찾으면 주차별 기사와 반응이 한 번에 모입니다.</p>`;
+}
+function draw(){
+  const raw = Q.value.trim(); if (!raw) { BD.innerHTML = suggest(); return; }
+  const toks = raw.split(/\s+/).map(norm).filter(Boolean).map(t => ALIAS[t] || t), ok = o => toks.every(t => o.n.includes(t));
+  const ts = TERMS.filter(ok).sort((a, b) => (norm(b.k).startsWith(toks[0]) - norm(a.k).startsWith(toks[0])) || b.ex.length - a.ex.length);
+  const gs = GMS.filter(g => toks.every(t => norm(g.name + (g.al || []).join('')).includes(t)));
+  const is = ISS.filter(ok), as = ARTS.filter(ok), js = ME ? JOBS.filter(ok) : [], sv = savedL();
+  let s = `<p class="fd-cnt">용어 ${ts.length} · 반응 ${gs.length} · 이슈 ${is.length} · 기사 ${as.length}${ME ? ' · 공고 ' + js.length : ''}</p>`;
+  if (ts.length) s += `<section><h3>용어</h3>${ts.slice(0, 4).map((o, i) => termCard(o, i === 0 && ts.length <= 2)).join('')}</section>`;
+  if (gs.length) s += `<section><h3>커뮤니티 반응 흐름</h3><ul class="fd-l">${gs.map(g => `<li><span class="m">${esc(g.wk.split(' (')[0])} · ${esc(g.name)} · ${esc(g.mood || '')}</span><span class="t">${esc(g.v)}</span><a href="#reaction-${encodeURIComponent(g.id)}" data-wk="${g.wi}">반응 탭에서 보기</a></li>`).join('')}</ul></section>`;
+  if (is.length) s += `<section><h3>이슈와 직무별 시각</h3>${is.slice(0, 6).map(i => `<details class="fd-iss"><summary><span class="m">${esc(i.wk.split(' (')[0])} · ${esc(i.game)}</span><b>${esc(i.t)}</b></summary><p>${esc(i.sum)}</p>${[['사업', i.biz], ['마케팅', i.mkt], ['운영', i.ops]].filter(x => x[1]).map(([k, v]) => `<p class="role"><em>${k}</em>${esc(v)}</p>`).join('')}<a href="#issue-${i.wi}-${encodeURIComponent(i.gid)}">분석 탭에서 보기</a></details>`).join('')}</section>`;
+  if (as.length) { const L = more ? as : as.slice(0, 12); s += `<section><h3>기사</h3><ul class="fd-l">${L.map(a => { const on = sv.some(x => x.u === a.u); return `<li><span class="m">${esc(a.wk)} · ${esc(a.s)} ${esc(a.d)}</span><a class="t" href="${esc(a.u)}" target="_blank" rel="noopener">${esc(a.t)}</a><span class="sm">${esc(a.sum)}</span><button type="button" class="fd-sv${on ? ' on' : ''}" data-sv="${esc(a.u)}">${on ? '저장함' : '저장'}</button></li>`; }).join('')}</ul>${as.length > L.length ? `<button type="button" class="fd-chip" data-more>기사 ${as.length - L.length}건 더 보기</button>` : ''}</section>`; }
+  if (js.length) s += `<section><h3>채용 공고</h3><ul class="fd-l">${js.map(j => `<li><span class="m">${esc(j.co)} · ${esc(j.lv)}${j.due ? ' · 마감 ' + esc(j.due) : ''}</span><a class="t" href="${esc(j.u)}" target="_blank" rel="noopener">${esc(j.t)}</a></li>`).join('')}</ul></section>`;
+  if (!ts.length && !gs.length && !is.length && !as.length && !js.length) s += `<p class="fd-note">찾은 것이 없습니다. 게임 이름을 줄여 쓰거나(예: 로아 → 로스트아크) 다른 말로 찾아보세요.</p>` + suggest();
+  BD.innerHTML = s;
+}
+let prev = '';
+function open(){ fd.hidden = false; document.body.style.overflow = 'hidden'; draw(); setTimeout(() => Q.focus(), 30); }
+function close(){ fd.hidden = true; document.body.style.overflow = ''; }
+window.addEventListener('hashchange', () => { if (location.hash === '#find') open(); else if (!fd.hidden) close(); });
+Q.addEventListener('input', () => { more = false; draw(); });
+fd.addEventListener('click', e => {
+  if (e.target === fd || e.target.closest('[data-fx]')) { location.hash === '#find' && history.length > 1 ? history.back() : (location.hash = prev || '#briefing'); return; }
+  const c = e.target.closest('[data-q]'); if (c) { Q.value = c.dataset.q; more = false; draw(); return; }
+  if (e.target.closest('[data-more]')) { more = true; draw(); return; }
+  const b = e.target.closest('[data-sv]'); if (b) { const a = ARTS.find(x => x.u === b.dataset.sv); let s = savedL(); if (s.some(x => x.u === a.u)) s = s.filter(x => x.u !== a.u); else s.unshift({u: a.u, t: a.t, s: a.s, d: a.d, at: new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10)}); localStorage.setItem('gb-saved', JSON.stringify(s)); (window.gbDraws || []).forEach(f => { try { f(); } catch (_) {} }); if (window.gbHomeDraw) window.gbHomeDraw(); draw(); return; }
+  const r = e.target.closest('a[href^="#reaction-"][data-wk]'); if (r) { const sel = document.getElementById('rxWk'); if (sel) { sel.value = r.dataset.wk; sel.dispatchEvent(new Event('change')); } }
+  const l = e.target.closest('a[href^="#"]'); if (l) close();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !fd.hidden) fd.querySelector('[data-fx]').click(); if (e.key === '/' && fd.hidden && !/input|textarea|select/i.test((e.target.tagName || ''))) { e.preventDefault(); prev = location.hash; location.hash = '#find'; } });
+// 여는 곳: 머리글(앱은 아이콘 버튼, PC는 검색창 모양 버튼)
+const hd = document.querySelector('header');
+if (hd) { const b = document.createElement('a'); b.href = '#find'; b.className = 'hfind'; b.setAttribute('aria-label', '기사·용어·게임 찾기'); b.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>기사·용어·게임 찾기 <kbd>/</kbd></span>`; b.addEventListener('click', () => { prev = location.hash; }); hd.appendChild(b); }
+if (location.hash === '#find') open();
 })();
 </script>
 </body>
