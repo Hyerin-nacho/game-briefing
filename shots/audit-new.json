@@ -1,20 +1,20 @@
 {
  "app360": {
-  "tLoad": 406,
+  "tLoad": 294,
   "perf": {
-   "dcl": 400,
-   "load": 400,
-   "fcp": 236,
-   "bytes": 482110,
-   "html": 550234,
-   "nodes": 4257,
-   "styles": 82469,
-   "scripts": 294508,
+   "dcl": 286,
+   "load": 287,
+   "fcp": 116,
+   "bytes": 499636,
+   "html": 566944,
+   "nodes": 4269,
+   "styles": 85848,
+   "scripts": 307447,
    "fonts": []
   },
   "tabs": {
    "#home": {
-    "texts": 90,
+    "texts": 93,
     "small": {},
     "low": {},
     "tiny": {
@@ -22,7 +22,7 @@
      "button x39": 3
     },
     "sw": 360,
-    "h": 2619
+    "h": 2754
    },
    "#briefing": {
     "texts": 164,
@@ -88,21 +88,21 @@
   }
  },
  "pc1280": {
-  "tLoad": 351,
+  "tLoad": 286,
   "perf": {
-   "dcl": 348,
-   "load": 348,
-   "fcp": 192,
-   "bytes": 482110,
-   "html": 543647,
-   "nodes": 4048,
-   "styles": 82469,
-   "scripts": 294508,
+   "dcl": 284,
+   "load": 285,
+   "fcp": 108,
+   "bytes": 499636,
+   "html": 575927,
+   "nodes": 4409,
+   "styles": 85848,
+   "scripts": 307447,
    "fonts": []
   },
   "tabs": {
    "#briefing": {
-    "texts": 287,
+    "texts": 288,
     "small": {},
     "low": {
      ".ch 3.91": 6,
@@ -123,23 +123,24 @@
      "summary x40": 16
     },
     "sw": 1280,
-    "h": 3695
+    "h": 3655
    },
    "#reaction": {
-    "texts": 89,
+    "texts": 112,
     "small": {},
     "low": {},
     "tiny": {
      "button x36": 3,
      "select x29": 1,
      "a x15": 3,
-     "a x17": 3
+     "a x17": 2,
+     "summary x28": 6
     },
     "sw": 1280,
-    "h": 2054
+    "h": 2630
    },
    "#analysis": {
-    "texts": 198,
+    "texts": 221,
     "small": {},
     "low": {},
     "tiny": {
@@ -150,36 +151,40 @@
      ".k-job x29": 1,
      "a x15": 3,
      "a x29": 6,
-     "summary x21": 3
+     "summary x21": 3,
+     "summary x28": 6
     },
     "sw": 1280,
-    "h": 3219
+    "h": 3651
    },
    "#jobs": {
-    "texts": 154,
+    "texts": 177,
     "small": {},
     "low": {},
     "tiny": {
      "a x18": 3,
      "a x15": 8,
-     "a x16": 28
+     "a x16": 14,
+     "a x38": 14,
+     "summary x28": 6
     },
     "sw": 1280,
-    "h": 3681
+    "h": 4029
    },
    "#terms": {
-    "texts": 249,
+    "texts": 272,
     "small": {},
     "low": {},
     "tiny": {
-     "a x23": 3,
+     "a x23": 2,
      ".r x21": 1,
      "button x34": 3,
      "a x29": 21,
-     "a x15": 29
+     "a x15": 29,
+     "summary x28": 6
     },
     "sw": 1280,
-    "h": 6838
+    "h": 8189
    }
   }
  }
