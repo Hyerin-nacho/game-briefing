@@ -7386,6 +7386,7 @@ window.gbTermsFor = (text, wk) => {
   if (!hit.length) return '';
   return `<div class="rd-terms"><span class="lb">이 기사와 함께 알아 둘 말</span>${hit.slice(0, 3).map(o => termCard(o, false)).join('')}</div>`;
 };
+window.gbFindData = {ARTS, TERMS, ISS, GMS, ALIAS, termCard, norm, esc, plain, B, R};
 // 찾기 화면
 const fd = document.createElement('div'); fd.id = 'finder'; fd.hidden = true; fd.setAttribute('role', 'dialog'); fd.setAttribute('aria-label', '기사·용어·게임 찾기');
 fd.innerHTML = `<div class="fd-box"><div class="fd-top"><input type="search" id="fdQ" placeholder="게임·용어·회사 (예: 리텐션, 도깨비의세계)" autocomplete="off" enterkeyhint="search" aria-label="찾을 말"><button type="button" data-fx>닫기</button></div><div class="fd-body" id="fdB"></div></div>`;
@@ -7397,7 +7398,7 @@ function suggest(){
   const cnt = TERMS.map(o => [o, o.ex.length]).sort((a, b) => b[1] - a[1]).slice(0, 8).map(x => x[0].k);
   const gs = [...new Set(GMS.filter(g => g.wi === 0).map(g => g.name).concat(ISS.filter(i => i.wi === 0).map(i => i.game)))].filter(Boolean).slice(0, 6);
   const chip = s => `<button type="button" class="fd-chip" data-q="${esc(s)}">${esc(s)}</button>`;
-  return `<p class="fd-h">여러 주에 자주 나온 용어</p><div class="fd-chips">${cnt.map(chip).join('')}</div><p class="fd-h">이번 주 이야기된 게임</p><div class="fd-chips">${gs.map(chip).join('')}</div><p class="fd-note">지난 ${(B.weeks || []).length}주 기사 ${ARTS.length}건, 용어 ${TERMS.length}개, 이슈 ${ISS.length}개에서 찾습니다. 게임 이름을 찾으면 주차별 기사와 반응이 한 번에 모입니다.</p>`;
+  return `<p class="fd-h">여러 주에 자주 나온 용어</p><div class="fd-chips">${cnt.map(chip).join('')}</div><p class="fd-h">이번 주 이야기된 게임</p><div class="fd-chips">${gs.map(g => `<a class="fd-chip" href="#game=${encodeURIComponent(g)}">${esc(g)} 모아보기</a>`).join('')}</div><p class="fd-h">정리</p><div class="fd-chips"><a class="fd-chip" href="#review">이번 주 복습 한 장</a></div><p class="fd-note">지난 ${(B.weeks || []).length}주 기사 ${ARTS.length}건, 용어 ${TERMS.length}개, 이슈 ${ISS.length}개에서 찾습니다. 게임 이름을 찾으면 주차별 기사와 반응이 한 번에 모입니다.</p>`;
 }
 function draw(){
   const raw = Q.value.trim(); if (!raw) { BD.innerHTML = suggest(); return; }
@@ -7405,7 +7406,8 @@ function draw(){
   const ts = TERMS.filter(ok).sort((a, b) => (norm(b.k).startsWith(toks[0]) - norm(a.k).startsWith(toks[0])) || b.ex.length - a.ex.length);
   const gs = GMS.filter(g => toks.every(t => norm(g.name + (g.al || []).join('')).includes(t)));
   const is = ISS.filter(ok), as = ARTS.filter(ok), js = ME ? JOBS.filter(ok) : [], sv = savedL();
-  let s = `<p class="fd-cnt">용어 ${ts.length} · 반응 ${gs.length} · 이슈 ${is.length} · 기사 ${as.length}${ME ? ' · 공고 ' + js.length : ''}</p>`;
+  const gHit = window.gbGameNames ? window.gbGameNames().filter(n => toks.every(t => norm(n).includes(t))).slice(0, 3) : [];
+  let s = (gHit.length ? `<div class="fd-chips">${gHit.map(n => `<a class="fd-chip pri" href="#game=${encodeURIComponent(n)}">${esc(n)} 모아보기</a>`).join('')}</div>` : '') + `<p class="fd-cnt">용어 ${ts.length} · 반응 ${gs.length} · 이슈 ${is.length} · 기사 ${as.length}${ME ? ' · 공고 ' + js.length : ''}</p>`;
   if (ts.length) s += `<section><h3>용어</h3>${ts.slice(0, 4).map((o, i) => termCard(o, i === 0 && ts.length <= 2)).join('')}</section>`;
   if (gs.length) s += `<section><h3>커뮤니티 반응 흐름</h3><ul class="fd-l">${gs.map(g => `<li><span class="m">${esc(g.wk.split(' (')[0])} · ${esc(g.name)} · ${esc(g.mood || '')}</span><span class="t">${esc(g.v)}</span><a href="#reaction-${encodeURIComponent(g.id)}" data-wk="${g.wi}">반응 탭에서 보기</a></li>`).join('')}</ul></section>`;
   if (is.length) s += `<section><h3>이슈와 직무별 시각</h3>${is.slice(0, 6).map(i => `<details class="fd-iss"><summary><span class="m">${esc(i.wk.split(' (')[0])} · ${esc(i.game)}</span><b>${esc(i.t)}</b></summary><p>${esc(i.sum)}</p>${[['사업', i.biz], ['마케팅', i.mkt], ['운영', i.ops]].filter(x => x[1]).map(([k, v]) => `<p class="role"><em>${k}</em>${esc(v)}</p>`).join('')}<a href="#issue-${i.wi}-${encodeURIComponent(i.gid)}">분석 탭에서 보기</a></details>`).join('')}</section>`;
@@ -7432,6 +7434,124 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !fd.hidden
 const hd = document.querySelector('header');
 if (hd) { const b = document.createElement('a'); b.href = '#find'; b.className = 'hfind'; b.setAttribute('aria-label', '기사·용어·게임 찾기'); b.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>기사·용어·게임 찾기 <kbd>/</kbd></span>`; b.addEventListener('click', () => { prev = location.hash; }); hd.appendChild(b); }
 if (location.hash === '#find') open();
+})();
+</script>
+<style>
+#sheet{position:fixed;inset:0;z-index:61;background:rgba(20,20,18,.45);display:flex;justify-content:center;align-items:flex-start;padding:40px 16px}#sheet[hidden]{display:none}[data-mode=app] #sheet{padding:0;background:var(--bg)}[data-mode=app] #sheet .fd-box{max-width:none;max-height:none;height:100%;border-radius:0}
+.sh-top{align-items:center}.sh-top h2{flex:1;margin:0;font-size:19px;line-height:1.35}
+.fd-chip{display:inline-flex;align-items:center;text-decoration:none}.fd-chip.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.rv-stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.rv-stat span{display:flex;flex-direction:column;gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:14px;color:var(--sub)}.rv-stat b{font-size:24px;color:var(--ink);line-height:1.2}
+.rv-sum{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px;font-size:15.5px;line-height:1.65}.rv-one{font-size:15px;line-height:1.65;margin:0;color:var(--sub)}
+.rv-note{font:inherit;font-size:15.5px;line-height:1.6;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);resize:vertical;width:100%;box-sizing:border-box}
+.gp-rk{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.gp-rk li{display:flex;flex-direction:column;gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px}.gp-rk li[hidden]{display:none}.gp-rk span{font-size:14px;color:var(--sub)}.gp-rk b{font-size:24px;line-height:1.2}.gp-rk em{font-style:normal;font-size:13.5px;color:var(--muted)}
+.gp-bars{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(8,1fr);gap:6px;align-items:end;height:130px}.gp-bars li{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%}.gp-bars i{display:block;width:100%;max-width:28px;min-height:3px;background:var(--accent);border-radius:6px 6px 2px 2px}.gp-bars b{font-size:14px}.gp-bars span{font-size:13px;color:var(--muted);white-space:nowrap}
+.rv-card{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink)}.rv-card .k{font-size:14px;font-weight:700;color:var(--muted)}.rv-card b{font-size:18px}.rv-card .d{font-size:14.5px;color:var(--sub)}.rv-card.hot{border-color:var(--accent)}.rv-card.hot .k{color:var(--accent)}
+.hrev{align-self:flex-start;font-size:15px;font-weight:700;color:var(--accent);text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+.pcside{display:none}
+@media (min-width:1100px){html:not([data-mode=app]) .view.pc2{position:relative;padding-right:340px}html:not([data-mode=app]) .view.pc2>.pcside{display:block;position:absolute;top:0;right:0;bottom:0;width:300px}.pcside .in{position:sticky;top:16px;display:flex;flex-direction:column;gap:16px;max-height:calc(100vh - 32px);overflow:auto;padding-bottom:8px}.pcside h3{font-size:16px;margin:0 0 8px}.pcside .hfind.sm{max-width:none;min-height:44px;font-size:14.5px}.ps-rev{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border-radius:16px;background:var(--ink);color:var(--bg);text-decoration:none}.ps-rev span{font-size:14px;opacity:.8}.ps-rev b{font-size:17px}.pcside .fd-term{padding:10px 12px}.pcside .fd-term summary b{font-size:15.5px}}
+</style>
+<script>
+/* ---------- 주간 복습 한 장 · 게임별 모아보기 · PC 오른쪽 칸 ---------- */
+(function(){
+const D = window.gbFindData; if (!D) return;
+const {ARTS, TERMS, ISS, GMS, ALIAS, termCard, norm, esc, plain, B, R} = D;
+const MODE = document.documentElement.dataset.mode;
+const ld = (k, f) => { try { return JSON.parse(localStorage.getItem(k) || '') ?? f; } catch (_) { return f; } };
+const sv = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} };
+const hl = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+const short = l => String(l || '').split(' (')[0];
+const W0 = (B.weeks || [])[0] || {items: []}, RW0 = (R.weeks || [])[0] || {};
+const iss0 = ISS.filter(i => i.wi === 0), terms0 = TERMS.filter(o => o.ex.some(e => e.wi === 0));
+// 게임 이름 모음: 반응·이슈·순위 상위
+const RK = (B.ranks || {});
+const GN = [...new Set([].concat(GMS.map(g => g.name), ISS.map(i => i.game), ((RK.mobile || {}).list || []).slice(0, 15).map(x => x[1]), ((RK.pc || {}).list || []).slice(0, 10).map(x => x[1])).filter(Boolean))];
+window.gbGameNames = () => GN;
+// 겹 화면 하나를 만들어 두고 내용만 바꿉니다
+const ov = document.createElement('div'); ov.id = 'sheet'; ov.hidden = true; ov.setAttribute('role', 'dialog');
+ov.innerHTML = `<div class="fd-box"><div class="fd-top sh-top"><h2 id="shT"></h2><button type="button" data-shx>닫기</button></div><div class="fd-body" id="shB"></div></div>`;
+document.body.appendChild(ov);
+const SB = ov.querySelector('#shB'), ST = ov.querySelector('#shT');
+const close = () => { ov.hidden = true; document.body.style.overflow = ''; };
+ov.addEventListener('click', e => {
+  if (e.target === ov || e.target.closest('[data-shx]')) { history.length > 1 ? history.back() : (location.hash = '#home'); return; }
+  const b = e.target.closest('[data-sv]'); if (b) { const a = ARTS.find(x => x.u === b.dataset.sv); let s = ld('gb-saved', []); if (s.some(x => x.u === a.u)) s = s.filter(x => x.u !== a.u); else s.unshift({u: a.u, t: a.t, s: a.s, d: a.d, at: new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10)}); sv('gb-saved', s); b.classList.toggle('on'); b.textContent = b.classList.contains('on') ? '저장함' : '저장'; (window.gbDraws || []).forEach(f => { try { f(); } catch (_) {} }); if (window.gbHomeDraw) window.gbHomeDraw(); return; }
+  const r = e.target.closest('a[href^="#reaction-"][data-wk]'); if (r) { const sel = document.getElementById('rxWk'); if (sel) { sel.value = r.dataset.wk; sel.dispatchEvent(new Event('change')); } }
+});
+ov.addEventListener('input', e => { const t = e.target.closest('textarea[data-note]'); if (!t) return; const [k, id] = t.dataset.note.split('|'); const o = ld(k, {}); const v = t.value.trim().slice(0, 600); if (v) o[id] = v; else delete o[id]; sv(k, o); });
+const artLi = a => { const on = ld('gb-saved', []).some(x => x.u === a.u); return `<li><span class="m">${esc(short(a.wk))} · ${esc(a.s)} ${esc(a.d)}</span><a class="t" href="${esc(a.u)}" target="_blank" rel="noopener">${esc(a.t)}</a><button type="button" class="fd-sv${on ? ' on' : ''}" data-sv="${esc(a.u)}">${on ? '저장함' : '저장'}</button></li>`; };
+const issDet = (i, open) => `<details class="fd-iss"${open ? ' open' : ''}><summary><span class="m">${esc(short(i.wk))} · ${esc(i.game)}</span><b>${esc(i.t)}</b></summary><p>${esc(i.sum)}</p>${[['사업', i.biz], ['마케팅', i.mkt], ['운영', i.ops]].filter(x => x[1]).map(([k, v]) => `<p class="role"><em>${k}</em>${esc(v)}</p>`).join('')}<a href="#issue-${i.wi}-${encodeURIComponent(i.gid)}">분석 탭에서 보기</a></details>`;
+// 1) 주간 복습 한 장
+function review(){
+  const wk = short(W0.label || RW0.label || ''), wid = RW0.id || W0.id || wk;
+  const read = ld('gb-read', {}), urls0 = new Set((W0.items || []).map(i => i.url)), nRead = Object.keys(read).filter(u => urls0.has(u)).length;
+  const saved = ld('gb-saved', []), memos = saved.filter(x => x.m), wn = ld('gb-wnote', {});
+  ST.textContent = `${wk} 복습 한 장`;
+  const sum = (W0.summary || []).slice(0, 3);
+  SB.innerHTML = `<div class="rv-stat"><span><b>${nRead}</b>/${(W0.items || []).length} 읽은 기사</span><span><b>${saved.length}</b> 저장한 기사</span><span><b>${memos.length}</b> 쓴 메모</span></div>
+  <section><h3>이번 주 흐름 3줄</h3><ol class="rv-sum">${sum.map(s => `<li>${hl(s)}</li>`).join('')}</ol>${RW0.analysis && RW0.analysis.oneLine ? `<p class="rv-one">커뮤니티 한 줄: ${hl(RW0.analysis.oneLine)}</p>` : ''}</section>
+  ${iss0.length ? `<section><h3>꼭 알아 둘 이슈</h3>${iss0.slice(0, 3).map((i, k) => issDet(i, k === 0)).join('')}</section>` : ''}
+  ${terms0.length ? `<section><h3>이번 주 새로 나온 용어 ${terms0.length}개</h3>${terms0.map(o => termCard(o, false)).join('')}<a class="fd-chip" href="#cards">용어 카드로 외우기</a></section>` : ''}
+  <section><h3>내 메모</h3>${memos.length ? `<ul class="fd-l">${memos.slice(0, 6).map(x => `<li><a class="t" href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a><span class="sm">${esc(x.m)}</span></li>`).join('')}</ul><button type="button" class="fd-chip" data-memocopy>메모 ${memos.length}개 모아 복사</button>` : `<p class="fd-note">저장한 기사에 "내 생각 한 줄"을 적으면 여기에 모입니다.</p>`}</section>
+  <section><h3>이번 주를 내 말로 한 줄</h3><p class="fd-note">면접에서 "요즘 게임 업계 이슈"를 물으면 꺼낼 문장으로 적어 두세요.</p><textarea class="rv-note" rows="3" maxlength="600" data-note="gb-wnote|${esc(wid)}" placeholder="예: 장수 MMORPG들이 상한을 올리기보다 플레이 부담을 줄이는 쪽으로 돌아서고 있다">${esc(wn[wid] || '')}</textarea>${Object.keys(wn).filter(k => k !== wid).length ? `<details class="fd-iss"><summary><b>지난 주차 한 줄 ${Object.keys(wn).filter(k => k !== wid).length}개</b></summary>${Object.entries(wn).filter(([k]) => k !== wid).map(([k, v]) => `<p class="role"><em>${esc(k)}</em>${esc(v)}</p>`).join('')}</details>` : ''}</section>`;
+}
+// 2) 게임별 모아보기
+function game(name){
+  const nn = norm(name), al = Object.keys(ALIAS).filter(a => ALIAS[a] === nn);
+  const has = s => { const x = norm(s); return x.includes(nn) || al.some(a => x.includes(a)); };
+  const arts = ARTS.filter(a => has(a.t + ' ' + a.sum)), rx = GMS.filter(g => norm(g.name) === nn), iss = ISS.filter(i => norm(i.game || '') === nn);
+  const tms = TERMS.filter(o => o.ex.some(e => norm(e.game || '') === nn));
+  const mob = (RK.mobile || {}), pc = (RK.pc || {});
+  const fr = (L, n) => (L || []).find(x => norm(x[1]) === nn);
+  const m1 = fr(mob.list), m0 = fr(mob.prev), p1 = fr(pc.list), p0 = fr(pc.prev);
+  const ops = [].concat(...rx.map(g => ((R.weeks[g.wi].games || []).find(x => x.id === g.id) || {}).ops || [])).filter((x, i, A) => A.findIndex(y => y[1] === x[1]) === i);
+  const weeks = (B.weeks || []).map((w, wi) => [short(w.label), arts.filter(a => a.wi === wi).length]).reverse(), mx = Math.max(1, ...weeks.map(x => x[1]));
+  const gn = ld('gb-gnote', {});
+  ST.textContent = name;
+  const info = (rx[0] && ((R.weeks[rx[0].wi].games || []).find(x => x.id === rx[0].id) || {}).genre) || (m1 ? `${m1[2] || ''} · ${m1[3] || ''}` : '');
+  const rk = [];
+  if (m1) rk.push(`<li><span>구글플레이 매출</span><b>${m1[0]}위</b><em>${esc(mob.asof || '')}${m0 ? ` · ${esc(mob.prevAsof || '')} ${m0[0]}위` : ''}</em></li>`);
+  if (p1) rk.push(`<li><span>PC방 점유율</span><b>${p1[0]}위</b><em>${esc(p1[2] || '')} · ${esc(pc.asof || '')}${p0 ? ` · ${esc(pc.prevAsof || '')} ${p0[0]}위` : ''}</em></li>`);
+  SB.innerHTML = `${info ? `<p class="fd-note">${esc(info)}</p>` : ''}
+  ${rk.length ? `<ul class="gp-rk">${rk.join('')}<li class="ios" hidden></li></ul>` : `<ul class="gp-rk"><li class="ios" hidden></li></ul>`}
+  <section><h3>주차별 기사 수</h3><ol class="gp-bars">${weeks.map(([l, n]) => `<li><i style="height:${Math.round(n / mx * 100)}%"></i><b>${n}</b><span>${esc(l.replace('주차', ''))}</span></li>`).join('')}</ol><p class="fd-note">지난 ${weeks.length}주 브리핑에서 이 게임이 나온 기사 수입니다.</p></section>
+  ${rx.length ? `<section><h3>커뮤니티 반응 흐름</h3><ul class="fd-l">${rx.map(g => `<li><span class="m">${esc(short(g.wk))} · ${esc(g.mood || '')}</span><span class="t">${esc(g.v)}</span><a href="#reaction-${encodeURIComponent(g.id)}" data-wk="${g.wi}">반응 탭에서 보기</a></li>`).join('')}</ul></section>` : ''}
+  ${iss.length ? `<section><h3>이슈와 직무별 시각</h3>${iss.map((i, k) => issDet(i, k === 0)).join('')}</section>` : ''}
+  ${tms.length ? `<section><h3>이 게임으로 배우는 용어</h3>${tms.map(o => termCard(o, false)).join('')}</section>` : ''}
+  ${ops.length ? `<section><h3>운영 일정</h3><ul class="fd-l">${ops.map(o => `<li><span class="m">${esc(o[0])}${o[2] ? ' · 예정' : ''}</span><span class="sm">${esc(o[1])}</span>${o[3] ? `<a href="${esc(o[3])}" target="_blank" rel="noopener">출처</a>` : ''}</li>`).join('')}</ul></section>` : ''}
+  <section><h3>기사 ${arts.length}건</h3>${arts.length ? `<ul class="fd-l">${arts.slice(0, 20).map(artLi).join('')}</ul>` : '<p class="fd-note">지난 8주 브리핑에 이 게임 기사가 없습니다.</p>'}</section>
+  <section><h3>이 게임에 대한 내 생각</h3><p class="fd-note">면접에서 이 게임을 물으면 말할 것: 잘한 점, 아쉬운 점, 내가 PM이면 할 일.</p><textarea class="rv-note" rows="4" maxlength="600" data-note="gb-gnote|${esc(name)}" placeholder="예: 부담 줄이기 공지와 보상을 같은 날 묶은 점이 좋았다. 다만 신규 이용자 안내가 부족하다.">${esc(gn[name] || '')}</textarea></section>`;
+  // 앱스토어 순위(매일 갱신 파일, 없으면 넘어감)
+  fetch('data/appstore.json').then(r => r.json()).then(d => { const x = (d.list || []).find(y => norm(y[1]) === nn); const li = SB.querySelector('.gp-rk .ios'); if (x && li) { li.hidden = false; li.innerHTML = `<span>앱스토어 매출</span><b>${x[0]}위</b><em>${esc(d.asof || '')}</em>`; } }).catch(() => {});
+}
+function route(){
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (h === 'review') { review(); open(); }
+  else if (h.startsWith('game=')) { game(h.slice(5)); open(); }
+  else if (!ov.hidden) close();
+}
+function open(){ ov.hidden = false; document.body.style.overflow = 'hidden'; SB.scrollTop = 0; }
+window.addEventListener('hashchange', route); route();
+// 앱 홈: 복습 한 장 카드(토·일·월은 위쪽 강조)
+const hd0 = window.gbHomeDraw;
+if (MODE === 'app' && hd0) {
+  const add = () => { const el = document.getElementById('home'); if (!el || el.querySelector('.rv-card')) return; const dw = new Date(Date.now() + 9 * 36e5).getUTCDay(); const a = document.createElement('a'); a.href = '#review'; a.className = 'hm-card rv-card' + ([0, 1, 6].includes(dw) ? ' hot' : ''); a.innerHTML = `<span class="k">${[0, 6].includes(dw) ? '주말 복습' : '지난 주 정리'}</span><b>${esc(short(W0.label))} 복습 한 장</b><span class="d">핵심 3줄 · 이슈 ${Math.min(3, iss0.length)}개 · 새 용어 ${terms0.length}개 · 내 메모</span>`; const ref = el.querySelector('.rdgo') || el.querySelector('.td'); if (ref && ref.nextSibling) ref.parentNode.insertBefore(a, ref.nextSibling); else el.appendChild(a); };
+  window.gbHomeDraw = function(){ hd0.apply(this, arguments); add(); }; add();
+}
+// PC 머리: 복습 한 장 바로가기
+const hf = document.querySelector('header .hfind');
+if (hf && MODE !== 'app') { const a = document.createElement('a'); a.href = '#review'; a.className = 'hrev'; a.textContent = '이번 주 복습 한 장'; hf.after(a); }
+// 3) PC 오른쪽 칸: 반응·분석·지표 노트·채용
+if (MODE !== 'app') {
+  const side = () => { const memos = ld('gb-saved', []).filter(x => x.m); const gs = [...new Set(iss0.map(i => i.game).concat(GMS.filter(g => g.wi === 0).map(g => g.name)))].filter(Boolean).slice(0, 6);
+    return `<div class="in"><a class="hfind sm" href="#find"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>기사·용어·게임 찾기</span></a>
+    <a class="ps-rev" href="#review"><span>${esc(short(W0.label))}</span><b>복습 한 장 열기</b></a>
+    ${gs.length ? `<section><h3>게임별 모아보기</h3><div class="fd-chips">${gs.map(g => `<a class="fd-chip" href="#game=${encodeURIComponent(g)}">${esc(g)}</a>`).join('')}</div></section>` : ''}
+    ${terms0.length ? `<section><h3>이번 주 용어</h3>${terms0.slice(0, 6).map(o => termCard(o, false)).join('')}</section>` : ''}
+    ${memos.length ? `<section><h3>내 메모</h3><ul class="fd-l">${memos.slice(0, 3).map(x => `<li><a class="t" href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a><span class="sm">${esc(x.m)}</span></li>`).join('')}</ul></section>` : ''}</div>`; };
+  const vs = ['v-react', 'v-anal', 'v-terms', 'v-jobs'].map(id => document.getElementById(id)).filter(Boolean);
+  const draw = () => vs.forEach(v => { let a = v.querySelector(':scope > .pcside'); if (!a) { a = document.createElement('aside'); a.className = 'pcside'; a.setAttribute('aria-label', '찾기·복습·이번 주 용어'); v.classList.add('pc2'); v.appendChild(a); } a.innerHTML = side(); });
+  draw(); window.addEventListener('gb-redraw', draw); window.gbDraws = (window.gbDraws || []).concat(draw);
+}
 })();
 </script>
 </body>
