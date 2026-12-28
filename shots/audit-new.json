@@ -1,14 +1,14 @@
 {
  "app360": {
-  "tLoad": 337,
+  "tLoad": 414,
   "perf": {
-   "dcl": 333,
-   "load": 333,
-   "fcp": 172,
-   "bytes": 499636,
-   "html": 566944,
+   "dcl": 409,
+   "load": 410,
+   "fcp": 300,
+   "bytes": 499675,
+   "html": 566983,
    "nodes": 4269,
-   "styles": 85848,
+   "styles": 85887,
    "scripts": 307447,
    "fonts": []
   },
@@ -88,15 +88,15 @@
   }
  },
  "pc1280": {
-  "tLoad": 215,
+  "tLoad": 249,
   "perf": {
-   "dcl": 213,
-   "load": 213,
-   "fcp": 132,
-   "bytes": 499636,
-   "html": 575917,
+   "dcl": 246,
+   "load": 246,
+   "fcp": 140,
+   "bytes": 499675,
+   "html": 575966,
    "nodes": 4409,
-   "styles": 85848,
+   "styles": 85887,
    "scripts": 307447,
    "fonts": []
   },
@@ -123,7 +123,7 @@
      "summary x40": 16
     },
     "sw": 1280,
-    "h": 3745
+    "h": 3655
    },
    "#reaction": {
     "texts": 112,
