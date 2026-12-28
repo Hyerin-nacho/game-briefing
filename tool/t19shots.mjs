@@ -16,7 +16,7 @@ async function mk(app){
   const ctx = await browser.newContext({serviceWorkers: 'block', viewport: app ? {width: 360, height: 780} : {width: 1280, height: 860}, deviceScaleFactor: app ? 2 : 1, isMobile: app, hasTouch: app, locale: 'ko-KR', timezoneId: 'Asia/Seoul', reducedMotion: 'reduce'});
   const page = await ctx.newPage(); await page.clock.setFixedTime(new Date('2026-12-28T20:30:00+09:00'));
   await page.route('https://hyerin-nacho.github.io/game-briefing/**', r => { const u = new URL(r.request().url()); if (u.pathname.endsWith('/') || u.pathname.endsWith('index.html')) return r.fulfill({contentType: 'text/html; charset=utf-8', body: html}); if (u.pathname.endsWith('.woff2') || u.pathname.includes('/icons/') || u.pathname.includes('/data/')) return r.continue(); return r.fulfill({status: 404, body: ''}); });
-  await page.addInitScript(() => { window.Capacitor = {isNativePlatform: () => true, Plugins: {LocalNotifications: {addListener() {}, checkPermissions: async () => ({display: 'granted'}), requestPermissions: async () => ({display: 'granted'}), createChannel: async () => {}, getPending: async () => ({notifications: []}), cancel: async () => {}, schedule: async () => {}}}}; });
+  if (app) await page.addInitScript(() => { window.Capacitor = {isNativePlatform: () => true, Plugins: {LocalNotifications: {addListener() {}, checkPermissions: async () => ({display: 'granted'}), requestPermissions: async () => ({display: 'granted'}), createChannel: async () => {}, getPending: async () => ({notifications: []}), cancel: async () => {}, schedule: async () => {}}}}; });
   page.on('pageerror', e => errs.push(e.message));
   const U = 'https://hyerin-nacho.github.io/game-briefing/' + (app ? '?app=1' : '?me=1');
   await page.goto(U, {waitUntil: 'networkidle'}); await page.evaluate(SEED); await page.goto(U, {waitUntil: 'networkidle'}); await page.waitForTimeout(600); return page;
@@ -24,7 +24,9 @@ async function mk(app){
 const go = async (p, h, n, f) => { await p.evaluate(h => { location.hash = h; }, h); await p.waitForTimeout(450); if (f) { await p.evaluate(f); await p.waitForTimeout(250); } await p.screenshot({path: `out/t19-${n}.png`}); };
 const p = await mk(true);
 await p.screenshot({path: 'out/t19-a1home.png'});
-await go(p, '#read', 'a2reader', () => { const t = document.querySelector('#reader .rd-terms details'); if (t) t.open = true; const c = document.querySelector('#reader .rd-card'); if (c) c.scrollTop = 260; });
+await p.evaluate(() => { location.hash = '#read'; }); await p.waitForTimeout(400);
+for (let k = 0; k < 30; k++) { if (await p.locator('#reader .rd-terms').count()) break; await p.locator('#reader [data-next]').tap(); await p.waitForTimeout(80); }
+await p.evaluate(() => { const t = document.querySelector('#reader .rd-terms details'); if (t) t.open = true; const c = document.querySelector('#reader .rd-card'); if (c) c.scrollTop = 200; }); await p.waitForTimeout(250); await p.screenshot({path: 'out/t19-a2reader.png'});
 await go(p, '#saved', 'a3vault');
 await go(p, '#find', 'a4find'); await p.fill('#fdQ', '리텐션'); await p.waitForTimeout(300); await p.screenshot({path: 'out/t19-a4find.png'});
 await go(p, '#game=' + encodeURIComponent('도깨비의세계'), 'a5game');
